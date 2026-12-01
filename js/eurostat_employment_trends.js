@@ -538,8 +538,8 @@ function renderEurostatChart(selectedData) {
         left: 85
     };
 
-    const width = 900;
-    const height = 450;
+    const width = 800;
+    const height = 480;
 
     const innerWidth = width - margin.left - margin.right;
     const innerHeight = height - margin.top - margin.bottom;
