@@ -1,0 +1,390 @@
+[
+  {
+    "code": "TOTAL",
+    "name": "Total",
+    "level": "total",
+    "occupation_type": "Summary",
+    "children": []
+  },
+  {
+    "code": "1",
+    "name": "Managers",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "11",
+        "name": "Chief executives, senior officials and legislators",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "12",
+        "name": "Administrative and commercial managers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "13",
+        "name": "Production and specialised services managers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "14",
+        "name": "Hospitality, retail and other services managers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "2",
+    "name": "Professionals",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "21",
+        "name": "Science and engineering professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "22",
+        "name": "Health professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "23",
+        "name": "Teaching professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "24",
+        "name": "Business and administration professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "25",
+        "name": "Information and communications technology professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "26",
+        "name": "Legal, social and cultural professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "3",
+    "name": "Technicians and associate professionals",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "31",
+        "name": "Science and engineering associate professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "32",
+        "name": "Health associate professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "33",
+        "name": "Business and administration associate professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "34",
+        "name": "Legal, social, cultural and related associate professionals",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "35",
+        "name": "Information and communications technicians",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "4",
+    "name": "Clerical support workers",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "41",
+        "name": "General and keyboard clerks",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "42",
+        "name": "Customer services clerks",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "43",
+        "name": "Numerical and material recording clerks",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "44",
+        "name": "Other clerical support workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "5",
+    "name": "Service and sales workers",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "51",
+        "name": "Personal service workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "52",
+        "name": "Sales workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "53",
+        "name": "Personal care workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "54",
+        "name": "Protective services workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "6",
+    "name": "Skilled agricultural, forestry and fishery workers",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "61",
+        "name": "Market-oriented skilled agricultural workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "62",
+        "name": "Market-oriented skilled forestry, fishery and hunting workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "63",
+        "name": "Subsistence farmers, fishers, hunters and gatherers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "7",
+    "name": "Craft and related trades workers",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "71",
+        "name": "Building and related trades workers, excluding electricians",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "72",
+        "name": "Metal, machinery and related trades workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "73",
+        "name": "Handicraft and printing workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "74",
+        "name": "Electrical and electronic trades workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "75",
+        "name": "Food processing, wood working, garment and other craft and related trades workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "8",
+    "name": "Plant and machine operators and assemblers",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "81",
+        "name": "Stationary plant and machine operators",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "82",
+        "name": "Assemblers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "83",
+        "name": "Drivers and mobile plant operators",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "9",
+    "name": "Elementary occupations",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "91",
+        "name": "Cleaners and helpers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "92",
+        "name": "Agricultural, forestry and fishery labourers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "93",
+        "name": "Labourers in mining, construction, manufacturing and transport",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "94",
+        "name": "Food preparation assistants",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "95",
+        "name": "Street and related sales and service workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "96",
+        "name": "Refuse workers and other elementary workers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  },
+  {
+    "code": "0",
+    "name": "Armed forces occupations",
+    "level": "major",
+    "occupation_type": "Summary",
+    "children": [
+      {
+        "code": "01",
+        "name": "Commissioned armed forces officers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "02",
+        "name": "Non-commissioned armed forces officers",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      },
+      {
+        "code": "03",
+        "name": "Armed forces occupations, other ranks",
+        "level": "sub-major",
+        "occupation_type": "Summary",
+        "children": []
+      }
+    ]
+  }
+]
