@@ -538,3 +538,360 @@ footer p {
     outline-offset: 4px;
     border-radius: 4px;
 }
+
+
+/* ==========================================
+   EUROSTAT Employment Trends
+   ========================================== */
+
+#eurostat-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+#eurostat-section * {
+    box-sizing: border-box;
+}
+
+
+/* Comparison mode buttons */
+
+.eurostat-mode-switch {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.eurostat-mode-button {
+    padding: 11px 22px;
+    border: 1px solid #d5dbe2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.eurostat-mode-button:hover {
+    background: #f0f3f6;
+}
+
+.eurostat-mode-button.active {
+    background: #dce8f4;
+    border-color: #9eb9d5;
+    color: #355b82;
+    font-weight: 600;
+}
+
+
+/* Main layout */
+
+.eurostat-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* Selection panel */
+
+.eurostat-controls {
+    padding: 20px;
+    background: #f8f9fb;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+
+.eurostat-controls h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+#eurostat-country-container {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dfe3e8;
+}
+
+
+/* Country dropdown */
+
+.eurostat-country-dropdown {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d5dbe2;
+    border-radius: 5px;
+    background: white;
+    font-size: 13px;
+}
+
+
+/* Scrollable selection lists */
+
+.eurostat-country-list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.eurostat-occupation-tree {
+    max-height: 430px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+
+/* Occupation tree */
+
+.eurostat-tree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 5px 0;
+}
+
+.eurostat-tree-children {
+    margin-left: 12px;
+    padding-left: 10px;
+    border-left: 1px solid #d5dbe2;
+}
+
+.eurostat-expand-button,
+.eurostat-expand-placeholder {
+    width: 18px;
+    min-width: 18px;
+}
+
+.eurostat-expand-button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #7b8794;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.eurostat-major-occupation {
+    font-weight: 600;
+}
+
+
+/* Selection options */
+
+.eurostat-option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 5px 0;
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.eurostat-option-row input {
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #6b95bd;
+    cursor: pointer;
+}
+
+.eurostat-no-data {
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+.eurostat-no-data input {
+    cursor: not-allowed;
+}
+
+
+/* Chart panel */
+
+.eurostat-chart-panel {
+    min-width: 0;
+    min-height: 500px;
+    padding: 20px;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+#eurostat-chart-title {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+#eurostat-chart {
+    min-height: 350px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+
+    .eurostat-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .eurostat-mode-switch {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================================
+   EUROSTAT Line Chart
+   ========================================== */
+
+.eurostat-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* Axes */
+
+.eurostat-axis text {
+    font-size: 12px;
+    fill: #666;
+}
+
+.eurostat-axis path,
+.eurostat-axis line {
+    stroke: #bfc6ce;
+}
+
+.eurostat-axis-label {
+    font-size: 13px;
+    font-weight: 500;
+    fill: #555;
+}
+
+
+/* Grid lines */
+
+.eurostat-grid line {
+    stroke: #e4e8ec;
+    stroke-opacity: 0.8;
+}
+
+.eurostat-grid path {
+    display: none;
+}
+
+
+/* Empty selection */
+
+.eurostat-empty-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    color: #999;
+    font-size: 15px;
+}
+
+
+/* Tooltip */
+
+.eurostat-tooltip {
+    position: fixed;
+    display: none;
+    z-index: 9999;
+    pointer-events: none;
+
+    max-width: min(320px, calc(100vw - 20px));
+    padding: 14px 16px;
+
+    background: #ffffff;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #333;
+}
+
+.eurostat-tooltip-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.eurostat-tooltip-warning {
+    margin-top: 10px;
+    padding: 8px 10px;
+
+    background: #f8f8f8;
+    border-left: 3px solid #dc9c3e;
+
+    font-size: 12px;
+    color: #555;
+}
+
+
+/* Legend */
+
+#eurostat-legend {
+    margin-top: 15px;
+    padding-top: 18px;
+    border-top: 1px solid #e4e8ec;
+}
+
+#eurostat-legend h4 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #555;
+}
+
+.eurostat-legend-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.eurostat-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #555;
+}
+
+.eurostat-legend-line {
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.eurostat-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+#eurostat-legend .eurostat-flags-title {
+    margin-top: 25px;
+}
+
+
+/* Chart notes */
+
+.eurostat-chart-note {
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #888;
+}
