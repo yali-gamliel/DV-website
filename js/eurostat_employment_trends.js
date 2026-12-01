@@ -882,3 +882,4 @@ function renderEurostatLegend(series, colorScale) {
         .attr("class", "eurostat-chart-note")
         .text("Source: Eurostat — Employed persons by detailed occupation.");
 }
+document.addEventListener("DOMContentLoaded", initializeEurostatChart);
