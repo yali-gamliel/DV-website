@@ -3,8 +3,8 @@
 // ==========================================
 
 // Data paths
-const EUROSTAT_EMPLOYMENT_PATH = "DATA/PROCESSED/eurostat_employment_trends_clean.json";
-const EUROSTAT_TREE_PATH = "DATA/PROCESSED/eurostat_occupation_tree.json";
+const EUROSTAT_EMPLOYMENT_PATH = "data/processed/eurostat_employment_trends_clean.json";
+const EUROSTAT_TREE_PATH = "data/processed/eurostat_occupation_tree.json";
 
 // Global data
 let eurostatEmploymentData = [];
