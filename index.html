@@ -24,6 +24,9 @@
     <!-- BLS Employment Projections Waffle Chart -->
     <script defer src="js/bls_predictions_2025-2035_wafflechart.js"></script>
 
+    <!-- EUROSTAT Employment Trends Chart -->
+    <script defer src="js/eurostat_employment_trends.js"></script>
+
 </head>
 
 <body>
@@ -238,6 +241,58 @@
                 <p>Coming soon.</p>
             </article>
 
+            <!-- ========================================= -->
+            <!-- Visualization: EUROSTAT Employment Trends -->
+            <!-- ========================================= -->
+            
+            <article id="eurostat-section">
+            
+                <h2>Employment Trends in Europe</h2>
+            
+                <p>Explore occupational employment between 2016 and 2025.</p>
+            
+                <!-- Comparison mode -->
+                <div class="eurostat-mode-switch">
+            
+                    <button id="eurostat-mode-occupations"
+                            class="eurostat-mode-button active">
+                        Compare occupations
+                    </button>
+            
+                    <button id="eurostat-mode-countries"
+                            class="eurostat-mode-button">
+                        Compare countries
+                    </button>
+            
+                </div>
+            
+                <div class="eurostat-layout">
+            
+                    <!-- Selection panel -->
+                    <div class="eurostat-controls">
+            
+                        <div id="eurostat-country-container"></div>
+            
+                        <div id="eurostat-occupation-container"></div>
+            
+                    </div>
+            
+                    <!-- Chart panel -->
+                    <div class="eurostat-chart-panel">
+            
+                        <h3 id="eurostat-chart-title"></h3>
+            
+                        <div id="eurostat-chart">
+                            <p>The employment chart will appear here.</p>
+                        </div>
+            
+                        <div id="eurostat-legend"></div>
+            
+                    </div>
+            
+                </div>
+            
+            </article>
             
             <!-- BLS: Projected Employment Change, 2025–2035 -->
             <article id="employment-change" class="employment-change-section">
@@ -308,65 +363,6 @@
             Data Visualization Course | University of Genoa | 2026
         </p>
     </footer>
-
-<!-- ========================================= -->
-<!-- Visualization: EUROSTAT Employment Trends -->
-<!-- ========================================= -->
-
-<section id="eurostat-section">
-
-    <h2>Employment Trends in Europe</h2>
-
-    <p>Explore occupational employment between 2016 and 2025.</p>
-
-    <!-- Comparison mode -->
-    <div class="eurostat-mode-switch">
-
-        <button id="eurostat-mode-occupations"
-                class="eurostat-mode-button active">
-            Compare occupations
-        </button>
-
-        <button id="eurostat-mode-countries"
-                class="eurostat-mode-button">
-            Compare countries
-        </button>
-
-    </div>
-
-    <div class="eurostat-layout">
-
-        <!-- Selection panel -->
-        <div class="eurostat-controls">
-
-            <div id="eurostat-country-container"></div>
-
-            <div id="eurostat-occupation-container"></div>
-
-        </div>
-
-        <!-- Chart panel -->
-        <div class="eurostat-chart-panel">
-
-            <h3 id="eurostat-chart-title"></h3>
-
-            <div id="eurostat-chart">
-                <p>The employment chart will appear here.</p>
-            </div>
-
-            <div id="eurostat-legend"></div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<script src="JS/eurostat_employment_trends.js"></script>
-
-<script>
-    initializeEurostatChart();
-</script>
     
 </body>
 </html>
