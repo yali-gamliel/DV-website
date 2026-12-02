@@ -903,3 +903,226 @@ footer p {
 }
 
 
+
+/* ==================================================
+   Anthropic — Automation Distribution Boxplot
+   ================================================== */
+
+#anthropic-distribution-chart {
+    width: 100%;
+    min-width: 0;
+}
+
+#anthropic-distribution-chart .distribution-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Legend */
+
+#anthropic-distribution-chart .distribution-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    margin: 18px 0 20px;
+    font-size: 14px;
+}
+
+#anthropic-distribution-chart .distribution-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#anthropic-distribution-chart .distribution-legend-swatch {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+#anthropic-distribution-chart .distribution-swatch-box {
+    background: #a8dadc;
+}
+
+#anthropic-distribution-chart .distribution-swatch-median {
+    background: #173b60;
+}
+
+#anthropic-distribution-chart .distribution-swatch-whisker {
+    background: #475569;
+}
+
+#anthropic-distribution-chart .distribution-swatch-outlier {
+    background: #e76f51;
+}
+
+/* SVG chart */
+
+#anthropic-distribution-chart .distribution-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: "Fira Sans", sans-serif;
+}
+
+/* Tooltip */
+
+#anthropic-distribution-chart .distribution-tooltip {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 100;
+    pointer-events: none;
+    box-sizing: border-box;
+    width: min(270px, calc(100% - 24px));
+    max-width: 270px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #243447;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#anthropic-distribution-chart .distribution-tooltip[hidden] {
+    display: none;
+}
+
+#anthropic-distribution-chart .distribution-tooltip-subtitle {
+    color: #64748b;
+}
+
+#anthropic-distribution-chart .distribution-tooltip hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 8px 0;
+}
+
+/* Grid and reference line */
+
+#anthropic-distribution-chart .distribution-grid-line {
+    stroke: #d8e2eb;
+    stroke-width: 1;
+}
+
+#anthropic-distribution-chart .distribution-reference-line {
+    stroke: #64748b;
+    stroke-width: 1.4;
+    stroke-dasharray: 4 5;
+}
+
+/* Axes */
+
+#anthropic-distribution-chart .distribution-axis text {
+    fill: #243447;
+    font-size: 13px;
+}
+
+#anthropic-distribution-chart .distribution-axis-title {
+    fill: #243447;
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+/* Family labels */
+
+#anthropic-distribution-chart .distribution-family-label {
+    fill: #243447;
+    font-size: 13px;
+    font-weight: 600;
+    text-anchor: end;
+}
+
+#anthropic-distribution-chart .distribution-family-count {
+    fill: #64748b;
+    font-size: 11px;
+    text-anchor: end;
+}
+
+#anthropic-distribution-chart
+.distribution-compact .distribution-family-label,
+#anthropic-distribution-chart
+.distribution-compact .distribution-family-count {
+    text-anchor: start;
+}
+
+#anthropic-distribution-chart
+.distribution-compact .distribution-family-count {
+    font-size: 12px;
+}
+
+/* Boxplot */
+
+#anthropic-distribution-chart .distribution-whisker {
+    stroke: #475569;
+    stroke-width: 1.7;
+}
+
+#anthropic-distribution-chart .distribution-box {
+    fill: #a8dadc;
+    stroke: #367587;
+    stroke-width: 1.3;
+    rx: 3px;
+}
+
+#anthropic-distribution-chart .distribution-median {
+    stroke: #173b60;
+    stroke-width: 2.7;
+}
+
+#anthropic-distribution-chart .distribution-outlier {
+    fill: #e76f51;
+    stroke: #ffffff;
+    stroke-width: 1;
+    cursor: help;
+}
+
+/* Hover and interaction */
+
+#anthropic-distribution-chart .distribution-row-background {
+    fill: transparent;
+    pointer-events: none;
+}
+
+#anthropic-distribution-chart
+.distribution-row-active .distribution-row-background {
+    fill: #dceef2;
+}
+
+#anthropic-distribution-chart .distribution-hit-area {
+    fill: transparent;
+    cursor: help;
+}
+
+#anthropic-distribution-chart .distribution-hit-area:focus-visible,
+#anthropic-distribution-chart .distribution-outlier:focus-visible {
+    outline: 2px solid #173b60;
+    outline-offset: -2px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+    #anthropic-distribution-chart .distribution-legend {
+        gap: 8px 14px;
+        font-size: 12px;
+    }
+
+    #anthropic-distribution-chart
+    .distribution-compact .distribution-axis text {
+        font-size: 12px;
+    }
+
+    #anthropic-distribution-chart
+    .distribution-compact .distribution-axis-title {
+        font-size: 13px;
+    }
+}

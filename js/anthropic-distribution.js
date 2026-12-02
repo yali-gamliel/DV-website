@@ -5,27 +5,10 @@
     const container = d3.select("#anthropic-distribution-chart");
     if (container.empty()) return;
 
-    const DATA_URL =
-        "data/processed/anthropic_activity_hierarchy.json";
-
-    const COLORS = {
-        box: "#a8dadc",
-        boxStroke: "#367587",
-        median: "#173b60",
-        whisker: "#475569",
-        outlier: "#e76f51",
-        text: "#243447",
-        muted: "#64748b",
-        grid: "#d8e2eb",
-        hover: "#dceef2"
-    };
-
+    const DATA_URL = "data/processed/anthropic_activity_hierarchy.json";
     const format = d3.format(".1f");
 
-    // --------------------------------------------------
-    // 1. Load and prepare the data
-    // --------------------------------------------------
-
+    // Each IWA has equal statistical weight.
     let families;
 
     try {
@@ -38,11 +21,7 @@
         const hierarchy = await response.json();
 
         families = [...hierarchy]
-            .sort(
-                (a, b) =>
-                    (b.prevalence ?? 0) -
-                    (a.prevalence ?? 0)
-            )
+            .sort((a, b) => (b.prevalence ?? 0) - (a.prevalence ?? 0))
             .slice(0, 9)
             .map(family => {
                 const activities = family.children.filter(
@@ -99,121 +78,57 @@
     }
 
     // --------------------------------------------------
-    // 2. Create chart structure
+    // Chart structure
     // --------------------------------------------------
 
     container.selectAll("*").remove();
 
     const wrapper = container.append("div")
-        .attr("class", "distribution-wrapper")
-        .style("position", "relative")
-        .style("width", "100%")
-        .style("min-width", "0");
+        .attr("class", "distribution-wrapper");
 
+    // Legend styling is defined in style.css.
     const legend = wrapper.append("div")
-        .attr("class", "distribution-legend")
-        .style("display", "flex")
-        .style("flex-wrap", "wrap")
-        .style("gap", "10px 20px")
-        .style("align-items", "center")
-        .style("margin", "18px 0 20px")
-        .style("font-size", "14px");
+        .attr("class", "distribution-legend");
 
-    const legendItems = [
-        { color: COLORS.box, label: "Middle 50% (Q1–Q3)" },
-        { color: COLORS.median, label: "Median" },
-        { color: COLORS.whisker, label: "Whiskers" },
-        { color: COLORS.outlier, label: "Outlier" }
-    ];
+    [
+        ["box", "Middle 50% (Q1–Q3)"],
+        ["median", "Median"],
+        ["whisker", "Whiskers"],
+        ["outlier", "Outlier"]
+    ].forEach(([type, label]) => {
+        const item = legend.append("span")
+            .attr("class", "distribution-legend-item");
 
-    legendItems.forEach(item => {
-        const entry = legend.append("span")
-            .style("display", "inline-flex")
-            .style("align-items", "center")
-            .style("gap", "7px");
+        item.append("span")
+            .attr(
+                "class",
+                `distribution-legend-swatch distribution-swatch-${type}`
+            )
+            .attr("aria-hidden", "true");
 
-        entry.append("span")
-            .style("display", "inline-block")
-            .style("width", "13px")
-            .style("height", "13px")
-            .style("flex-shrink", "0")
-            .style("border-radius", "3px")
-            .style("background", item.color);
-
-        entry.append("span").text(item.label);
+        item.append("span").text(label);
     });
 
-    const svg = wrapper.append("svg")
-        .attr("role", "img")
-        .attr(
-            "aria-label",
-            "Boxplots showing automation-rate distributions " +
-            "within nine occupational activity families"
-        )
-        .style("display", "block")
-        .style("width", "100%")
-        .style("height", "auto")
-        .style("overflow", "visible")
-        .style("font-family", "Fira Sans, sans-serif");
-
     // --------------------------------------------------
-    // 3. Tooltip
+    // Tooltip
     // --------------------------------------------------
 
     const tooltip = wrapper.append("div")
         .attr("class", "distribution-tooltip")
         .attr("role", "status")
-        .style("position", "absolute")
-        .style("display", "none")
-        .style("z-index", "100")
-        .style("pointer-events", "none")
-        .style("background", "#ffffff")
-        .style("color", COLORS.text)
-        .style("border", "1px solid #cbd5e1")
-        .style("border-radius", "8px")
-        .style("padding", "12px 14px")
-        .style("box-shadow", "0 6px 18px rgba(0,0,0,.14)")
-        .style("font-size", "13px")
-        .style("line-height", "1.5")
-        .style("max-width", "270px")
-        .style("box-sizing", "border-box");
+        .attr("aria-live", "polite")
+        .attr("hidden", true);
 
-    function positionTooltip(event) {
-        const rect = wrapper.node().getBoundingClientRect();
-        const tip = tooltip.node().getBoundingClientRect();
-
-        let left = event.clientX - rect.left + 12;
-        let top = event.clientY - rect.top + 12;
-
-        if (left + tip.width > rect.width) {
-            left = event.clientX - rect.left - tip.width - 12;
-        }
-
-        if (event.clientY + tip.height + 12 > window.innerHeight) {
-            top = event.clientY - rect.top - tip.height - 12;
-        }
-
-        left = Math.max(0, Math.min(left, rect.width - tip.width));
-        top = Math.max(0, top);
-
-        tooltip
-            .style("left", `${left}px`)
-            .style("top", `${top}px`);
-    }
-
-    function showTooltip(family, activity = null, event = null) {
+    function showTooltip(family, activity = null) {
         tooltip.selectAll("*").remove();
 
         tooltip.append("strong").text(family.name);
 
         tooltip.append("div")
-            .style("color", COLORS.muted)
+            .attr("class", "distribution-tooltip-subtitle")
             .text(`${family.n} underlying activities (IWA)`);
 
-        tooltip.append("hr")
-            .style("border", "0")
-            .style("border-top", "1px solid #e2e8f0")
-            .style("margin", "8px 0");
+        tooltip.append("hr");
 
         if (activity) {
             tooltip.append("strong").text(activity.name);
@@ -245,48 +160,46 @@
             });
         }
 
-        tooltip.style("display", "block");
-
-        if (event) {
-            positionTooltip(event);
-        } else {
-            tooltip
-                .style("left", "0px")
-                .style("top", "0px");
-        }
+        tooltip.attr("hidden", null);
     }
 
     function hideTooltip() {
-        tooltip.style("display", "none");
+        tooltip.attr("hidden", true);
     }
 
+    const svg = wrapper.append("svg")
+        .attr("class", "distribution-svg")
+        .attr("role", "img")
+        .attr(
+            "aria-label",
+            "Boxplots showing automation-rate distributions " +
+            "within nine occupational activity families"
+        );
+
     // --------------------------------------------------
-    // 4. Helper: wrap long family names in SVG
+    // Wrap long family labels
     // --------------------------------------------------
 
-    function addWrappedLabel(group, text, x, y, maxWidth, fontSize) {
+    function addWrappedLabel(group, text, x, y, maxWidth) {
         const label = group.append("text")
+            .attr("class", "distribution-family-label")
             .attr("x", x)
-            .attr("y", y)
-            .attr("text-anchor", "end")
-            .attr("font-size", fontSize)
-            .attr("font-weight", 600)
-            .attr("fill", COLORS.text);
+            .attr("y", y);
 
         const words = text.split(/\s+/);
-        let line = [];
         const lines = [];
+        let line = [];
 
         words.forEach(word => {
             line.push(word);
 
-            const test = label.append("tspan")
+            const probe = label.append("tspan")
                 .text(line.join(" "));
 
             const tooWide =
-                test.node().getComputedTextLength() > maxWidth;
+                probe.node().getComputedTextLength() > maxWidth;
 
-            test.remove();
+            probe.remove();
 
             if (tooWide && line.length > 1) {
                 line.pop();
@@ -299,7 +212,7 @@
             lines.push(line.join(" "));
         }
 
-        const lineHeight = fontSize * 1.25;
+        const lineHeight = 17;
         const firstY =
             y - ((lines.length - 1) * lineHeight) / 2;
 
@@ -309,25 +222,23 @@
                 .attr("y", firstY + i * lineHeight)
                 .text(value);
         });
-
-        return lines.length;
     }
 
     // --------------------------------------------------
-    // 5. Responsive chart rendering
+    // Responsive chart
     // --------------------------------------------------
 
     function renderChart() {
         hideTooltip();
         svg.selectAll("*").remove();
 
-        const availableWidth =
-            Math.floor(container.node().getBoundingClientRect().width);
+        const width = Math.max(
+            280,
+            Math.floor(
+                container.node().getBoundingClientRect().width
+            )
+        );
 
-        const width = Math.max(280, availableWidth);
-
-        // Narrow screens: labels above each boxplot.
-        // Wide screens: labels beside each boxplot.
         const compact = width < 720;
 
         const margin = compact
@@ -354,7 +265,8 @@
         svg
             .attr("width", width)
             .attr("height", height)
-            .attr("viewBox", `0 0 ${width} ${height}`);
+            .attr("viewBox", `0 0 ${width} ${height}`)
+            .classed("distribution-compact", compact);
 
         const plotLeft = margin.left;
         const plotRight = width - margin.right;
@@ -373,31 +285,28 @@
             ? [0, 25, 50, 75, 100]
             : [0, 20, 40, 60, 80, 100];
 
-        // ----------------------------------------------
-        // Grid and axes
-        // ----------------------------------------------
-
+        // Grid
         svg.append("g")
             .selectAll("line")
             .data(ticks)
             .join("line")
+            .attr("class", "distribution-grid-line")
             .attr("x1", d => x(d))
             .attr("x2", d => x(d))
             .attr("y1", margin.top)
-            .attr("y2", height - margin.bottom)
-            .attr("stroke", COLORS.grid)
-            .attr("stroke-width", 1);
+            .attr("y2", height - margin.bottom);
 
+        // 50% reference line
         svg.append("line")
+            .attr("class", "distribution-reference-line")
             .attr("x1", x(50))
             .attr("x2", x(50))
             .attr("y1", margin.top)
-            .attr("y2", height - margin.bottom)
-            .attr("stroke", COLORS.muted)
-            .attr("stroke-width", 1.4)
-            .attr("stroke-dasharray", "4 5");
+            .attr("y2", height - margin.bottom);
 
+        // Horizontal axis
         svg.append("g")
+            .attr("class", "distribution-axis")
             .attr(
                 "transform",
                 `translate(0, ${height - margin.bottom})`
@@ -407,24 +316,17 @@
                     .tickValues(ticks)
                     .tickFormat(d => `${d}%`)
                     .tickSize(5)
-            )
-            .call(g => g.selectAll("text")
-                .attr("font-size", compact ? 12 : 13)
-                .attr("fill", COLORS.text)
             );
 
         svg.append("text")
+            .attr("class", "distribution-axis-title")
             .attr("x", (plotLeft + plotRight) / 2)
             .attr("y", height - 14)
-            .attr("text-anchor", "middle")
-            .attr("font-size", compact ? 13 : 15)
-            .attr("font-weight", 600)
-            .attr("fill", COLORS.text)
             .text("Automation share (%)");
 
-        // ----------------------------------------------
-        // Draw families
-        // ----------------------------------------------
+        // --------------------------------------------------
+        // Families and boxplots
+        // --------------------------------------------------
 
         const rows = svg.append("g")
             .selectAll(".distribution-row")
@@ -434,6 +336,7 @@
 
         rows.each(function (family) {
             const row = d3.select(this);
+
             const bandTop = y(family.id);
             const bandHeight = y.bandwidth();
 
@@ -445,144 +348,132 @@
             const boxHalfHeight = compact ? 12 : 15;
 
             // Hover background
-            const background = row.append("rect")
+            row.append("rect")
+                .attr("class", "distribution-row-background")
                 .attr("x", 0)
                 .attr("y", bandTop)
                 .attr("width", width)
-                .attr("height", bandHeight)
-                .attr("fill", "transparent")
-                .style("pointer-events", "none");
+                .attr("height", bandHeight);
 
-            // Family name and sample count
+            // Family labels
             if (compact) {
-                row.append("text")
+                const label = row.append("text")
+                    .attr(
+                        "class",
+                        "distribution-family-label distribution-family-label-compact"
+                    )
                     .attr("x", plotLeft)
                     .attr("y", bandTop + 22)
-                    .attr("font-size", 13)
-                    .attr("font-weight", 600)
-                    .attr("fill", COLORS.text)
-                    .text(family.name)
-                    .each(function () {
-                        // Trim overly long labels to fit.
-                        const node = d3.select(this);
-                        const maxWidth = plotWidth;
+                    .text(family.name);
 
-                        if (this.getComputedTextLength() > maxWidth) {
-                            let name = family.name;
+                if (
+                    label.node().getComputedTextLength() > plotWidth
+                ) {
+                    let name = family.name;
 
-                            while (
-                                name.length > 3 &&
-                                this.getComputedTextLength() > maxWidth
-                            ) {
-                                name = name.slice(0, -1);
-                                node.text(name + "…");
-                            }
-                        }
-                    });
+                    while (
+                        name.length > 3 &&
+                        label.node().getComputedTextLength() > plotWidth
+                    ) {
+                        name = name.slice(0, -1);
+                        label.text(name + "…");
+                    }
+                }
 
                 row.append("text")
+                    .attr(
+                        "class",
+                        "distribution-family-count distribution-family-count-compact"
+                    )
                     .attr("x", plotLeft)
                     .attr("y", bandTop + 43)
-                    .attr("font-size", 12)
-                    .attr("fill", COLORS.muted)
                     .text(`n = ${family.n} activities`);
 
             } else {
-                const labelWidth = margin.left - 38;
-
                 addWrappedLabel(
                     row,
                     family.name,
                     margin.left - 15,
                     centerY - 7,
-                    labelWidth,
-                    13
+                    margin.left - 38
                 );
 
                 row.append("text")
+                    .attr("class", "distribution-family-count")
                     .attr("x", margin.left - 15)
                     .attr("y", centerY + 22)
-                    .attr("text-anchor", "end")
-                    .attr("font-size", 11)
-                    .attr("fill", COLORS.muted)
                     .text(`n = ${family.n} activities`);
             }
 
             // Whisker line
             row.append("line")
+                .attr("class", "distribution-whisker")
                 .attr("x1", x(s.lower))
                 .attr("x2", x(s.upper))
                 .attr("y1", centerY)
-                .attr("y2", centerY)
-                .attr("stroke", COLORS.whisker)
-                .attr("stroke-width", 1.7);
+                .attr("y2", centerY);
 
             // Whisker caps
             [s.lower, s.upper].forEach(value => {
                 row.append("line")
+                    .attr("class", "distribution-whisker")
                     .attr("x1", x(value))
                     .attr("x2", x(value))
                     .attr("y1", centerY - 9)
-                    .attr("y2", centerY + 9)
-                    .attr("stroke", COLORS.whisker)
-                    .attr("stroke-width", 1.7);
+                    .attr("y2", centerY + 9);
             });
 
             // Box: Q1–Q3
             row.append("rect")
+                .attr("class", "distribution-box")
                 .attr("x", x(s.q1))
                 .attr("y", centerY - boxHalfHeight)
                 .attr(
                     "width",
                     Math.max(1, x(s.q3) - x(s.q1))
                 )
-                .attr("height", boxHalfHeight * 2)
-                .attr("rx", 3)
-                .attr("fill", COLORS.box)
-                .attr("stroke", COLORS.boxStroke)
-                .attr("stroke-width", 1.3);
+                .attr("height", boxHalfHeight * 2);
 
-            // Median line
+            // Median
             row.append("line")
+                .attr("class", "distribution-median")
                 .attr("x1", x(s.median))
                 .attr("x2", x(s.median))
                 .attr("y1", centerY - boxHalfHeight)
-                .attr("y2", centerY + boxHalfHeight)
-                .attr("stroke", COLORS.median)
-                .attr("stroke-width", 2.7);
+                .attr("y2", centerY + boxHalfHeight);
 
-            // Transparent interaction surface
+            // Interaction area
             row.append("rect")
+                .attr("class", "distribution-hit-area")
                 .attr("x", 0)
                 .attr("y", bandTop)
                 .attr("width", width)
                 .attr("height", bandHeight)
-                .attr("fill", "transparent")
                 .attr("tabindex", 0)
-                .attr("aria-label",
+                .attr("role", "group")
+                .attr(
+                    "aria-label",
                     `${family.name}: median ${format(s.median)}%, ` +
                     `IQR ${format(s.iqr)} percentage points`
                 )
-                .style("cursor", "help")
-                .on("mouseenter", function (event) {
-                    background.attr("fill", COLORS.hover);
-                    showTooltip(family, null, event);
-                })
-                .on("mousemove", positionTooltip)
-                .on("mouseleave", function () {
-                    background.attr("fill", "transparent");
-                    hideTooltip();
-                })
-                .on("focus", function () {
-                    background.attr("fill", COLORS.hover);
+                .on("mouseenter", () => {
+                    row.classed("distribution-row-active", true);
                     showTooltip(family);
                 })
-                .on("blur", function () {
-                    background.attr("fill", "transparent");
+                .on("mouseleave", () => {
+                    row.classed("distribution-row-active", false);
+                    hideTooltip();
+                })
+                .on("focus", () => {
+                    row.classed("distribution-row-active", true);
+                    showTooltip(family);
+                })
+                .on("blur", () => {
+                    row.classed("distribution-row-active", false);
                     hideTooltip();
                 });
 
-            // Outliers are drawn above the interaction surface
+            // Statistical outliers
             row.selectAll(".distribution-outlier")
                 .data(s.outliers)
                 .join("circle")
@@ -590,36 +481,35 @@
                 .attr("cx", d => x(d.automation))
                 .attr("cy", centerY)
                 .attr("r", compact ? 4.5 : 5)
-                .attr("fill", COLORS.outlier)
-                .attr("stroke", "#ffffff")
-                .attr("stroke-width", 1)
                 .attr("tabindex", 0)
-                .attr("aria-label", d =>
-                    `${d.name}, automation ${format(d.automation)}%`
+                .attr("role", "group")
+                .attr(
+                    "aria-label",
+                    d =>
+                        `${d.name}, automation ` +
+                        `${format(d.automation)}%`
                 )
-                .style("cursor", "help")
-                .on("mouseenter", function (event, activity) {
-                    background.attr("fill", COLORS.hover);
-                    showTooltip(family, activity, event);
-                })
-                .on("mousemove", positionTooltip)
-                .on("mouseleave", function () {
-                    background.attr("fill", "transparent");
-                    hideTooltip();
-                })
-                .on("focus", function (event, activity) {
-                    background.attr("fill", COLORS.hover);
+                .on("mouseenter", (event, activity) => {
+                    row.classed("distribution-row-active", true);
                     showTooltip(family, activity);
                 })
-                .on("blur", function () {
-                    background.attr("fill", "transparent");
+                .on("mouseleave", () => {
+                    row.classed("distribution-row-active", false);
+                    hideTooltip();
+                })
+                .on("focus", (event, activity) => {
+                    row.classed("distribution-row-active", true);
+                    showTooltip(family, activity);
+                })
+                .on("blur", () => {
+                    row.classed("distribution-row-active", false);
                     hideTooltip();
                 });
         });
     }
 
     // --------------------------------------------------
-    // 6. Render on load and container resize
+    // Render and resize
     // --------------------------------------------------
 
     renderChart();
@@ -630,9 +520,14 @@
 
     if (typeof ResizeObserver !== "undefined") {
         const observer = new ResizeObserver(entries => {
-            const newWidth = Math.round(entries[0].contentRect.width);
+            const newWidth = Math.round(
+                entries[0].contentRect.width
+            );
 
-            if (newWidth > 0 && Math.abs(newWidth - lastWidth) > 1) {
+            if (
+                newWidth > 0 &&
+                Math.abs(newWidth - lastWidth) > 1
+            ) {
                 lastWidth = newWidth;
                 renderChart();
             }
@@ -642,5 +537,4 @@
     } else {
         window.addEventListener("resize", renderChart);
     }
-
 })();
