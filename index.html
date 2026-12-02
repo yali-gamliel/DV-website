@@ -27,6 +27,8 @@
     <!-- EUROSTAT Employment Trends Chart -->
     <script defer src="js/eurostat_employment_trends.js"></script>
 
+    <!-- Balanced annual distributions: Economy & Workplace Impact -->
+    <script defer src="js/ai-hiring-ridgeline.js"></script>
 </head>
 
 <body>
@@ -354,6 +356,83 @@
             
             </article>
 
+            <article id="ai-hiring-ridgeline" class="ai-hiring-viz">
+                <p class="ai-hiring-eyebrow">Economy &amp; Workplace Impact · Time &amp; distributions</p>
+                <h3>The Changing Landscape of AI Hiring</h3>
+                <p>
+                    Across the same 45 countries, annual mean indices were predominantly
+                    positive in 2018–2020, predominantly negative in 2022–2023,
+                    and predominantly positive again in 2024–2025.
+                    Each ridge shows how country values were distributed in one year.
+                </p>
+                <div class="ai-hiring-controls">
+                    <div>
+                        <label for="ai-hiring-country">Find a country</label>
+                        <select id="ai-hiring-country" disabled>
+                            <option value="">All countries · distribution</option>
+                        </select>
+                    </div>
+                    <button id="ai-hiring-reset" type="button" disabled>Reset country</button>
+                    <div>
+                        <label for="ai-hiring-year">Explore year</label>
+                        <select id="ai-hiring-year" disabled aria-controls="ai-hiring-year-detail"></select>
+                    </div>
+                </div>
+                <div class="ai-hiring-legend" aria-label="Chart legend">
+                    <span><span class="ai-hiring-key ai-hiring-key-median"></span>Median</span>
+                    <span><span class="ai-hiring-key ai-hiring-key-zero"></span>Zero</span>
+                    <span><span class="ai-hiring-key ai-hiring-key-country"></span>Selected country</span>
+                </div>
+                <figure class="ai-hiring-figure">
+                    <div class="ai-hiring-chart"><p>Loading annual distributions…</p></div>
+                    <figcaption>
+                        X: annual mean of monthly index values. Ridge height: estimated
+                        density across countries, on one shared scale.
+                        “Positive” is the share of observed country means above zero.
+                        Hover, tap or focus a year for statistics; use arrow keys to move between ridges.
+                    </figcaption>
+                </figure>
+                <p id="ai-hiring-year-detail" class="ai-hiring-year-detail" aria-live="polite"></p>
+                <p id="ai-hiring-status" class="ai-hiring-status" role="status"></p>
+                <div id="ai-hiring-country-detail" class="ai-hiring-country-detail" hidden>
+                    <table>
+                        <caption id="ai-hiring-country-caption"></caption>
+                        <thead><tr><th scope="col">Year</th><th scope="col">Annual mean index</th><th scope="col">Months</th></tr></thead>
+                        <tbody id="ai-hiring-country-values"></tbody>
+                    </table>
+                </div>
+                <details class="ai-hiring-method">
+                    <summary>How to read this chart &amp; methodology</summary>
+                    <p>
+                        This indicator concerns human AI talent hiring relative to overall hiring.
+                        It does not count AI systems or total hires. Positive values indicate a
+                        positive relative hiring signal; negative values do not mean layoffs.
+                        These patterns do not establish that AI caused employment changes.
+                    </p>
+                    <p>
+                        Monthly observations are averaged within each country and year.
+                        Countries need at least 11 valid months in every year; all 45 retained
+                        countries have 12. Each country receives equal weight.
+                        Gaussian density estimates use one bandwidth (0.03874) and one height
+                        scale for all eight years. Selecting a country only adds position markers.
+                    </p>
+                    <p>
+                        The exact transformation and smoothing window of this CSV remain
+                        unconfirmed: related LinkedIn/OECD documentation uses differing
+                        formulations. We therefore retain the neutral index label.
+                        Annual averages summarize the supplied monthly indicator; they are
+                        not independently calculated annual hiring growth rates.
+                        LinkedIn coverage is selective, so this is not a worldwide estimate.
+                        <a href="metadata/ai_hiring_ridgeline.md">Full methodology and validation</a>.
+                    </p>
+                </details>
+                <p class="ai-hiring-source">
+                    Source:
+                    <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf#page=43">Stanford AI Index 2026 / LinkedIn, Figure 4.4.16</a>.
+                    <a href="https://oecd.ai/en/linkedin">LinkedIn/OECD methodology</a>.
+                    45 equally weighted countries · 2018–2025.
+                </p>
+            </article>
         </section>
 
     </main>
