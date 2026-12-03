@@ -17,7 +17,7 @@
     <script defer src="js/planning.js"></script>
     <script defer src="js/public-opinion.js"></script>
     <script src="js/anthropic-automation.js" defer></script>
-
+    <script src="js/anthropic-distribution.js" defer></script>
     <!-- BLS Employment Change Chart -->
     <script defer src="js/employment-change_barchart.js"></script>
     
@@ -232,6 +232,32 @@
                 AI usage patterns, not measured job displacement.
             </p>
             </div>
+            </article>
+
+            <!-- Anthropic: Distribution of Automation Across Activities -->
+            <article id="anthropic-distribution" class="anthropic-distribution-section">
+
+                <h3>How Consistent Is AI Automation Across Work Activities?</h3>
+
+                <p>
+                    Explore how automation rates vary among individual work activities
+                    within the most frequently observed activity families.
+                    Each dot represents an intermediate work activity (IWA),
+                    while the boxplots summarize the distribution within each family.
+                </p>
+
+                <div id="anthropic-distribution-chart">
+                    <p>Loading automation distribution...</p>
+                </div>
+
+                <p class="anthropic-distribution-note">
+                    Source: Anthropic Economic Index, May 2026,
+                    global Claude Chat/Cowork usage.
+                    Each activity is weighted equally in the boxplot.
+                    Automation rates reflect observed AI usage patterns,
+                    not measured job replacement.
+                </p>
+
             </article>
 
             <article>
