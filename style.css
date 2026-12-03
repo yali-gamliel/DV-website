@@ -1202,3 +1202,51 @@ footer p {
         font-size: 13px;
     }
 }
+
+/* Website section organization — shared layout, existing chart styles retained */
+.section-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 30px;
+}
+.section-navigation a {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 600;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D6;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.section-navigation a:hover {
+    background: #F1F6FC;
+    text-decoration: underline;
+}
+.visualization-section { scroll-margin-top: 20px; }
+.visualization-section > .section-subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #002677;
+    margin: 0 0 10px;
+}
+.visualization-section > .section-intro { margin: 0 0 24px; }
+.visualization-section > article { margin-top: 24px; }
+.visualization-section > article > h3 {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1.2rem;
+    color: #002677;
+    margin-top: 0;
+}
+#eurostat-chart-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1.1rem;
+    color: #002677;
+    margin: 0 0 12px;
+}
+@media (max-width: 600px) {
+    .section-navigation { gap: 8px; margin-bottom: 20px; }
+    .section-navigation a { flex-basis: 100%; }
+    .visualization-section > article { margin-top: 20px; }
+}
