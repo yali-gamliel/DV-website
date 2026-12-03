@@ -101,8 +101,52 @@
             </ul>
         </section>
 
-        <section id="visualizations">
-            <h2>Visualizations</h2>
+        <nav class="section-navigation" aria-label="Visualization sections">
+            <a href="#comparing-categories">Comparing Categories</a>
+            <a href="#exploring-change-distributions">Exploring Change and Distributions</a>
+        </nav>
+
+        <section id="comparing-categories" class="visualization-section" aria-labelledby="comparing-categories-heading">
+            <h2 id="comparing-categories-heading">Comparing Categories</h2>
+            <p class="section-subtitle">Comparing perceptions, capabilities, AI usage and employment outlooks</p>
+            <p class="section-intro">We begin by comparing public expectations, AI planning capabilities, observed AI usage and projected employment outcomes across categories.</p>
+
+            <article id="public-opinion" class="opinion-viz">
+                <h3>Will AI Improve Our Jobs — or the Job Market?</h3>
+                <p>
+                    Across countries, how optimistic are people that increased AI
+                    use will improve their own job, the job market, and their
+                    country's economy over the next 3–5 years?
+                </p>
+
+                <div class="opinion-controls">
+                    <label for="opinion-sort">Sort countries:</label>
+                    <select id="opinion-sort" name="opinion-sort">
+                        <option value="gap" selected>Difference: own job minus job market</option>
+                        <option value="alphabetical">Alphabetically</option>
+                    </select>
+                </div>
+
+                <div class="opinion-scale-wrap">
+                    <span>Share expecting improvement (0–100%)</span>
+                    <div id="opinion-scale"></div>
+                </div>
+
+                <figure class="opinion-figure">
+                    <div id="opinion-chart" class="opinion-chart-scroll">
+                        <p>Loading public opinion heatmap...</p>
+                    </div>
+                    <figcaption id="opinion-summary">
+                        Comparing expectations across countries.
+                    </figcaption>
+                </figure>
+                <p id="opinion-status" class="opinion-status" role="status"></p>
+
+                <p class="opinion-source">
+                    Source: Stanford AI Index 2026, Figure 9.1.6
+                    (Ipsos, 2025).
+                </p>
+            </article>
 
             <article id="planning-robustness" class="planning-viz">
                 <h3>How Robust Is AI Planning?</h3>
@@ -159,43 +203,6 @@
                 </p>
             </article>
 
-            <article id="public-opinion" class="opinion-viz">
-                <h3>Will AI Improve Our Jobs — or the Job Market?</h3>
-                <p>
-                    Across countries, how optimistic are people that increased AI
-                    use will improve their own job, the job market, and their
-                    country's economy over the next 3–5 years?
-                </p>
-
-                <div class="opinion-controls">
-                    <label for="opinion-sort">Sort countries:</label>
-                    <select id="opinion-sort" name="opinion-sort">
-                        <option value="gap" selected>Difference: own job minus job market</option>
-                        <option value="alphabetical">Alphabetically</option>
-                    </select>
-                </div>
-
-                <div class="opinion-scale-wrap">
-                    <span>Share expecting improvement (0–100%)</span>
-                    <div id="opinion-scale"></div>
-                </div>
-
-                <figure class="opinion-figure">
-                    <div id="opinion-chart" class="opinion-chart-scroll">
-                        <p>Loading public opinion heatmap...</p>
-                    </div>
-                    <figcaption id="opinion-summary">
-                        Comparing expectations across countries.
-                    </figcaption>
-                </figure>
-                <p id="opinion-status" class="opinion-status" role="status"></p>
-
-                <p class="opinion-source">
-                    Source: Stanford AI Index 2026, Figure 9.1.6
-                    (Ipsos, 2025).
-                </p>
-            </article>
-
             <article>
                 <h3>AI at Work: Automation and Augmentation</h3>
                 <p>
@@ -234,95 +241,21 @@
             </div>
             </article>
 
-            <!-- Anthropic: Distribution of Automation Across Activities -->
-            <article id="anthropic-distribution" class="anthropic-distribution-section">
-
-                <h3>How Consistent Is AI Automation Across Work Activities?</h3>
-
-                <p>
-                    Explore how automation rates vary among individual work activities
-                    within the most frequently observed activity families.
-                    Each dot represents an intermediate work activity (IWA),
-                    while the boxplots summarize the distribution within each family.
+            <article id="employment-waffle" class="employment-waffle-section">
+            
+                <h3>Are Most Occupations Expected to Grow or Decline?</h3>
+            
+                <p class="waffle-intro">
+                    What share of U.S. occupations are projected to grow,
+                    decline, or remain unchanged between 2025 and 2035?
                 </p>
-
-                <div id="anthropic-distribution-chart">
-                    <p>Loading automation distribution...</p>
-                </div>
-
-                <p class="anthropic-distribution-note">
-                    Source: Anthropic Economic Index, May 2026,
-                    global Claude Chat/Cowork usage.
-                    Each activity is weighted equally in the boxplot.
-                    Automation rates reflect observed AI usage patterns,
-                    not measured job replacement.
-                </p>
-
-            </article>
-
-            <article>
-                <h3>Employment Trends and Future Projections</h3>
-                <p>
-                    Exploring historical employment patterns in European occupations
-                    and projected changes in U.S. occupations.
-                </p>
-                <p>Coming soon.</p>
-            </article>
-
-            <!-- ========================================= -->
-            <!-- Visualization: EUROSTAT Employment Trends -->
-            <!-- ========================================= -->
             
-            <article id="eurostat-section">
-            
-                <h2>Employment Trends in Europe</h2>
-            
-                <p>Explore occupational employment between 2016 and 2025.</p>
-            
-                <!-- Comparison mode -->
-                <div class="eurostat-mode-switch">
-            
-                    <button id="eurostat-mode-occupations"
-                            class="eurostat-mode-button active">
-                        Compare occupations
-                    </button>
-            
-                    <button id="eurostat-mode-countries"
-                            class="eurostat-mode-button">
-                        Compare countries
-                    </button>
-            
-                </div>
-            
-                <div class="eurostat-layout">
-            
-                    <!-- Selection panel -->
-                    <div class="eurostat-controls">
-            
-                        <div id="eurostat-country-container"></div>
-            
-                        <div id="eurostat-occupation-container"></div>
-            
-                    </div>
-            
-                    <!-- Chart panel -->
-                    <div class="eurostat-chart-panel">
-            
-                        <h3 id="eurostat-chart-title"></h3>
-            
-                        <div id="eurostat-chart">
-                            <p>The employment chart will appear here.</p>
-                        </div>
-            
-                        <div id="eurostat-legend"></div>
-            
-                    </div>
-            
+                <div class="waffle-panel">
+                    <div id="employment-waffle-chart"></div>
                 </div>
             
             </article>
-            
-            <!-- BLS: Projected Employment Change, 2025–2035 -->
+
             <article id="employment-change" class="employment-change-section">
             
                 <h3>Which Occupations Are Expected to Grow or Decline?</h3>
@@ -365,21 +298,85 @@
                 </p>
             
             </article>
+        </section>
 
-            <!-- BLS: Occupational Growth vs. Decline Waffle Chart -->
-            <article id="employment-waffle" class="employment-waffle-section">
+        <section id="exploring-change-distributions" class="visualization-section" aria-labelledby="exploring-change-distributions-heading">
+            <h2 id="exploring-change-distributions-heading">Exploring Change and Distributions</h2>
+            <p class="section-subtitle">How are employment patterns evolving, and what do distributions reveal about AI's role in the workplace?</p>
+            <p class="section-intro">After comparing AI capabilities, public expectations, and occupational categories, we now explore how workplace indicators evolve over time and vary across groups. Historical employment trends, activity-level automation distributions, and international AI hiring patterns provide complementary perspectives on the changing world of work.</p>
+
+            <article id="eurostat-section">
             
-                <h3>Are Most Occupations Expected to Grow or Decline?</h3>
+                <h3>Employment Trends in Europe</h3>
             
-                <p class="waffle-intro">
-                    What share of U.S. occupations are projected to grow,
-                    decline, or remain unchanged between 2025 and 2035?
-                </p>
+                <p>Explore occupational employment between 2016 and 2025.</p>
             
-                <div class="waffle-panel">
-                    <div id="employment-waffle-chart"></div>
+                <!-- Comparison mode -->
+                <div class="eurostat-mode-switch">
+            
+                    <button id="eurostat-mode-occupations"
+                            class="eurostat-mode-button active">
+                        Compare occupations
+                    </button>
+            
+                    <button id="eurostat-mode-countries"
+                            class="eurostat-mode-button">
+                        Compare countries
+                    </button>
+            
                 </div>
             
+                <div class="eurostat-layout">
+            
+                    <!-- Selection panel -->
+                    <div class="eurostat-controls">
+            
+                        <div id="eurostat-country-container"></div>
+            
+                        <div id="eurostat-occupation-container"></div>
+            
+                    </div>
+            
+                    <!-- Chart panel -->
+                    <div class="eurostat-chart-panel">
+            
+                        <h4 id="eurostat-chart-title"></h4>
+            
+                        <div id="eurostat-chart">
+                            <p>The employment chart will appear here.</p>
+                        </div>
+            
+                        <div id="eurostat-legend"></div>
+            
+                    </div>
+            
+                </div>
+            
+            </article>
+
+            <article id="anthropic-distribution" class="anthropic-distribution-section">
+
+                <h3>How Consistent Is AI Automation Across Work Activities?</h3>
+
+                <p>
+                    Explore how automation rates vary among individual work activities
+                    within the most frequently observed activity families.
+                    Each dot represents an intermediate work activity (IWA),
+                    while the boxplots summarize the distribution within each family.
+                </p>
+
+                <div id="anthropic-distribution-chart">
+                    <p>Loading automation distribution...</p>
+                </div>
+
+                <p class="anthropic-distribution-note">
+                    Source: Anthropic Economic Index, May 2026,
+                    global Claude Chat/Cowork usage.
+                    Each activity is weighted equally in the boxplot.
+                    Automation rates reflect observed AI usage patterns,
+                    not measured job replacement.
+                </p>
+
             </article>
 
             <article id="ai-hiring-ridgeline" class="ai-hiring-viz">
