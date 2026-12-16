@@ -1251,7 +1251,86 @@ footer p {
     .visualization-section > article { margin-top: 20px; }
 }
 
+/* ==========================================
+   EUROSTAT Employment Change Map
+   ========================================== */
 
+#eurostat-map-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+#eurostat-map-section * {
+    box-sizing: border-box;
+}
+
+/* Main layout */
+
+.eurostat-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 18px;
+    align-items: start;
+}
+
+/* Occupation selection panel */
+
+.eurostat-map-controls {
+    min-width: 0;
+    padding: 14px;
+    background: #f8f9fb;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+
+.eurostat-map-controls h4 {
+    margin: 0 0 10px;
+    font-size: 13px;
+}
+
+/* Map panel */
+
+.eurostat-map-panel {
+    min-width: 0;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+
+#eurostat-map-title {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.eurostat-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Country shapes */
+
+.eurostat-map-country {
+    cursor: pointer;
+    transition: fill 0.2s ease;
+}
+
+.eurostat-map-country:hover {
+    stroke: #555555;
+    stroke-width: 1.5px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+    .eurostat-map-layout {
+        grid-template-columns: 1fr;
+    }
+}
 /* ==========================================
    EUROSTAT Map Occupation Tree
    ========================================== */
