@@ -1250,3 +1250,128 @@ footer p {
     .section-navigation a { flex-basis: 100%; }
     .visualization-section > article { margin-top: 20px; }
 }
+
+
+/* ==========================================
+   EUROSTAT Map Occupation Tree
+   ========================================== */
+
+#eurostat-map-occupation-tree {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.eurostat-map-tree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 2px 0;
+}
+
+.eurostat-map-tree-children {
+    margin-left: 8px;
+    padding-left: 6px;
+    border-left: 1px solid #d5dbe2;
+}
+
+.eurostat-map-expand-button,
+.eurostat-map-expand-placeholder {
+    width: 18px;
+    min-width: 18px;
+}
+
+.eurostat-map-expand-button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #7b8794;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.eurostat-map-option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.eurostat-map-option-row input {
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #6b95bd;
+    cursor: pointer;
+}
+
+.eurostat-map-major-occupation {
+    font-weight: 600;
+}
+
+.eurostat-map-disabled {
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+.eurostat-map-disabled input {
+    cursor: not-allowed;
+}
+
+.eurostat-map-selection-count {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #777;
+}
+
+/* Map and color legend layout */
+
+.eurostat-map-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 5px;
+    align-items: center;
+}
+
+#eurostat-map-chart {
+    min-width: 0;
+}
+
+
+/* Color legend */
+
+#eurostat-map-legend {
+    width: 100%;
+}
+
+.eurostat-map-legend-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.eurostat-map-legend-title {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #444;
+}
+
+.eurostat-map-legend-axis text {
+    font-size: 11px;
+    fill: #555;
+}
+
+.eurostat-map-legend-axis line {
+    stroke: #999;
+}
+
+.eurostat-map-legend-axis path {
+    display: none;
+}
+
+.eurostat-map-legend-label {
+    font-size: 11px;
+    fill: #555;
+}
