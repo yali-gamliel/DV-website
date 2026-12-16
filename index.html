@@ -26,7 +26,10 @@
 
     <!-- EUROSTAT Employment Trends Chart -->
     <script defer src="js/eurostat_employment_trends.js"></script>
-
+    
+    <!-- EUROSTAT Employment heat map -->
+    <script defer src="js/eurostat_employment_change_heatmap.js"></script>
+    
     <!-- Balanced annual distributions: Economy & Workplace Impact -->
     <script defer src="js/ai-hiring-ridgeline.js"></script>
 </head>
@@ -455,6 +458,53 @@
                     <a href="https://oecd.ai/en/linkedin">LinkedIn/OECD methodology</a>.
                     45 equally weighted countries · 2018–2025.
                 </p>
+            </article>
+
+            <!-- ========================================= -->
+            <!-- EUROSTAT Employment Change Map           -->
+            <!-- ========================================= -->
+            
+            <article id="eurostat-map-section">
+            
+                <h3>Employment Change Across Europe</h3>
+            
+                <p>
+                    Explore how employment in selected occupations
+                    changed across European countries between 2022 and 2025.
+                </p>
+            
+                <div class="eurostat-map-layout">
+            
+                    <!-- Occupation selection panel -->
+                    <div class="eurostat-map-controls">
+            
+                        <h4>Select occupations</h4>
+            
+                        <div id="eurostat-map-occupation-tree"></div>
+            
+                    </div>
+            
+                    <!-- Map panel -->
+                    <div class="eurostat-map-panel">
+            
+                        <h3 id="eurostat-map-title">
+                            Employment Change, 2022–2025 (Employment in thousands)
+                        </h3>
+            
+                        <div class="eurostat-map-content">
+            
+                            <div id="eurostat-map-chart">
+                                <p>Loading European map...</p>
+                            </div>
+            
+                            <div id="eurostat-map-legend"></div>
+            
+                        </div>
+            
+                    </div>
+            
+                </div>
+            
             </article>
         </section>
 
