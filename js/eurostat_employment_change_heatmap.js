@@ -3,9 +3,9 @@
 // ==========================================
 
 // Data paths
-const EUROSTAT_MAP_PATH = "data/europe_countries.geojson";
-const EUROSTAT_MAP_EMPLOYMENT_PATH = "data/eurostat_employment_trends_clean.json";
-const EUROSTAT_MAP_TREE_PATH = "data/eurostat_occupation_tree.json";
+const EUROSTAT_MAP_PATH = "data/processed/europe_countries.geojson";
+const EUROSTAT_MAP_EMPLOYMENT_PATH = "data/processed/eurostat_employment_trends_clean.json";
+const EUROSTAT_MAP_TREE_PATH = "data/processed/eurostat_occupation_tree.json";
 
 // Global data
 let eurostatMapGeoData = null;
