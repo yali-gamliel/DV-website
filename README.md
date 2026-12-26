@@ -32,3 +32,12 @@ All team members share a similar background: we have a solid foundation in gener
 * Jupyter Notebooks to document each step of the data manipulation process,        ensuring that our data processing is fully reproducible.
 
 * The processed data will be exported as CSV or JSON files, stored in the          repository, and loaded asynchronously into our charts using D3.js.
+
+
+## Research website
+
+- [Research website (published GitHub Pages)](https://yali-gamliel.github.io/DV-website/research.html)
+- [Research page on Mishelle’s branch](https://github.com/yali-gamliel/DV-website/blob/mishelle---feature/bls-employment-change/research.html)
+- [Download this branch as ZIP](https://github.com/yali-gamliel/DV-website/archive/refs/heads/mishelle---feature/bls-employment-change.zip)
+
+To preview the latest branch version, including Compare Occupations, extract the ZIP, open the folder in VS Code, and open `research.html` with Live Server. GitHub Pages displays the published `main` version until the branch is merged and deployed.
