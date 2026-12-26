@@ -1,6 +1,9 @@
 # Website setup
 Mapping the Impact of AI through Data – Data Visualization Project
 
+- [Original Website](https://yali-gamliel.github.io/DV-website/)
+- [New Research Website](https://yali-gamliel.github.io/DV-website/research.html)
+
 # Team : Pola
 * Yali Gamliel - 10647957
 * Boaz Benush - 10648563
