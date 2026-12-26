@@ -1,0 +1,1497 @@
+/* 1. GENERAL SETTINGS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #F7F8FA;
+    color: #25282A;
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* 2. TYPOGRAPHY */
+
+h1, h2, h3 {
+    font-family: 'Roboto Slab', serif;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #002677;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #002677;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+
+/* 3. HEADER */
+
+header {
+    text-align: center;
+    padding: 90px 20px 75px;
+    background-color: #002677;
+    border-bottom: 5px solid #199BFC;
+}
+
+header h1 {
+    max-width: 900px;
+    margin: 0 auto 25px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #D9D9D6;
+}
+
+.team {
+    display: inline-block;
+    padding: 10px 22px;
+    margin-top: 15px;
+    border-radius: 25px;
+    background-color: #FFFFFF;
+    color: #002677;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+
+/* 4. MAIN CONTENT */
+
+main {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 55px 20px;
+}
+
+section {
+    background-color: #FFFFFF;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    border: 1px solid #D9D9D6;
+    box-shadow: 0 5px 18px rgba(0, 38, 119, 0.07);
+}
+
+section h2 {
+    border-bottom: 2px solid #199BFC;
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+
+/* 5. LINKS */
+
+a {
+    color: #002677;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: #0077CC;
+}
+
+a:focus-visible {
+    outline: 2px solid #199BFC;
+    outline-offset: 4px;
+}
+
+
+/* 6. DATA SOURCES */
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+
+/* 7. VISUALIZATION CARDS */
+
+article {
+    background-color: #F1F6FC;
+    border: 1px solid #D9D9D6;
+    border-left: 4px solid #199BFC;
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 20px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 38, 119, 0.10);
+}
+
+article h3 {
+    margin-top: 0;
+}
+
+
+/* 8. FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    background-color: #002677;
+    color: #FFFFFF;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* 9. RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 60px 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    article {
+        padding: 18px;
+    }
+
+    .team {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* 10. PLANNING ROBUSTNESS GROUPED BAR CHART */
+
+.planning-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 12px;
+}
+
+.planning-controls label {
+    font-weight: 600;
+}
+
+.planning-controls select {
+    min-width: 165px;
+    padding: 9px 12px;
+    border: 1px solid #8B9BAA;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #25282A;
+    font: inherit;
+}
+
+.planning-controls select:focus-visible,
+.planning-glossary summary:focus-visible {
+    outline: 2px solid #199BFC;
+    outline-offset: 3px;
+}
+
+.planning-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.93rem;
+    margin: 12px 0;
+}
+
+.planning-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.planning-swatch {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border-radius: 2px;
+}
+
+.planning-standard { background: #1766a6; }
+.planning-obfuscated { background: #cc722d; }
+
+.planning-figure { margin: 0; }
+
+.planning-chart-scroll {
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D6;
+    border-radius: 8px;
+    padding: 10px 4px;
+}
+
+.planning-chart-scroll svg {
+    display: block;
+    width: 100%;
+    min-width: 670px;
+    height: auto;
+}
+
+.planning-axis text {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 13px;
+    fill: #39434c;
+}
+
+.planning-axis path,
+.planning-axis line {
+    stroke: #87949c;
+}
+
+.planning-grid line {
+    stroke: #E5EAF0;
+}
+
+.planning-grid path { display: none; }
+
+.planning-axis-title {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 15px;
+    fill: #39434c;
+}
+
+.planning-domain-group rect:focus-visible {
+    outline: none;
+    stroke: #111111;
+    stroke-width: 3px;
+}
+
+.planning-figure figcaption {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.planning-glossary {
+    margin-top: 18px;
+}
+
+.planning-glossary summary {
+    color: #002677;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.planning-glossary ul { margin: 10px 0 0; }
+.planning-glossary li { margin-bottom: 5px; }
+
+.planning-source {
+    font-size: 0.86rem;
+    color: #515d68;
+    margin-top: 16px;
+}
+
+.planning-status {
+    color: #A22D2D;
+    margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+    .planning-chart-scroll svg { min-width: 670px; }
+}
+
+
+/* 11. PUBLIC OPINION HEATMAP */
+
+.opinion-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.opinion-controls label { font-weight: 600; }
+
+.opinion-controls select {
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #8B9BAA;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #25282A;
+    font: inherit;
+}
+
+.opinion-controls select:focus-visible {
+    outline: 2px solid #199BFC;
+    outline-offset: 3px;
+}
+
+.opinion-scale-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-bottom: 12px;
+    font-size: 0.91rem;
+}
+
+#opinion-scale { width: 330px; max-width: 100%; }
+#opinion-scale svg { display: block; width: 100%; height: auto; }
+
+.opinion-figure { margin: 0; }
+
+.opinion-chart-scroll {
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D6;
+    border-radius: 8px;
+    padding: 9px 5px;
+}
+
+.opinion-chart-scroll svg {
+    width: 100%;
+    min-width: 670px;
+    height: auto;
+    display: block;
+}
+
+.opinion-axis-title {
+    font-family: 'Fira Sans', sans-serif;
+    fill: #39434c;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.opinion-country-label,
+.opinion-scale-label {
+    font-family: 'Fira Sans', sans-serif;
+    fill: #39434c;
+    font-size: 13px;
+}
+
+.opinion-cell-label {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.opinion-global-row .opinion-country-label { font-weight: 700; }
+.opinion-global-separator { stroke: #7b8793; stroke-width: 1.5; }
+
+.opinion-country-row rect:focus-visible,
+.opinion-global-row rect:focus-visible {
+    outline: none;
+    stroke: #121212;
+    stroke-width: 2.5px;
+}
+
+.opinion-figure figcaption {
+    margin-top: 12px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.opinion-source {
+    font-size: 0.86rem;
+    color: #515d68;
+    margin-top: 16px;
+}
+
+.opinion-status { color: #A22D2D; }
+
+@media (max-width: 600px) {
+    .opinion-chart-scroll svg { min-width: 670px; }
+}
+
+/* Anthropic — Automation vs. Augmentation */
+
+.anthropic-visualization {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.anthropic-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(180px, 3fr) 110px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.anthropic-label {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.anthropic-bar {
+    display: flex;
+    height: 24px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #e5e7eb;
+}
+
+.anthropic-automation {
+    height: 100%;
+    background-color: #e76f51;
+}
+
+.anthropic-augmentation {
+    height: 100%;
+    background-color: #2a9d8f;
+}
+
+.anthropic-prevalence {
+    font-size: 13px;
+    color: #555;
+    text-align: right;
+    white-space: nowrap;
+}
+
+#anthropic-breadcrumb {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+    .anthropic-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        margin-bottom: 20px;
+    }
+
+    .anthropic-prevalence {
+        text-align: left;
+    }
+}
+.anthropic-legend {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.anthropic-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.anthropic-legend-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+.anthropic-clickable {
+    cursor: pointer;
+}
+
+.anthropic-clickable:hover {
+    background-color: rgba(42, 157, 143, 0.08);
+}
+
+.anthropic-clickable:focus-visible {
+    outline: 2px solid #2a9d8f;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+
+/* ==========================================
+   EUROSTAT Employment Trends
+   ========================================== */
+
+#eurostat-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+#eurostat-section * {
+    box-sizing: border-box;
+}
+
+
+/* Comparison mode buttons */
+
+.eurostat-mode-switch {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.eurostat-mode-button {
+    padding: 11px 22px;
+    border: 1px solid #d5dbe2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.eurostat-mode-button:hover {
+    background: #f0f3f6;
+}
+
+.eurostat-mode-button.active {
+    background: #dce8f4;
+    border-color: #9eb9d5;
+    color: #355b82;
+    font-weight: 600;
+}
+
+
+/* Main layout */
+
+.eurostat-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* Selection panel */
+
+.eurostat-controls {
+    padding: 14px;
+    min-width: 0;
+    background: #f8f9fb;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+
+.eurostat-controls h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+#eurostat-country-container {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #dfe3e8;
+}
+
+
+/* Country dropdown */
+
+.eurostat-country-dropdown {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #d5dbe2;
+    border-radius: 5px;
+    background: white;
+    font-size: 12px;
+}
+
+
+/* Scrollable selection lists */
+
+.eurostat-country-list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.eurostat-occupation-tree {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+
+/* Occupation tree */
+
+.eurostat-tree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 5px 0;
+}
+
+.eurostat-tree-children {
+    margin-left: 12px;
+    padding-left: 10px;
+    border-left: 1px solid #d5dbe2;
+}
+
+.eurostat-expand-button,
+.eurostat-expand-placeholder {
+    width: 18px;
+    min-width: 18px;
+}
+
+.eurostat-expand-button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #7b8794;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.eurostat-major-occupation {
+    font-weight: 600;
+}
+
+
+/* Selection options */
+
+.eurostat-option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.eurostat-tree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 2px 0;
+}
+
+.eurostat-tree-children {
+    margin-left: 8px;
+    padding-left: 6px;
+    border-left: 1px solid #d5dbe2;
+}
+
+.eurostat-option-row input {
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #6b95bd;
+    cursor: pointer;
+}
+
+.eurostat-no-data {
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+.eurostat-no-data input {
+    cursor: not-allowed;
+}
+
+
+/* Chart panel */
+
+.eurostat-chart-panel {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+#eurostat-chart-title {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+
+    .eurostat-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .eurostat-mode-switch {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================================
+   EUROSTAT Line Chart
+   ========================================== */
+
+.eurostat-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* Axes */
+
+.eurostat-axis text {
+    font-size: 14px;
+    fill: #666;
+}
+
+.eurostat-axis-label {
+    font-size: 15px;
+    font-weight: 500;
+    fill: #555;
+}
+
+.eurostat-axis path,
+.eurostat-axis line {
+    stroke: #bfc6ce;
+}
+
+
+/* Grid lines */
+
+.eurostat-grid line {
+    stroke: #e4e8ec;
+    stroke-opacity: 0.8;
+}
+
+.eurostat-grid path {
+    display: none;
+}
+
+
+/* Empty selection */
+
+.eurostat-empty-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    color: #999;
+    font-size: 15px;
+}
+
+
+/* Tooltip */
+
+.eurostat-tooltip {
+    position: fixed;
+    display: none;
+    z-index: 9999;
+    pointer-events: none;
+
+    max-width: min(320px, calc(100vw - 20px));
+    padding: 14px 16px;
+
+    background: #ffffff;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #333;
+}
+
+.eurostat-tooltip-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.eurostat-tooltip-warning {
+    margin-top: 10px;
+    padding: 8px 10px;
+
+    background: #f8f8f8;
+    border-left: 3px solid #dc9c3e;
+
+    font-size: 12px;
+    color: #555;
+}
+
+
+/* Legend */
+
+#eurostat-legend {
+    margin-top: 5px;
+    padding-top: 12px;
+    border-top: 1px solid #e4e8ec;
+}
+
+#eurostat-legend h4 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #555;
+}
+
+.eurostat-legend-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.eurostat-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+}
+
+.eurostat-chart-note {
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #888;
+}
+
+.eurostat-legend-line {
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.eurostat-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+#eurostat-legend .eurostat-flags-title {
+    margin-top: 25px;
+}
+
+/* AI hiring ridgeline: isolated from the other visualization modules. */
+.ai-hiring-viz:hover { transform: none; }
+.ai-hiring-viz .ai-hiring-eyebrow {
+    margin: 0 0 8px;
+    color: #35566D;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+}
+.ai-hiring-viz h3 { font-size: clamp(1.2rem, 3vw, 1.65rem); }
+.ai-hiring-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 22px 0 16px; }
+.ai-hiring-controls label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+.ai-hiring-controls select, .ai-hiring-controls button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #6B8293;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #173F52;
+    font: inherit;
+}
+.ai-hiring-controls button { cursor: pointer; }
+.ai-hiring-controls button:disabled { color: #64727D; border-color: #AFBCC6; cursor: default; }
+.ai-hiring-controls select:focus-visible, .ai-hiring-controls button:focus-visible,
+.ai-hiring-method summary:focus-visible { outline: 3px solid #0077CC; outline-offset: 3px; }
+.ai-hiring-legend { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 0.85rem; color: #173F52; }
+.ai-hiring-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.ai-hiring-key { display: inline-block; flex: 0 0 auto; width: 18px; height: 12px; }
+.ai-hiring-key-median { border-left: 3px solid #173F52; width: 9px; }
+.ai-hiring-key-zero { border-top: 2px dashed #626E78; height: 0; }
+.ai-hiring-key-country { background: #AE4820; width: 9px; height: 9px; transform: rotate(45deg); }
+.ai-hiring-figure { margin: 16px 0 0; }
+.ai-hiring-chart { width: 100%; min-width: 0; background: #FFFFFF; border-radius: 6px; }
+.ai-hiring-svg { display: block; width: 100%; height: auto; overflow: visible; font: 13px 'Fira Sans', sans-serif; }
+.ai-hiring-density { fill: #8CB9C8; fill-opacity: 0.91; stroke: #2C7088; stroke-width: 1.6; }
+.ai-hiring-active .ai-hiring-density { fill: #5494AC; stroke: #173F52; stroke-width: 2.2; }
+.ai-hiring-ridge { cursor: pointer; outline: none; }
+.ai-hiring-ridge:focus-visible .ai-hiring-density { stroke: #002677; stroke-width: 3; }
+.ai-hiring-baseline { stroke: #6596A8; stroke-width: 1; }
+.ai-hiring-year-label { fill: #173F52; font-weight: 600; font-size: 14px; }
+.ai-hiring-share-label { fill: #35566D; font-size: 12px; }
+.ai-hiring-zero { stroke: #626E78; stroke-width: 1.5; stroke-dasharray: 5 4; pointer-events: none; }
+.ai-hiring-median line { stroke: #173F52; stroke-width: 2; }
+.ai-hiring-median circle { fill: #173F52; stroke: #FFFFFF; stroke-width: 0.7; }
+.ai-hiring-country-mark line { stroke: #AE4820; stroke-width: 2; stroke-dasharray: 3 2; }
+.ai-hiring-country-mark path { fill: #AE4820; stroke: #FFFFFF; stroke-width: 1.3; }
+.ai-hiring-axis { color: #4B6474; font: 12px 'Fira Sans', sans-serif; }
+.ai-hiring-axis-label { fill: #173F52; font-size: 13px; }
+.ai-hiring-tooltip rect { fill: #FFFFFF; stroke: #35566D; stroke-width: 1; }
+.ai-hiring-tooltip text { fill: #173F52; font-size: 12px; }
+.ai-hiring-tooltip-title { font-weight: 600; }
+.ai-hiring-hidden { display: none; }
+.ai-hiring-figure figcaption, .ai-hiring-source, .ai-hiring-status, .ai-hiring-method {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #35566D;
+}
+.ai-hiring-figure figcaption { margin-top: 12px; }
+.ai-hiring-year-detail { padding: 12px 14px; border-left: 3px solid #2C7088; background: #FFFFFF; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.ai-hiring-status { margin-top: 0; }
+.ai-hiring-country-detail table { width: 100%; border-collapse: collapse; background: #FFFFFF; font-size: 0.85rem; }
+.ai-hiring-country-detail caption { text-align: left; font-weight: 600; color: #173F52; padding: 10px 0; }
+.ai-hiring-country-detail th, .ai-hiring-country-detail td { padding: 5px 10px; text-align: right; border-bottom: 1px solid #D9E4EA; font-variant-numeric: tabular-nums; }
+.ai-hiring-country-detail th:first-child, .ai-hiring-country-detail td:first-child { text-align: left; }
+.ai-hiring-method { margin-top: 20px; }
+.ai-hiring-method summary { cursor: pointer; color: #002677; font-weight: 600; }
+.ai-hiring-source { border-top: 1px solid #CCD9E2; padding-top: 14px; margin-bottom: 0; }
+@media (max-width: 600px) {
+    .ai-hiring-viz { padding: 12px; }
+    .ai-hiring-controls > div:first-child { width: 100%; }
+    .ai-hiring-controls > div:first-child select { width: 100%; }
+    .ai-hiring-legend { gap: 8px 12px; font-size: 0.78rem; }
+    .ai-hiring-country-detail th, .ai-hiring-country-detail td { padding: 5px; }
+}
+
+
+
+/* ==================================================
+   Anthropic — Automation Distribution Boxplot
+   ================================================== */
+
+#anthropic-distribution-chart {
+    width: 100%;
+    min-width: 0;
+}
+
+#anthropic-distribution-chart .distribution-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Legend */
+
+#anthropic-distribution-chart .distribution-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    margin: 18px 0 20px;
+    font-size: 14px;
+}
+
+#anthropic-distribution-chart .distribution-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#anthropic-distribution-chart .distribution-legend-swatch {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+#anthropic-distribution-chart .distribution-swatch-box {
+    background: #a8dadc;
+}
+
+#anthropic-distribution-chart .distribution-swatch-median {
+    background: #173b60;
+}
+
+#anthropic-distribution-chart .distribution-swatch-whisker {
+    background: #475569;
+}
+
+#anthropic-distribution-chart .distribution-swatch-outlier {
+    background: #e76f51;
+}
+
+/* SVG chart */
+
+#anthropic-distribution-chart .distribution-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: "Fira Sans", sans-serif;
+}
+
+/* Tooltip */
+
+#anthropic-distribution-chart .distribution-tooltip {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 100;
+    pointer-events: none;
+    box-sizing: border-box;
+    width: min(270px, calc(100% - 24px));
+    max-width: 270px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #243447;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#anthropic-distribution-chart .distribution-tooltip[hidden] {
+    display: none;
+}
+
+#anthropic-distribution-chart .distribution-tooltip-subtitle {
+    color: #64748b;
+}
+
+#anthropic-distribution-chart .distribution-tooltip hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 8px 0;
+}
+
+/* Grid and reference line */
+
+#anthropic-distribution-chart .distribution-grid-line {
+    stroke: #d8e2eb;
+    stroke-width: 1;
+}
+
+#anthropic-distribution-chart .distribution-reference-line {
+    stroke: #64748b;
+    stroke-width: 1.4;
+    stroke-dasharray: 4 5;
+}
+
+/* Axes */
+
+#anthropic-distribution-chart .distribution-axis text {
+    fill: #243447;
+    font-size: 13px;
+}
+
+#anthropic-distribution-chart .distribution-axis-title {
+    fill: #243447;
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+/* Family labels */
+
+#anthropic-distribution-chart .distribution-family-label {
+    fill: #243447;
+    font-size: 13px;
+    font-weight: 600;
+    text-anchor: end;
+}
+
+#anthropic-distribution-chart .distribution-family-count {
+    fill: #64748b;
+    font-size: 11px;
+    text-anchor: end;
+}
+
+#anthropic-distribution-chart
+.distribution-compact .distribution-family-label,
+#anthropic-distribution-chart
+.distribution-compact .distribution-family-count {
+    text-anchor: start;
+}
+
+#anthropic-distribution-chart
+.distribution-compact .distribution-family-count {
+    font-size: 12px;
+}
+
+/* Boxplot */
+
+#anthropic-distribution-chart .distribution-whisker {
+    stroke: #475569;
+    stroke-width: 1.7;
+}
+
+#anthropic-distribution-chart .distribution-box {
+    fill: #a8dadc;
+    stroke: #367587;
+    stroke-width: 1.3;
+    rx: 3px;
+}
+
+#anthropic-distribution-chart .distribution-median {
+    stroke: #173b60;
+    stroke-width: 2.7;
+}
+
+#anthropic-distribution-chart .distribution-outlier {
+    fill: #e76f51;
+    stroke: #ffffff;
+    stroke-width: 1;
+    cursor: help;
+}
+
+/* Hover and interaction */
+
+#anthropic-distribution-chart .distribution-row-background {
+    fill: transparent;
+    pointer-events: none;
+}
+
+#anthropic-distribution-chart
+.distribution-row-active .distribution-row-background {
+    fill: #dceef2;
+}
+
+#anthropic-distribution-chart .distribution-hit-area {
+    fill: transparent;
+    cursor: help;
+}
+
+#anthropic-distribution-chart .distribution-hit-area:focus-visible,
+#anthropic-distribution-chart .distribution-outlier:focus-visible {
+    outline: 2px solid #173b60;
+    outline-offset: -2px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+    #anthropic-distribution-chart .distribution-legend {
+        gap: 8px 14px;
+        font-size: 12px;
+    }
+
+    #anthropic-distribution-chart
+    .distribution-compact .distribution-axis text {
+        font-size: 12px;
+    }
+
+    #anthropic-distribution-chart
+    .distribution-compact .distribution-axis-title {
+        font-size: 13px;
+    }
+}
+
+/* Website section organization — shared layout, existing chart styles retained */
+.section-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 30px;
+}
+.section-navigation a {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 600;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D6;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.section-navigation a:hover {
+    background: #F1F6FC;
+    text-decoration: underline;
+}
+.visualization-section { scroll-margin-top: 20px; }
+.visualization-section > .section-subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #002677;
+    margin: 0 0 10px;
+}
+.visualization-section > .section-intro { margin: 0 0 24px; }
+.visualization-section > article { margin-top: 24px; }
+.visualization-section > article > h3 {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1.2rem;
+    color: #002677;
+    margin-top: 0;
+}
+#eurostat-chart-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1.1rem;
+    color: #002677;
+    margin: 0 0 12px;
+}
+@media (max-width: 600px) {
+    .section-navigation { gap: 8px; margin-bottom: 20px; }
+    .section-navigation a { flex-basis: 100%; }
+    .visualization-section > article { margin-top: 20px; }
+}
+
+/* ==========================================
+   EUROSTAT Employment Change Map
+   ========================================== */
+
+#eurostat-map-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+#eurostat-map-section * {
+    box-sizing: border-box;
+}
+
+/* Main layout */
+
+.eurostat-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 18px;
+    align-items: start;
+}
+
+/* Occupation selection panel */
+
+.eurostat-map-controls {
+    min-width: 0;
+    padding: 14px;
+    background: #f8f9fb;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+
+.eurostat-map-controls h4 {
+    margin: 0 0 10px;
+    font-size: 13px;
+}
+
+/* Map panel */
+
+.eurostat-map-panel {
+    min-width: 0;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+
+#eurostat-map-title {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.eurostat-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Country shapes */
+
+.eurostat-map-country {
+    cursor: pointer;
+    transition: fill 0.2s ease;
+}
+
+.eurostat-map-country:hover {
+    stroke: #555555;
+    stroke-width: 1.5px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+    .eurostat-map-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================
+   EUROSTAT Map Occupation Tree
+   ========================================== */
+
+#eurostat-map-occupation-tree {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.eurostat-map-tree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 2px 0;
+}
+
+.eurostat-map-tree-children {
+    margin-left: 8px;
+    padding-left: 6px;
+    border-left: 1px solid #d5dbe2;
+}
+
+.eurostat-map-expand-button,
+.eurostat-map-expand-placeholder {
+    width: 18px;
+    min-width: 18px;
+}
+
+.eurostat-map-expand-button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #7b8794;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.eurostat-map-option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.eurostat-map-option-row input {
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #6b95bd;
+    cursor: pointer;
+}
+
+.eurostat-map-major-occupation {
+    font-weight: 600;
+}
+
+.eurostat-map-disabled {
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+.eurostat-map-disabled input {
+    cursor: not-allowed;
+}
+
+.eurostat-map-selection-count {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #777;
+}
+
+/* Map and color legend layout */
+
+.eurostat-map-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 5px;
+    align-items: center;
+}
+
+#eurostat-map-chart {
+    min-width: 0;
+}
+
+
+/* Color legend */
+
+#eurostat-map-legend {
+    width: 100%;
+}
+
+.eurostat-map-legend-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.eurostat-map-legend-title {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #444;
+}
+
+.eurostat-map-legend-axis text {
+    font-size: 11px;
+    fill: #555;
+}
+
+.eurostat-map-legend-axis line {
+    stroke: #999;
+}
+
+.eurostat-map-legend-axis path {
+    display: none;
+}
+
+.eurostat-map-legend-label {
+    font-size: 11px;
+    fill: #555;
+}
+
+/* ===================================================== */
+/* RESEARCH PAGE: FULL-WIDTH LAYOUT AND NAVIGATION         */
+/* ===================================================== */
+body.research-page {
+    margin: 0;
+    padding: 0;
+}
+.research-page main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.research-page main > section {
+    width: 100%;
+    margin: 0 0 24px;
+    padding: clamp(18px, 3vw, 35px);
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+}
+.research-page main > section:last-child {
+    margin-bottom: 0;
+}
+.research-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 30px;
+    padding: 16px 20px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #D9D9D6;
+}
+.research-nav a { font-weight: 500; }
+
+/* PART 1: PUBLIC PERCEPTION — ADD NEW STYLES HERE */
+
+/* PART 2: THE CURRENT REALITY — ADD NEW STYLES HERE */
+
+/* PART 3: THE FUTURE — ADD NEW STYLES HERE */
