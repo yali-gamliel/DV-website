@@ -1494,4 +1494,50 @@ body.research-page {
 
 /* PART 2: THE CURRENT REALITY — ADD NEW STYLES HERE */
 
+/* COMPARE OCCUPATIONS — scoped styles (Part 2) */
+#research-compare-occupations { color:#242b33; font-size:15px; line-height:1.55; }
+#research-compare-occupations h3 { font-family:"Roboto Slab",Georgia,serif; color:#143665; line-height:1.3; font-size:21px; margin:0 0 8px; }
+#research-compare-occupations h3.occupations-heading { font-size:23px; margin:0 0 14px; }
+#research-compare-occupations p { margin:0 0 14px; }
+#research-compare-occupations { border:1px solid #d5dfe6;border-left:4px solid #349cdb;border-radius:10px;background:#eff5fa;padding:24px;box-shadow:0 2px 8px #1835530a;margin-top:24px }
+#research-compare-occupations .mode { display:inline-block;border:1px solid #aac2d9;background:#dceaf5;border-radius:6px;color:#23486b;padding:9px 22px;font-weight:bold;margin:4px 0 20px }
+#research-compare-occupations .layout { display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px }
+#research-compare-occupations .sidebar, #research-compare-occupations .chart-card { background:white;border:1px solid #d7e0e5;border-radius:9px;padding:17px }
+#research-compare-occupations .sidebar { background:#f8fafc }
+#research-compare-occupations .label { display:block;font-weight:600;margin-bottom:8px }
+#research-compare-occupations select { font:inherit;width:100%;padding:8px 9px;border:1px solid #cbd4df;border-radius:5px;background:white;color:#24374a }
+#research-compare-occupations hr { border:0;border-top:1px solid #dde4ea;margin:17px 0 }
+#research-compare-occupations .tree { height:410px;overflow:auto;padding-right:3px;font-size:14px }
+#research-compare-occupations .node { display:flex;align-items:flex-start;gap:7px;line-height:1.45;padding:5px 0 }
+#research-compare-occupations .node input { accent-color:#527f9f;flex:none;margin:4px 0 0 }
+#research-compare-occupations .node label { cursor:pointer;flex:1 }
+#research-compare-occupations .toggle { border:0;background:transparent;color:#73869a;cursor:pointer;width:14px;height:20px;padding:0;flex:none }
+#research-compare-occupations .spacer { display:inline-block;width:14px;flex:none }
+#research-compare-occupations .children { padding-left:17px;border-left:1px solid #dce5ed;margin-left:6px }
+#research-compare-occupations .children[hidden] { display:none }
+#research-compare-occupations .chart-card { position:relative;min-width:0 }
+#research-compare-occupations .chart-wrap { width:100%;overflow:hidden;position:relative }
+#research-compare-occupations .chart-wrap svg { display:block;width:100%;height:auto }
+#research-compare-occupations .supplement { font-size:13px;color:#5a6876;margin-top:12px }
+#research-compare-occupations .legend { display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:7px 0 12px }
+#research-compare-occupations .legend-item { display:flex;align-items:center;gap:6px }
+#research-compare-occupations .swatch { width:18px;height:3px;border-radius:2px;display:inline-block }
+#research-compare-occupations .note { border-top:1px solid #e3e8ed;padding-top:12px;color:#526373;font-size:13px }
+#research-compare-occupations .source { font-size:12px;margin:10px 0 0;color:#627181 }
+#research-compare-occupations .clear { font:inherit;cursor:pointer;border:none;background:none;color:#396a93;text-decoration:underline;padding:0;font-size:13px }
+#research-compare-occupations .empty { height:280px;display:flex;align-items:center;justify-content:center;color:#667686 }
+#research-compare-occupations .tooltip { position:absolute;pointer-events:none;z-index:4;background:#fff;border:1px solid #c3d0db;box-shadow:0 4px 16px #16345025;border-radius:6px;padding:10px 12px;max-width:235px;font-size:13px;color:#263749;line-height:1.5 }
+#research-compare-occupations .tooltip[hidden] { display:none }
+#research-compare-occupations .tooltip strong { color:#143665 }
+#research-compare-occupations .foot { font-size:13px;color:#526373;margin-top:15px }
+#research-compare-occupations .selection-meta { display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:10px;color:#637180;font-size:12px }
+#research-compare-occupations .region-note { font-size:12px;color:#637180;margin:7px 0 0 }
+@media (max-width:750px) {
+#research-compare-occupations { padding:12px }
+#research-compare-occupations .layout { grid-template-columns:1fr }
+#research-compare-occupations .tree { height:230px }
+#research-compare-occupations .chart-card { padding:10px }
+}
+
+
 /* PART 3: THE FUTURE — ADD NEW STYLES HERE */

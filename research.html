@@ -16,6 +16,7 @@
     <!-- PART 1 SCRIPTS: END -->
 
     <!-- PART 2 SCRIPTS: START -->
+    <script defer src="js/research_compare_occupations.js"></script>
     <!-- PART 2 SCRIPTS: END -->
 
     <!-- PART 3 SCRIPTS: START -->
@@ -60,6 +61,33 @@
 
             <!-- Add observed AI usage, automation vs. augmentation and productivity research here. -->
             <!-- Add historical employment trends and employment change visualizations here. -->
+
+            <!-- COMPARE OCCUPATIONS: START (Europe and USA) -->
+            <div class="research-occupations panel" id="research-compare-occupations">
+            <h3 class="occupations-heading">Employment Trends in Europe and the United States</h3>
+            <p>Explore employment trends in selected occupations exposed to AI between 2016 and 2025. Select Total / All Occupations to compare with the overall labor market.</p>
+            <div class="mode">Compare occupations</div>
+            <div class="layout">
+            <aside class="sidebar">
+            <label class="label" for="research-occ-country">Select country</label>
+            <select id="research-occ-country"></select>
+            <p class="region-note" id="research-occ-region-note"></p><hr>
+            <div class="label">Select occupations</div>
+            <div class="tree" id="research-occ-tree"></div>
+            <div class="selection-meta"><span id="research-occ-selection-count"></span><button class="clear" id="research-occ-clear" type="button">Clear selection</button></div>
+            </aside>
+            <div class="chart-card">
+            <h3 id="research-occ-chart-title"></h3>
+            <div id="research-occ-chart-wrap" class="chart-wrap"><div id="research-occ-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-occ-tooltip" hidden></div></div>
+            <div class="legend" id="research-occ-legend"></div>
+            <div class="note" id="research-occ-note"></div>
+            <p class="source" id="research-occ-source"></p>
+            </div></div>
+            <p class="foot">Employment counts describe observed labor-market changes; the chart does not establish that AI caused them.</p>
+            </div>
+            <!-- COMPARE OCCUPATIONS: END -->
+
+            <!-- COMPARE COUNTRIES: add as a separate visualization here. -->
 
         </section>
         <!-- ===================================================== -->
