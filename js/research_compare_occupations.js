@@ -17,25 +17,47 @@
     return;
   }
 
-// Display-only filter: keep the complete source data and original trees intact.
-// Europe mirrors the existing map, including Sales workers (52), not all service workers (5).
-const euDisplayCodes = new Set(['TOTAL','1','11','12','13','14','2','21','22','23','24','25','26','3','31','32','33','34','35','4','41','42','43','44','52']);
-const usDisplayMajorCodes = new Set(['00-0000','11-0000','13-0000','15-0000','17-0000','19-0000','23-0000','25-0000','27-0000','41-0000','43-0000']);
-function filterEurope(nodes) {
+// Approved occupation shortlist: display only, leaving original counts and trees intact.
+// The US list excludes occupations missing any annual estimate (2016–2025).
+// Published parent totals still include children not present in the selector.
+const euDisplayCodes = new Set(['1', '11', '12', '13', '2', '21', '23', '24', '25', '26', '3', '31', '33', '34', '35', '4', '41', '42', '43', '44', '52']);
+const usDisplayCodes = new Set([
+  '11-0000', '11-1000', '11-1010', '11-1020', '11-2000', '11-2010', '11-2020', '11-2021', '11-2022', '11-2030', '11-3000', '11-3010',
+  '11-3020', '11-3030', '11-3050', '11-3060', '11-3070', '11-3110', '11-3120', '11-3130', '11-9040', '11-9120', '13-0000', '13-1000',
+  '13-1030', '13-1031', '13-1032', '13-1050', '13-1070', '13-1071', '13-1075', '13-1081', '13-1110', '13-1120', '13-1130', '13-1140',
+  '13-1150', '13-1160', '13-2000', '13-2010', '13-2020', '13-2030', '13-2040', '13-2052', '13-2053', '13-2060', '13-2070', '13-2071',
+  '13-2072', '13-2080', '13-2081', '13-2082', '15-0000', '15-1210', '15-1211', '15-1212', '15-1220', '15-1230', '15-1231', '15-1232',
+  '15-1241', '15-1244', '15-1251', '15-2000', '15-2010', '15-2020', '15-2030', '15-2040', '17-0000', '17-1000', '17-1010', '17-1011',
+  '17-1012', '17-1021', '17-2000', '17-2010', '17-2020', '17-2030', '17-2040', '17-2050', '17-2060', '17-2070', '17-2080', '17-2110',
+  '17-2112', '17-2120', '17-2130', '17-2140', '17-2150', '17-2160', '17-2170', '17-3010', '17-3011', '17-3012', '17-3013', '17-3020',
+  '19-0000', '19-2000', '19-2010', '19-2020', '19-2030', '19-2040', '19-3000', '19-3010', '19-3020', '19-3030', '19-3040', '19-3050',
+  '19-3091', '19-3092', '19-3093', '19-3094', '19-4060', '19-4092', '23-0000', '23-1000', '23-1010', '23-1011', '23-1012', '23-2000',
+  '23-2010', '23-2093', '25-0000', '25-1000', '25-1010', '25-1020', '25-1030', '25-1040', '25-1050', '25-1060', '25-1070', '25-1080',
+  '25-1110', '25-1120', '25-2000', '25-2020', '25-2030', '25-2050', '25-3000', '25-3010', '25-4000', '25-4011', '25-4020', '25-4030',
+  '25-9030', '25-9040', '25-9044', '27-1000', '27-1020', '27-1021', '27-1022', '27-1024', '27-1025', '27-1027', '27-2012', '27-2041',
+  '27-3000', '27-3040', '27-3041', '27-3042', '27-3043', '27-3091', '27-3092', '27-4032', '41-0000', '41-1000', '41-2000', '41-2010',
+  '41-2030', '41-3000', '41-3010', '41-3020', '41-3030', '41-3040', '41-3091', '41-4000', '41-4011', '41-4012', '41-9020', '41-9030',
+  '41-9040', '43-0000', '43-1000', '43-2000', '43-2010', '43-2020', '43-3000', '43-3010', '43-3020', '43-3030', '43-3050', '43-3060',
+  '43-3070', '43-4000', '43-4010', '43-4020', '43-4030', '43-4040', '43-4050', '43-4060', '43-4070', '43-4110', '43-4120', '43-4130',
+  '43-4140', '43-4150', '43-4160', '43-4170', '43-4180', '43-5060', '43-5070', '43-6000', '43-6011', '43-6012', '43-6013', '43-6014',
+  '43-9020', '43-9021', '43-9022', '43-9030', '43-9040', '43-9060', '43-9080', '43-9110'
+]);
+function filterOccupations(nodes, allowed) {
   return nodes.flatMap(node => {
-    const children = filterEurope(node.children || []);
-    return euDisplayCodes.has(node.code) ? [{...node, children}] : children;
+    const children = filterOccupations(node.children || [], allowed);
+    return allowed.has(node.code) ? [{...node, children}] : children;
   });
 }
 const displayTrees = {
-  europe: filterEurope(data.euTree),
-  usa: data.usTree.filter(node => usDisplayMajorCodes.has(node.code))
+  europe: filterOccupations(data.euTree, euDisplayCodes),
+  usa: filterOccupations(data.usTree, usDisplayCodes)
 };
 const years = Array.from({length:10}, (_,i)=>2016+i);
 const palette=['#66a5a8','#687caf','#aa82a6','#c58d55','#6d9670','#c5757d','#6d909e','#9b8954','#7d75a6','#578b75','#a16b61','#4c7a9c'];
 const el = id => document.getElementById('research-occ-' + id);
 const byCountry = new Map(Object.entries(data.series));
-let country = byCountry.has('Germany') ? 'Germany' : 'United States';
+// Provisional preview defaults; to be decided later.
+let country = 'United States';
 let selected = new Set(), selections = new Map(), expanded = new Set(), names = new Map();
 const fmt = n => new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(n);
 const us = () => country === 'United States';
@@ -57,10 +79,10 @@ function buildCountries(){
 }
 function activate(){
   const tree=us()?displayTrees.usa:displayTrees.europe;
-  selected=new Set(selections.get(country)||[tree[0].code]);expanded=new Set();names=new Map();
+  selected=new Set(selections.get(country)||(us()?['15-0000','17-0000']:[tree[0].code]));expanded=new Set();names=new Map();
   function index(nodes){nodes.forEach(n=>{names.set(n.code,n);index(n.children||[]);});}index(tree);
   selected=new Set([...selected].filter(code=>names.has(code)));
-  el('region-note').textContent=us()?'U.S. national data · SOC occupation classification':'Eurostat · ISCO occupation classification';
+  el('region-note').textContent=us()?'U.S. national data · SOC · 224 categories':'Eurostat · ISCO · 21 categories';
   el('tree').replaceChildren();renderTree(tree,el('tree'));render();
 }
 function renderTree(nodes,container){
@@ -85,6 +107,7 @@ function render(){
   el('selection-count').textContent=selected.size+' selected';
   el('chart-title').textContent='Employment trends — '+country;
   el('note').textContent=us()?'Reported national estimates, 2016–2025, where available. Orange points mark changes or uncertainty in SOC classification; historical definitions may differ. Lines connect reported values, while unavailable estimates remain gaps. OEWS counts jobs, not distinct people; comparisons across years require caution.':'Orange points and faded lines indicate Eurostat quality flags (break in series, unreliable or definition differs). Missing values remain gaps. Estimates count employed persons.';
+  el('note').textContent += ' Published aggregate categories include occupations excluded from the selector.';
   el('source').textContent=us()?'Source: BLS Occupational Employment and Wage Statistics (OEWS), national all-industries estimates, May 2016–2025. Unit: thousands of jobs.':'Source: Eurostat EU Labour Force Survey, employment by occupation. Unit: thousands of employed persons.';
   el('legend').replaceChildren();
   series.forEach(s=>{const item=document.createElement('span');item.className='legend-item';const sw=document.createElement('span');sw.className='swatch';sw.style.background=s.color;item.append(sw,document.createTextNode(s.name+(s.points.some(p=>p.v!==null)?'':' (no data)')));el('legend').append(item);});
