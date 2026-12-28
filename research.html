@@ -95,24 +95,29 @@
                 <div class="mode">Compare countries</div>
                 <div class="layout">
                     <aside class="sidebar">
-                        <label class="label" for="research-country-occupation">Select occupation</label>
-                        <select id="research-country-occupation"></select>
-                        <hr>
                         <label class="label" for="research-country-metric">Display mode</label>
                         <select id="research-country-metric">
                             <option value="absolute">Absolute Employment</option>
                             <option value="relative">Relative Employment Change (2016 = 100)</option>
                         </select>
                         <hr>
-                        <div class="label">Select countries</div>
-                        <div class="tree" id="research-country-tree"></div>
+                        <div class="label" id="research-country-list-label">Select countries</div>
+                        <div class="tree country-list" id="research-country-tree" role="group" aria-labelledby="research-country-list-label" tabindex="0"></div>
                         <div class="selection-meta"><span id="research-country-count"></span><button class="clear" id="research-country-clear" type="button">Clear selection</button></div>
                         <p class="region-note">United States is unavailable in this comparison because SOC and ISCO categories are not consistently equivalent.</p>
+                        <hr>
+                        <div class="label" id="research-country-occupation-label">Select occupation</div>
+                        <div class="tree occupation-tree" id="research-country-occupation" role="radiogroup" aria-labelledby="research-country-occupation-label" tabindex="0"></div>
                     </aside>
                     <div class="chart-card">
                         <h3 id="research-country-title"></h3>
                         <div id="research-country-chart-wrap" class="chart-wrap"><div id="research-country-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-country-tooltip" hidden></div></div>
-                        <div class="legend" id="research-country-legend"></div>
+                        <div class="legend-section">
+                            <h4>Countries</h4>
+                            <div class="legend" id="research-country-legend"></div>
+                            <h4 class="flags-heading">Observation flags</h4>
+                            <div class="legend flag-legend" id="research-country-flags"></div>
+                        </div>
                         <div class="note" id="research-country-note"></div>
                         <p class="source">Source: Eurostat EU Labour Force Survey, employment by occupation, 2016–2025. All values use published ISCO groups.</p>
                     </div>

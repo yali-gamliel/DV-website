@@ -1541,3 +1541,132 @@ body.research-page {
 
 
 /* PART 3: THE FUTURE — ADD NEW STYLES HERE */
+
+/* COMPARE COUNTRIES — scoped styles (Part 2)
+   Retain the research page's full-width layout and the original Eurostat chart design. */
+#research-compare-countries {
+    color: #242b33;
+    font-size: 15px;
+    line-height: 1.55;
+    border: 1px solid #d5dfe6;
+    border-left: 4px solid #349cdb;
+    border-radius: 10px;
+    background: #eff5fa;
+    padding: clamp(14px, 2vw, 24px);
+    box-shadow: 0 2px 8px #1835530a;
+    margin-top: 24px;
+    min-width: 0;
+}
+#research-compare-countries h3 {
+    font-family: "Roboto Slab", Georgia, serif;
+    color: #143665;
+    line-height: 1.3;
+    font-size: 21px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+#research-compare-countries h3.occupations-heading { font-size: 23px; margin: 0 0 14px; }
+#research-compare-countries p { margin: 0 0 14px; }
+#research-compare-countries .mode {
+    display: inline-block;
+    border: 1px solid #aac2d9;
+    background: #dceaf5;
+    border-radius: 6px;
+    color: #23486b;
+    padding: 9px 22px;
+    font-weight: bold;
+    margin: 4px 0 20px;
+}
+#research-compare-countries .layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+#research-compare-countries .sidebar,
+#research-compare-countries .chart-card {
+    min-width: 0;
+    border: 1px solid #d7e0e5;
+    border-radius: 9px;
+    padding: 15px;
+    background: #fff;
+}
+#research-compare-countries .sidebar { background: #f8fafc; }
+#research-compare-countries .label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+#research-compare-countries select {
+    font: inherit;
+    font-size: 12px;
+    width: 100%;
+    padding: 8px 7px;
+    border: 1px solid #cbd4df;
+    border-radius: 5px;
+    background: white;
+    color: #24374a;
+}
+#research-compare-countries hr { border: 0; border-top: 1px solid #dde4ea; margin: 14px 0; }
+#research-compare-countries .tree {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding-right: 5px;
+    font-size: 13px;
+}
+#research-compare-countries .country-list { max-height: 200px; }
+#research-compare-countries .occupation-tree { max-height: 280px; }
+#research-compare-countries .node { display: flex; align-items: flex-start; gap: 6px; line-height: 1.4; padding: 3px 0; }
+#research-compare-countries .node input { accent-color: #527f9f; flex: none; margin: 3px 0 0; cursor: pointer; }
+#research-compare-countries .node input:disabled { cursor: not-allowed; }
+#research-compare-countries .node label { cursor: pointer; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+#research-compare-countries .node.major label { font-weight: 600; }
+#research-compare-countries .toggle {
+    border: 0;
+    background: transparent;
+    color: #73869a;
+    cursor: pointer;
+    width: 14px;
+    height: 18px;
+    padding: 0;
+    flex: none;
+}
+#research-compare-countries .spacer { display: inline-block; width: 14px; flex: none; }
+#research-compare-countries .children { padding-left: 9px; border-left: 1px solid #dce5ed; margin-left: 7px; }
+#research-compare-countries .children[hidden] { display: none; }
+#research-compare-countries .chart-card { position: relative; }
+#research-compare-countries .chart-wrap { width: 100%; overflow: hidden; position: relative; }
+#research-compare-countries .chart-wrap svg { display: block; width: 100%; height: auto; }
+#research-compare-countries .legend-section { border-top: 1px solid #e3e8ed; margin-top: 8px; padding-top: 12px; }
+#research-compare-countries .legend-section h4 { font-size: 13px; color: #526373; font-weight: 600; margin: 0 0 8px; }
+#research-compare-countries .legend-section .flags-heading { margin-top: 22px; }
+#research-compare-countries .legend { display: flex; flex-wrap: wrap; gap: 9px 18px; font-size: 13px; margin: 0 0 12px; color: #526373; }
+#research-compare-countries .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+#research-compare-countries .swatch { width: 22px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
+#research-compare-countries .flag-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+#research-compare-countries .note { padding-top: 4px; color: #526373; font-size: 12px; line-height: 1.5; }
+#research-compare-countries .source { font-size: 12px; margin: 10px 0 0; color: #627181; }
+#research-compare-countries .clear { font: inherit; cursor: pointer; border: 0; background: none; color: #396a93; text-decoration: underline; padding: 0; font-size: 12px; }
+#research-compare-countries .empty { min-height: 280px; display: flex; align-items: center; justify-content: center; color: #667686; text-align: center; }
+#research-compare-countries .tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    background: #fff;
+    border: 1px solid #c3d0db;
+    box-shadow: 0 4px 16px #16345025;
+    border-radius: 6px;
+    padding: 10px 12px;
+    max-width: min(250px, 100%);
+    font-size: 13px;
+    color: #263749;
+    line-height: 1.5;
+}
+#research-compare-countries .tooltip[hidden] { display: none; }
+#research-compare-countries .tooltip strong { color: #143665; }
+#research-compare-countries .foot { font-size: 13px; color: #526373; margin: 15px 0 0; }
+#research-compare-countries .selection-meta { display: flex; justify-content: space-between; gap: 5px; align-items: center; margin-top: 8px; color: #637180; font-size: 12px; }
+#research-compare-countries .region-note { font-size: 11px; color: #637180; margin: 7px 0 0; line-height: 1.4; }
+@media (max-width: 750px) {
+    #research-compare-countries .layout { grid-template-columns: 1fr; }
+    #research-compare-countries .country-list { max-height: 160px; }
+    #research-compare-countries .occupation-tree { max-height: 230px; }
+    #research-compare-countries .chart-card { padding: 10px; }
+}
