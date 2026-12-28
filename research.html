@@ -17,6 +17,7 @@
 
     <!-- PART 2 SCRIPTS: START -->
     <script defer src="js/research_compare_occupations.js"></script>
+    <script defer src="js/research_compare_countries.js"></script>
     <!-- PART 2 SCRIPTS: END -->
 
     <!-- PART 3 SCRIPTS: START -->
@@ -87,7 +88,38 @@
             </div>
             <!-- COMPARE OCCUPATIONS: END -->
 
-            <!-- COMPARE COUNTRIES: add as a separate visualization here. -->
+            <!-- COMPARE COUNTRIES: START (Europe only) -->
+            <div class="research-occupations panel" id="research-compare-countries">
+                <h3 class="occupations-heading">Employment Trends Across European Countries</h3>
+                <p>Compare the same occupation across countries between 2016 and 2025, using absolute employment or change relative to 2016.</p>
+                <div class="mode">Compare countries</div>
+                <div class="layout">
+                    <aside class="sidebar">
+                        <label class="label" for="research-country-occupation">Select occupation</label>
+                        <select id="research-country-occupation"></select>
+                        <hr>
+                        <label class="label" for="research-country-metric">Display mode</label>
+                        <select id="research-country-metric">
+                            <option value="absolute">Absolute Employment</option>
+                            <option value="relative">Relative Employment Change (2016 = 100)</option>
+                        </select>
+                        <hr>
+                        <div class="label">Select countries</div>
+                        <div class="tree" id="research-country-tree"></div>
+                        <div class="selection-meta"><span id="research-country-count"></span><button class="clear" id="research-country-clear" type="button">Clear selection</button></div>
+                        <p class="region-note">United States is unavailable in this comparison because SOC and ISCO categories are not consistently equivalent.</p>
+                    </aside>
+                    <div class="chart-card">
+                        <h3 id="research-country-title"></h3>
+                        <div id="research-country-chart-wrap" class="chart-wrap"><div id="research-country-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-country-tooltip" hidden></div></div>
+                        <div class="legend" id="research-country-legend"></div>
+                        <div class="note" id="research-country-note"></div>
+                        <p class="source">Source: Eurostat EU Labour Force Survey, employment by occupation, 2016–2025. All values use published ISCO groups.</p>
+                    </div>
+                </div>
+                <p class="foot">Employment trends do not establish that AI caused observed changes. Published aggregate categories include occupations not selected individually.</p>
+            </div>
+            <!-- COMPARE COUNTRIES: END -->
 
         </section>
         <!-- ===================================================== -->
