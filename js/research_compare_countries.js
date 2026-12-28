@@ -27,21 +27,67 @@
     return;
   }
   const names = new Map();
-  function addOptions(nodes, depth = 0) {
+  function filterTree(nodes) {
+    return nodes.flatMap(n => {
+      const children = filterTree(n.children || []);
+      return allowed.has(n.code) ? [{...n, children}] : children;
+    });
+  }
+  const tree = filterTree(data.euTree);
+  function indexTree(nodes) {
+    nodes.forEach(n => { names.set(n.code, n.name); indexTree(n.children); });
+  }
+  indexTree(tree);
+  let occupation = names.has('25') ? '25' : tree[0]?.code;
+  function containsSelection(node) {
+    return node.code === occupation || node.children.some(containsSelection);
+  }
+  function renderOccupationTree(nodes, container) {
     for (const n of nodes) {
-      if (allowed.has(n.code)) {
-        names.set(n.code, n.name);
-        el('occupation').append(new Option((depth ? '— ' : '') + n.name, n.code));
+      const row = document.createElement('div');
+      row.className = 'node' + (n.code.length === 1 ? ' major' : '');
+      const children = document.createElement('div');
+      children.className = 'children';
+      children.hidden = !n.children.some(containsSelection);
+      if (n.children.length) {
+        const toggle = document.createElement('button');
+        toggle.className = 'toggle';
+        toggle.type = 'button';
+        toggle.textContent = children.hidden ? '▸' : '▾';
+        toggle.setAttribute('aria-label', 'Expand or collapse ' + n.name);
+        toggle.setAttribute('aria-expanded', String(!children.hidden));
+        toggle.onclick = () => {
+          children.hidden = !children.hidden;
+          toggle.textContent = children.hidden ? '▸' : '▾';
+          toggle.setAttribute('aria-expanded', String(!children.hidden));
+        };
+        row.append(toggle);
+      } else {
+        const spacer = document.createElement('span'); spacer.className = 'spacer'; row.append(spacer);
       }
-      addOptions(n.children || [], depth + 1);
+      const input = document.createElement('input');
+      input.type = 'radio'; input.name = 'research-country-occupation';
+      input.id = 'research-country-occupation-' + n.code;
+      input.value = n.code; input.checked = n.code === occupation;
+      input.onchange = () => { if (input.checked) { occupation = n.code; render(); } };
+      const label = document.createElement('label');
+      label.htmlFor = input.id; label.textContent = n.name;
+      row.append(input, label);
+      container.append(row);
+      if (n.children.length) {
+        renderOccupationTree(n.children, children);
+        container.append(children);
+      }
     }
   }
-  addOptions(data.euTree);
-  el('occupation').value = names.has('25') ? '25' : el('occupation').options[0].value;
+  renderOccupationTree(tree, el('occupation'));
   const countries = Object.keys(data.series).filter(c => c !== 'United States' &&
     !c.startsWith('European Union') && !c.startsWith('Euro area')).sort((a,b) => a.localeCompare(b));
   const selected = new Set(['France', 'Germany', 'Italy'].filter(c => countries.includes(c)));
-  const countryColor = new Map(countries.map((c, i) => [c, palette[i % palette.length]]));
+  const countryColor = new Map(countries.map((c, i) => [c, i < palette.length ? palette[i] : 'hsl(' + Math.round((i * 137.508) % 360) + ' 38% 46%)']));
+  countryColor.set('France','#7c9fbe');
+  countryColor.set('Germany','#78aa9c');
+  countryColor.set('Italy','#c28ba7');
   function countryRow(country, disabled = false) {
     const row = document.createElement('div'); row.className = 'node';
     const input = document.createElement('input'); input.type = 'checkbox';
@@ -55,12 +101,28 @@
   }
   countries.forEach(c => countryRow(c));
   countryRow('United States', true);
+  const flagInfo = {
+    b: ['#d4a044', 'Break in time series'],
+    d: ['#c97a79', 'Definition differs'],
+    u: ['#a28abd', 'Low reliability'],
+    bd: ['#b86889', 'Break in time series and definition differs'],
+    bu: ['#b49355', 'Break in time series and low reliability'],
+    du: ['#8c78b4', 'Definition differs and low reliability']
+  };
+  Object.entries(flagInfo).forEach(([flag, [color, description]]) => {
+    const item = document.createElement('span'); item.className = 'legend-item';
+    const dot = document.createElement('span'); dot.className = 'flag-dot'; dot.style.background = color;
+    item.append(dot, document.createTextNode(flag + ' — ' + description));
+    el('flags').append(item);
+  });
+  const cleanFlag = flag => String(flag || '').toLowerCase().replace(/\s/g, '');
+  const describeFlag = flag => flagInfo[cleanFlag(flag)]?.[1] || String(flag);
 
   function render() {
     el('tooltip').hidden = true;
-    const code = el('occupation').value, relative = el('metric').value === 'relative';
+    const code = occupation, relative = el('metric').value === 'relative';
     el('count').textContent = selected.size + ' selected';
-    el('title').textContent = names.get(code) || 'Employment trends';
+    el('title').textContent = 'Employment trends — ' + (names.get(code) || 'Select occupation');
     const series = [...selected].map(country => {
       const records = data.series[country]?.[code] || [];
       const baseline = records[0]?.[0];
@@ -75,12 +137,10 @@
       });
       return {country, color: countryColor.get(country), points, missingBaseline: relative && !usableBaseline};
     });
-    // Assign distinct colors to the active series (up to the palette length).
-    series.forEach((s,i) => { s.color = palette[i % palette.length]; });
     el('note').textContent = (relative ?
       'Index: 2016 = 100 for each country; 120 means employment is 20% above its own 2016 value. Countries without a positive reported 2016 baseline cannot be indexed. ' :
       'Employment in thousands of employed people. ') +
-      'Orange markers and lighter segments denote Eurostat quality flags (break in series, unreliable estimate or definition differs). Missing observations remain gaps.' +
+      'Colored markers and lighter segments denote Eurostat observation flags. Gaps indicate unavailable employment data. Flagged observations should be interpreted with caution.' +
       (relative ? ' A flagged 2016 baseline also affects subsequent index values.' : '');
     el('legend').replaceChildren();
     for (const s of series) {
@@ -97,7 +157,7 @@
       chart.append(empty); return;
     }
     const width = Math.max(280, el('chart-wrap').clientWidth);
-    const height = Math.max(340, Math.min(460, width * .55));
+    const height = Math.max(340, Math.min(530, width * .57));
     const pad = {left:72, right:22, top:24, bottom:55}, w = width-pad.left-pad.right, h = height-pad.top-pad.bottom;
     let low = relative ? Math.min(100,...valid.map(p=>p.v)) : 0;
     let high = relative ? Math.max(100,...valid.map(p=>p.v)) : Math.max(1,...valid.map(p=>p.v));
@@ -126,14 +186,14 @@
       }
       for(const p of s.points.filter(p=>p.v!==null)) {
         const flagged=p.flag||p.baseFlag;
-        const point=svg('circle',{cx:x(p.year),cy:y(p.v),r:flagged?4.8:3.4,fill:flagged?'#d5a04d':s.color,stroke:'#fff','stroke-width':.8,tabindex:0,'aria-label':s.country+' '+p.year+': '+fmt(p.v)});
+        const point=svg('circle',{cx:x(p.year),cy:y(p.v),r:flagged?4.8:3.4,fill:flagged?(flagInfo[cleanFlag(flagged)]?.[0] || '#d5a04d'):s.color,stroke:'#fff','stroke-width':.8,tabindex:0,'aria-label':s.country+' '+p.year+': '+fmt(p.v)});
         const show=()=>{
           const tip=el('tooltip'); tip.replaceChildren();
           const strong=document.createElement('strong'); strong.textContent=s.country+' · '+p.year;
           tip.append(strong,document.createElement('br'),document.createTextNode(fmt(p.original)+' thousand people'));
           if(relative) tip.append(document.createElement('br'),document.createTextNode('Index: '+fmt(p.v)+' ('+(p.v>=100?'+':'')+fmt(p.v-100)+'% vs. 2016)'));
-          if(p.flag) tip.append(document.createElement('br'),document.createTextNode('Eurostat flag: '+p.flag));
-          if(p.baseFlag && p.year!==2016) tip.append(document.createElement('br'),document.createTextNode('2016 baseline flag: '+p.baseFlag));
+          if(p.flag) tip.append(document.createElement('br'),document.createTextNode('Eurostat flag: '+p.flag+' — '+describeFlag(p.flag)));
+          if(p.baseFlag && p.year!==2016) tip.append(document.createElement('br'),document.createTextNode('2016 baseline flag: '+p.baseFlag+' — '+describeFlag(p.baseFlag)));
           tip.hidden=false;
           tip.style.left=Math.max(0,Math.min(x(p.year)+12,width-tip.offsetWidth-5))+'px';
           tip.style.top=Math.max(0,y(p.v)-tip.offsetHeight-8)+'px';
@@ -145,7 +205,6 @@
     }
     chart.append(root);
   }
-  el('occupation').addEventListener('change',render);
   el('metric').addEventListener('change',render);
   el('clear').addEventListener('click',()=>{selected.clear();el('tree').querySelectorAll('input').forEach(input=>input.checked=false);render();});
   let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(render,80);});
