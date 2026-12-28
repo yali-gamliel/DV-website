@@ -18,6 +18,7 @@
     <!-- PART 2 SCRIPTS: START -->
     <script defer src="js/research_compare_occupations.js"></script>
     <script defer src="js/research_compare_countries.js"></script>
+    <script defer src="js/eurostat_employment_change_heatmap.js"></script>
     <!-- PART 2 SCRIPTS: END -->
 
     <!-- PART 3 SCRIPTS: START -->
@@ -125,6 +126,29 @@
                 <p class="foot">Employment trends do not establish that AI caused observed changes. Published aggregate categories include occupations not selected individually.</p>
             </div>
             <!-- COMPARE COUNTRIES: END -->
+
+            <!-- EUROSTAT EMPLOYMENT CHANGE MAP: START -->
+            <div class="research-occupations panel" id="eurostat-map-section">
+                <h3 class="occupations-heading">Employment Change Across Europe</h3>
+                <p>Explore percentage changes in employment for selected occupations between 2022 and 2025.</p>
+                <div class="eurostat-map-layout">
+                    <aside class="eurostat-map-controls">
+                        <h4 id="eurostat-map-occupation-label">Select occupations</h4>
+                        <div id="eurostat-map-occupation-tree" role="group" aria-labelledby="eurostat-map-occupation-label" tabindex="0"></div>
+                    </aside>
+                    <div class="eurostat-map-panel">
+                        <h3 id="eurostat-map-title">Employment change, 2022–2025</h3>
+                        <div class="eurostat-map-content">
+                            <div id="eurostat-map-chart">Loading European employment data…</div>
+                            <div id="eurostat-map-legend"></div>
+                        </div>
+                        <p id="eurostat-map-detail" class="eurostat-map-detail" aria-live="polite">Hover over a country or focus it to see employment and observation flags.</p>
+                        <p class="eurostat-map-note">Gray means at least one selected occupation has missing data for 2022 or 2025, or the combined 2022 baseline is zero. When selecting multiple categories, employment is summed before calculating percentage change. Parent categories include all their constituent occupations.</p>
+                        <p class="eurostat-map-source">Source: Eurostat EU Labour Force Survey, employment by occupation (thousands of employed people). Employment changes do not establish that AI caused them.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- EUROSTAT EMPLOYMENT CHANGE MAP: END -->
 
         </section>
         <!-- ===================================================== -->
