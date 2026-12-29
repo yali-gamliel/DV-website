@@ -162,3 +162,9 @@ body.research-shell {
     .research-shell .research-nav-links a { transition: none; }
     html { scroll-behavior: auto; }
 }
+
+/* Only the chosen chapter participates in the document's vertical layout. */
+.research-shell > main > section[hidden],
+.research-shell > .research-hero[hidden] {
+    display: none !important;
+}
