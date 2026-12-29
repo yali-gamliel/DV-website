@@ -8,6 +8,7 @@
     <!-- Shared fonts and design from the existing website. -->
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="research_style.css">
+    <link rel="stylesheet" href="research_labor_market.css">
 
     <!-- Shared D3 library. Add visualization-specific scripts in the relevant block below. -->
     <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -16,9 +17,11 @@
     <!-- PART 1 SCRIPTS: END -->
 
     <!-- PART 2 SCRIPTS: START -->
-    <script defer src="js/research_compare_occupations.js"></script>
+    <script defer src="js/research_labor_market_occupations.js"></script>
     <script defer src="js/research_compare_countries.js"></script>
     <script defer src="js/eurostat_employment_change_heatmap.js"></script>
+    <script defer src="js/research_ai_hiring_ridgeline.js"></script>
+    <script defer src="js/research_labor_market.js"></script>
     <!-- PART 2 SCRIPTS: END -->
 
     <!-- PART 3 SCRIPTS: START -->
@@ -64,91 +67,164 @@
             <!-- Add observed AI usage, automation vs. augmentation and productivity research here. -->
             <!-- Add historical employment trends and employment change visualizations here. -->
 
-            <!-- COMPARE OCCUPATIONS: START (Europe and USA) -->
-            <div class="research-occupations panel" id="research-compare-occupations">
+            <!-- LABOR MARKET STORY: START -->
+            <div class="labor-market">
+                <div class="labor-market-flow">
+
+<div class="hero" id="labor-market-intro"><div class="hero-text"><div class="eyebrow">PART II · THE CURRENT REALITY</div><h1>AI and the Changing<br>Labor Market</h1><p class="lede">AI is changing the way we work. But is it also changing the number of people in employment?</p><a class="down" href="#productivity" aria-label="Read on">↓</a></div><div role="img" aria-label="An employee walking with a box of personal belongings." class="art art-box"></div></div>
+<section class="story" id="productivity"><div class="illustrated-copy productivity-reversed"><div role="img" aria-label="A worker at a laptop with a small AI sparkle." class="art art-worker"></div><div class="copy"><h2>Does Greater Productivity Mean Fewer Jobs?</h2><p class="opening-question">As we have seen, artificial intelligence <strong>can help people work faster and more efficiently</strong>. But if employees can accomplish more in less time, <strong>does that mean businesses will eventually need fewer workers?</strong></p><p>Higher productivity can reduce the need for some workers, but it can also help businesses <strong>expand, develop new services and create jobs.</strong></p><p>A 2026 study of European firms found that AI adoption raised labor productivity by about 4%, <strong>without a short-term decline in employment.</strong> Northwestern University research similarly finds that productivity gains can support job growth at the firm level, even when demand for some occupations falls.</p><p class="sources">Sources: <a href="https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms">BIS, 2026</a> · <a href="https://www.kellogg.northwestern.edu/academics-research/research/detail/2025/artificial-intelligence-and-the-labor-market/">Northwestern University</a></p></div></div></section>
+<section class="story chapter-block" id="adoption"><div class="chapter-stage"><p class="transition">Whether productivity gains translate into changes in employment also depends on how widely businesses actually use AI.</p></div><div class="copy"><h2>AI Adoption Across Businesses</h2><p>According to Eurostat, <strong>AI adoption among EU businesses is growing at an accelerating pace.</strong> The share of enterprises using AI has more than doubled since 2024.</p></div><figure class="visual compact"><div id="adoption-chart"></div><figcaption>Share of EU enterprises with 10 or more employees using AI technologies. Source: <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261215-2">Eurostat, 2026</a> and <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2">2025 release</a>.</figcaption><details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>No observation for 2022.</p></div></details></figure><div class="copy"><p>In the United States, surveys conducted between December 2025 and May 2026 found that approximately <strong>17–20% of businesses</strong> were using AI in at least one business function. The figures are not directly comparable with the European survey, but both show that <strong>many businesses have yet to adopt AI</strong>.</p><p>Adoption also varies widely across industries. The OECD identifies ICT and professional and scientific services as the leading sectors in 2025.</p><figure class="mini-visual oecd-visual" aria-label="Share of OECD firms using AI in 2025: ICT 57.3%, professional and scientific services 36.8%">
+  <div class="mini-bars">
+    <div class="mini-bar-row"><span>Information &amp; communication technology</span><div class="mini-track"><i style="--pct:57.3%;--bar-color:#4b8c81"></i></div><strong>57.3%</strong></div>
+    <div class="mini-bar-row"><span>Professional &amp; scientific services</span><div class="mini-track"><i style="--pct:36.8%;--bar-color:#94b4c9"></i></div><strong>36.8%</strong></div>
+  </div><figcaption>% of firms using AI in 2025 · <a href="https://www.oecd.org/en/topics/artificial-intelligence.html">OECD</a></figcaption>
+</figure><p class="sources">Sources: <a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html">U.S. Census Bureau, 2026</a> · <a href="https://www.oecd.org/en/topics/artificial-intelligence.html">OECD</a></p></div></section>
+<section class="story chapter-block" id="occupations"><div class="chapter-stage"><p class="transition">As we have just seen, AI adoption is uneven across industries. Its effects on employment may therefore emerge at different speeds across industries and occupations.</p></div><div class="copy"><div class="occupation-table-art" role="img" aria-label="A programmer at his laptop, doctor drinking coffee, chef looking forward, photographer checking his camera, a businessman and a woman on the phone, seated at a shared table."></div><h2>Are All Occupations Equally Exposed to AI?</h2><p>The International Labour Organization identifies <strong>clerical occupations as particularly exposed to generative AI</strong>, while exposure is also increasing across several highly digitized professional and technical roles.</p><p>However, <strong>exposure alone does not determine how vulnerable workers are.</strong> A 2026 study by GovAI and Brookings also considers how easily workers could adapt if displaced. Most highly exposed workers have above-median adaptive capacity, but a smaller group has limited resources to manage a job transition.</p><figure class="mini-visual adaptive-visual" aria-label="Among 37.1 million highly AI-exposed U.S. workers, 26.5 million have above-median adaptive capacity, 4.5 million fall between the low and median thresholds, 6.1 million have bottom-quartile adaptive capacity.">
+  <div class="adaptive-total"><strong>37.1 million</strong><span>Highly AI-exposed U.S. workers</span></div>
+  <div class="stacked-track" role="img" aria-label="71.4 percent above median; 12.1 percent intermediate; 16.4 percent bottom quartile">
+   <div class="stack-segment strong-cap" style="--n:26.5" title="26.5 million · 71.4%"><span>71.4%</span></div>
+   <div class="stack-segment middle-cap" style="--n:4.5" title="4.5 million · 12.1%"><span>12.1%</span></div>
+   <div class="stack-segment low-cap" style="--n:6.1" title="6.1 million · 16.4%"><span>16.4%</span></div>
+  </div>
+  <div class="adaptive-legend">
+    <div><i class="strong-cap"></i><strong>26.5M</strong><span>Above median</span></div>
+    <div><i class="middle-cap"></i><strong>4.5M</strong><span>Between thresholds</span></div>
+    <div><i class="low-cap"></i><strong>6.1M</strong><span>Bottom quartile</span></div>
+  </div>
+  <figcaption>Adaptive capacity within the top quartile of AI exposure · <a href="https://www.brookings.edu/articles/measuring-us-workers-capacity-to-adapt-to-ai-driven-job-displacement/">Brookings, 2026</a>.</figcaption>
+<details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>Percentages are rounded; the middle category is the residual between the reported high- and low-capacity groups.</p></div></details></figure><p class="sources">Sources: <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO, 2025</a> · <a href="https://www.brookings.edu/articles/measuring-us-workers-capacity-to-adapt-to-ai-driven-job-displacement/">Brookings, 2026</a> · <a href="https://www.washingtonpost.com/technology/interactive/2026/jobs-most-affected-ai-automation/">The Washington Post, 2026</a></p><p class="emphasis"><strong>Being highly exposed to AI does not necessarily mean being easily replaced.</strong> But are these differences already reflected in employment trends?</p></div><div class="research-occupations panel" id="research-compare-occupations">
             <h3 class="occupations-heading">Employment Trends in Europe and the United States</h3>
             <p>Explore employment trends between 2016 and 2025 for occupations selected for their potential exposure to AI. Choose a country and one or more occupations.</p>
-            <div class="mode">Compare occupations</div>
-            <div class="layout">
-            <aside class="sidebar">
-            <label class="label" for="research-occ-country">Select country</label>
-            <select id="research-occ-country"></select>
-            <p class="region-note" id="research-occ-region-note"></p><hr>
-            <div class="label">Select occupations</div>
-            <div class="tree" id="research-occ-tree"></div>
+            <div class="chart-toolbar"><h3 id="research-occ-chart-title" class="chart-title"></h3>
+            <div class="filter-controls"><div class="filter-group"><label class="filter-label" for="research-occ-country">Country</label><select id="research-occ-country"></select>
+            </div><details data-tree="research-occ-tree" data-radio="no" class="filter-menu"><summary><span class="filter-label">Occupations</span><span class="filter-value">Choose</span></summary><div class="filter-popover"><p class="region-note" id="research-occ-region-note"></p><div class="tree" id="research-occ-tree"></div>
             <div class="selection-meta"><span id="research-occ-selection-count"></span><button class="clear" id="research-occ-clear" type="button">Clear selection</button></div>
-            </aside>
+            </div></details></div></div><div class="layout">
             <div class="chart-card">
-            <h3 id="research-occ-chart-title"></h3>
             <div id="research-occ-chart-wrap" class="chart-wrap"><div id="research-occ-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-occ-tooltip" hidden></div></div>
             <div class="legend" id="research-occ-legend"></div>
-            <div class="note" id="research-occ-note"></div>
-            <p class="source" id="research-occ-source"></p>
-            </div></div>
+            <details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><div class="note" id="research-occ-note"></div>
             <p class="foot">Employment counts describe observed labor-market changes; the chart does not establish that AI caused them.</p>
-            </div>
-            <!-- COMPARE OCCUPATIONS: END -->
-
-            <!-- COMPARE COUNTRIES: START (Europe only) -->
-            <div class="research-occupations panel" id="research-compare-countries">
-                <h3 class="occupations-heading">Employment Trends Across European Countries</h3>
-                <p>Compare the same occupation across countries between 2016 and 2025, using absolute employment or change relative to 2016.</p>
-                <div class="mode">Compare countries</div>
-                <div class="layout">
-                    <aside class="sidebar">
-                        <label class="label" for="research-country-metric">Display mode</label>
-                        <select id="research-country-metric">
-                            <option value="absolute">Absolute Employment</option>
-                            <option value="relative">Relative Employment Change (2016 = 100)</option>
-                        </select>
-                        <hr>
-                        <div class="label" id="research-country-list-label">Select countries</div>
-                        <div class="tree country-list" id="research-country-tree" role="group" aria-labelledby="research-country-list-label" tabindex="0"></div>
-                        <div class="selection-meta"><span id="research-country-count"></span><button class="clear" id="research-country-clear" type="button">Clear selection</button></div>
-                        <p class="region-note">United States is unavailable in this comparison because SOC and ISCO categories are not consistently equivalent.</p>
-                        <hr>
-                        <div class="label" id="research-country-occupation-label">Select occupation</div>
-                        <div class="tree occupation-tree" id="research-country-occupation" role="radiogroup" aria-labelledby="research-country-occupation-label" tabindex="0"></div>
-                    </aside>
-                    <div class="chart-card">
-                        <h3 id="research-country-title"></h3>
-                        <div id="research-country-chart-wrap" class="chart-wrap"><div id="research-country-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-country-tooltip" hidden></div></div>
-                        <div class="legend-section">
-                            <h4>Countries</h4>
-                            <div class="legend" id="research-country-legend"></div>
-                            <h4 class="flags-heading">Observation flags</h4>
-                            <div class="legend flag-legend" id="research-country-flags"></div>
-                        </div>
-                        <div class="note" id="research-country-note"></div>
-                        <p class="source">Source: Eurostat EU Labour Force Survey, employment by occupation, 2016–2025. All values use published ISCO groups.</p>
-                    </div>
-                </div>
-                <p class="foot">Employment trends do not establish that AI caused observed changes. Published aggregate categories include occupations not selected individually.</p>
-            </div>
-            <!-- COMPARE COUNTRIES: END -->
-
-            <!-- EUROSTAT EMPLOYMENT CHANGE MAP: START -->
-            <div class="research-occupations panel" id="eurostat-map-section">
+            </div></details><p class="source" id="research-occ-source"></p>
+            </div></div>
+            </div></section>
+<section class="story chapter-block" id="geography"><div class="chapter-stage"><p class="transition">AI’s impact may also vary according to where people work.</p></div><div class="geography-intro geo-refined"><div class="copy geo-heading"><h2>Does Geography Matter?</h2></div><div class="geo-watermark"><div class="copy geo-paragraphs"><p>Differences in economic structures, technological infrastructure, workforce skills and AI adoption may contribute to different employment patterns across countries.</p><p>Eurostat’s 2025 enterprise survey found that <strong>AI adoption increased in almost all EU countries between 2024 and 2025</strong>. However, the <strong>extent of adoption differed considerably across countries</strong>, highlighting how unevenly AI is becoming part of European workplaces.</p></div></div></div><figure class="visual country-adoption"><h3>Enterprises using AI technologies, 2024 and 2025</h3><div class="adoption-key" aria-label="Legend"><span><i class="y24"></i>2024</span><span><i class="y25"></i>2025</span></div><div class="country-adoption-scroll"><div id="country-adoption-chart"></div></div><figcaption class="source-minimal"><a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2">Eurostat, 2025</a> · Approximate chart readings</figcaption><details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>* Netherlands: break in the time series.</p></div></details></figure><div class="copy"><p>The International Labour Organization also estimates that <strong>34% of employment in high-income countries</strong> is potentially exposed to generative AI, compared with <strong>11% in low-income countries</strong>.</p><p class="sources">Source: <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO, 2025</a></p><p class="emphasis">Are occupations following similar employment trajectories across countries, or is the transformation of work geographically uneven?</p></div>
+<div class="research-occupations panel" id="eurostat-map-section">
                 <h3 class="occupations-heading">Employment Change Across Europe</h3>
                 <p>Explore percentage changes in employment for selected occupations between 2022 and 2025.</p>
-                <div class="eurostat-map-layout">
-                    <aside class="eurostat-map-controls">
-                        <h4 id="eurostat-map-occupation-label">Select occupations</h4>
+                <div class="chart-toolbar"><h3 id="eurostat-map-title" class="chart-title">Employment change, 2022–2025</h3>
+                        <div class="filter-controls"><details data-tree="eurostat-map-occupation-tree" data-radio="no" class="filter-menu"><summary><span class="filter-label">Occupations</span><span class="filter-value">Choose</span></summary><div class="filter-popover"><h4 id="eurostat-map-occupation-label">Select occupations</h4>
                         <div id="eurostat-map-occupation-tree" role="group" aria-labelledby="eurostat-map-occupation-label" tabindex="0"></div>
-                    </aside>
+                    </div></details></div></div><div class="eurostat-map-layout">
                     <div class="eurostat-map-panel">
-                        <h3 id="eurostat-map-title">Employment change, 2022–2025</h3>
                         <div class="eurostat-map-content">
                             <div id="eurostat-map-chart">Loading European employment data…</div>
                             <div id="eurostat-map-legend"></div>
                         </div>
                         <p id="eurostat-map-detail" class="eurostat-map-detail" aria-live="polite">Hover over a country or focus it to see employment and observation flags.</p>
-                        <p class="eurostat-map-note">Gray means at least one selected occupation has missing data for 2022 or 2025, or the combined 2022 baseline is zero. When selecting multiple categories, employment is summed before calculating percentage change. Parent categories include all their constituent occupations.</p>
-                        <p class="eurostat-map-source">Source: Eurostat EU Labour Force Survey, employment by occupation (thousands of employed people). Employment changes do not establish that AI caused them.</p>
+                        <details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p class="eurostat-map-note">Gray means at least one selected occupation has missing data for 2022 or 2025, or the combined 2022 baseline is zero. When selecting multiple categories, employment is summed before calculating percentage change. Parent categories include all their constituent occupations.</p>
+                        <p>Employment changes do not establish that AI caused them.</p></div></details><p class="eurostat-map-source">Source: Eurostat EU Labour Force Survey, employment by occupation (thousands of employed people).</p>
                     </div>
                 </div>
             </div>
-            <!-- EUROSTAT EMPLOYMENT CHANGE MAP: END -->
+<div class="copy"><p>A comparison between two years provides a useful snapshot, but it does not reveal the entire trajectory. Explore the longer-term trends to examine whether observed changes are recent or part of longer-term developments.</p></div>
+<div class="research-occupations panel" id="research-compare-countries">
+                <h3 class="occupations-heading">Employment Trends Across European Countries</h3>
+                <p>Compare the same occupation across countries between 2016 and 2025, using absolute employment or change relative to 2016.</p>
+                <div class="chart-toolbar"><h3 id="research-country-title" class="chart-title"></h3>
+                        <div class="filter-controls"><div class="filter-group"><label class="filter-label" for="research-country-metric">Display mode</label><select id="research-country-metric">
+                            <option value="absolute">Absolute employment</option>
+                            <option value="relative">Relative change (2016 = 100)</option>
+                        </select>
+                        </div><details data-tree="research-country-tree" data-radio="no" class="filter-menu"><summary><span class="filter-label">Countries</span><span class="filter-value">Choose</span></summary><div class="filter-popover"><div class="label" id="research-country-list-label">Select countries</div>
+                        <div class="tree country-list" id="research-country-tree" role="group" aria-labelledby="research-country-list-label" tabindex="0"></div>
+                        <div class="selection-meta"><span id="research-country-count"></span><button class="clear" id="research-country-clear" type="button">Clear selection</button></div>
+                        <p class="region-note">United States is unavailable in this comparison because SOC and ISCO categories are not consistently equivalent.</p>
+                        </div></details><details data-tree="research-country-occupation" data-radio="yes" class="filter-menu"><summary><span class="filter-label">Occupation</span><span class="filter-value">Choose</span></summary><div class="filter-popover"><div class="label" id="research-country-occupation-label">Select occupation</div>
+                        <div class="tree occupation-tree" id="research-country-occupation" role="radiogroup" aria-labelledby="research-country-occupation-label" tabindex="0"></div>
+                    </div></details></div></div><div class="layout">
+                    <div class="chart-card">
+                        <div id="research-country-chart-wrap" class="chart-wrap"><div id="research-country-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-country-tooltip" hidden></div></div>
+                        <div class="legend-section">
+                            <h4>Countries</h4>
+                            <div class="legend" id="research-country-legend"></div>
+                            </div>
+                        <details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><div class="note" id="research-country-note"></div>
+                        <h4 class="flags-heading">Observation flags</h4>
+                            <div class="legend flag-legend" id="research-country-flags"></div>
+                        </div></details><p class="source">Source: Eurostat EU Labour Force Survey, employment by occupation, 2016–2025. All values use published ISCO groups.</p>
+                    </div>
+                </div>
+                </div></section>
+<section class="story chapter-block" id="beyond"><div class="chapter-stage"><p class="transition">Even within a single country and occupation, employment totals can hide differences between groups of workers.</p></div><div class="illustrated-copy"><div class="copy"><h2>Beyond Employment Numbers</h2><p>In 2026, Stanford researchers found that employment among U.S. workers aged 22–25 in AI-exposed occupations was <strong>19% below the level implied by the growth trajectory of their less-exposed peers</strong>, while <strong>experienced workers showed no comparable gap</strong>. The OECD also reports increasing difficulties among young workers, but cautions that AI has not been established as the main driver.</p><p><strong>Stable employment figures may therefore conceal changes in hiring and opportunities</strong> for people entering the workforce.</p><p class="sources">Sources: <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Stanford Digital Economy Lab, 2026</a> · <a href="https://www.oecd.org/en/blogs/2026/08/young-people-labour-markets-and-ai-what-oecd-evidence-shows.html">OECD, 2026</a></p></div><div role="img" aria-label="A young job applicant talking with an interviewer." class="art art-interview"></div></div></section>
+<section class="story chapter-block" id="hiring"><div class="chapter-stage"><p class="transition">Changes in hiring can also reveal another side of this transformation: the evolving demand for human AI talent.</p></div><div class="copy"><h2>The Changing Landscape of AI Hiring</h2><p>Demand for AI expertise did not begin with the public launch of ChatGPT in 2022. Stanford’s AI Index tracks AI-related job postings in the U.S. back to 2010, including established skills such as machine learning.</p><p>As investment moves toward AI infrastructure and deployment, companies increasingly need people who can <strong>build, operate and scale AI systems</strong>. The skills employers seek evolve with technology, while fluctuations in the wider job market also influence how quickly AI hiring grows relative to overall hiring.</p><p class="sources">Source: <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf#page=35">Stanford AI Index 2026, Chapter 4: Economy</a></p></div><article id="ai-hiring-ridgeline" class="ai-hiring-viz">
+                
+                <div class="ai-hiring-controls">
+                    <div>
+                        <label for="ai-hiring-country">Find a country</label>
+                        <select id="ai-hiring-country" disabled>
+                            <option value="">All countries · distribution</option>
+                        </select>
+                    </div>
+                    <button id="ai-hiring-reset" type="button" disabled>Reset country</button>
+                </div>
+                <div class="ai-hiring-legend" aria-label="Chart legend">
+                    <span><span class="ai-hiring-key ai-hiring-key-median"></span>Median</span>
+                    <span><span class="ai-hiring-key ai-hiring-key-zero"></span>Zero</span>
+                    <span><span class="ai-hiring-key ai-hiring-key-country"></span>Selected country</span>
+                </div>
+                <figure class="ai-hiring-figure">
+                    <div class="ai-hiring-chart"><p>Loading annual distributions…</p></div>
+                    </figure>
+                <p id="ai-hiring-year-detail" class="ai-hiring-year-detail" aria-live="polite"></p>
+                <p id="ai-hiring-status" class="ai-hiring-status" role="status"></p>
+                <div id="ai-hiring-country-detail" class="ai-hiring-country-detail" hidden>
+                    <table>
+                        <caption id="ai-hiring-country-caption"></caption>
+                        <thead><tr><th scope="col">Year</th><th scope="col">Annual mean index</th><th scope="col">Months</th></tr></thead>
+                        <tbody id="ai-hiring-country-values"></tbody>
+                    </table>
+                </div>
+                <details class="ai-hiring-method chart-notes">
+                    <summary>Chart notes</summary>
+                    <p class="reading-note">X: annual mean of monthly index values. Ridge height: estimated
+                        density across countries, on one shared scale.
+                        “Positive” is the share of observed country means above zero.
+                        Hover, tap or focus a year for statistics; use arrow keys to move between ridges.</p><p>
+                        This indicator concerns human AI talent hiring relative to overall hiring.
+                        It does not count AI systems or total hires. Positive values indicate a
+                        positive relative hiring signal; negative values do not mean layoffs.
+                        These patterns do not establish that AI caused employment changes.
+                    </p>
+                    <p>
+                        Monthly observations are averaged within each country and year.
+                        Countries need at least 11 valid months in every year; all 45 retained
+                        countries have 12. Each country receives equal weight.
+                        Gaussian density estimates use one bandwidth (0.03874) and one height
+                        scale for all eight years. Selecting a country only adds position markers.
+                    </p>
+                    <p>
+                        The exact transformation and smoothing window of this CSV remain
+                        unconfirmed: related LinkedIn/OECD documentation uses differing
+                        formulations. We therefore retain the neutral index label.
+                        Annual averages summarize the supplied monthly indicator; they are
+                        not independently calculated annual hiring growth rates.
+                        LinkedIn coverage is selective, so this is not a worldwide estimate.
+                        <a href="metadata/ai_hiring_ridgeline.md">Full methodology and validation</a>.
+                    </p>
+                </details>
+                <p class="ai-hiring-source">
+                    Source:
+                    <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf#page=43">Stanford AI Index 2026 / LinkedIn, Figure 4.4.16</a>.
+                    <a href="https://oecd.ai/en/linkedin">LinkedIn/OECD methodology</a>.
+                    45 equally weighted countries · 2018–2025.
+                </p>
+            </article></section>
+<section class="conclusion" id="future"><div class="illustrated-copy"><div class="copy"><h2>What Does This Mean for the Future of Work?</h2><p>The evidence so far suggests that AI is reshaping the labor market, but <strong>not through a single, uniform process</strong>.</p><p><strong>Different occupations, countries and groups of workers may experience different outcomes.</strong> Productivity gains may support business expansion, while certain tasks, roles and career opportunities may face increasing pressure.</p><p>And although current employment data reveal emerging patterns, they capture <strong>only the early stages of an ongoing technological transformation</strong>.</p><p class="closing">If this is where we stand today, what might the labor market look like in the years ahead?</p><a class="next" href="#part-3-future">PART III · THE FUTURE OF WORK <span>↓</span></a></div><div role="img" aria-label="Two people looking through an open doorway toward the future." class="art art-future"></div></div></section>
+
+                </div>
+            </div>
+            <!-- LABOR MARKET STORY: END -->
 
         </section>
         <!-- ===================================================== -->
