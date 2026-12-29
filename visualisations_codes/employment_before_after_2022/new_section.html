@@ -1,0 +1,22 @@
+<section class="panel" id="before-after">
+<h2>Did employment trends change after 2022?</h2>
+<p>Compare annualised employment growth in 2016–2022 and 2022–2025. Select an occupation to inspect the actual year-by-year changes.</p>
+<div class="layout">
+<aside class="sidebar">
+<label class="label" for="ba-country">Select country or region</label><select id="ba-country"></select>
+<p class="region-note">Countries are analysed individually using their own occupational classification.</p><hr>
+<label class="label" for="ba-method">Display mode</label><select id="ba-method"><option value="cagr">CAGR — endpoint growth</option><option value="fit">Log-linear regression — fitted growth</option></select>
+<p class="region-note" id="ba-method-note"></p><hr>
+<div class="label">Select occupations</div><div class="ba-toggles"><button class="clear" id="ba-all">Select all</button><button class="clear" id="ba-none">Clear</button></div>
+<div class="tree" id="ba-tree"></div><div class="selection-meta" id="ba-count"></div>
+</aside>
+<div class="chart-card">
+<h3 id="ba-title"></h3>
+<div class="legend"><span class="legend-item"><i class="swatch" style="background:#789aba"></i>2016–2022</span><span class="legend-item"><i class="swatch" style="background:#bc8b76"></i>2022–2025</span><span class="legend-item"><span style="color:#ad792e">●</span> Source caution</span></div>
+<div id="ba-overview" class="ba-overview"></div>
+<div id="ba-summary" class="note"></div>
+<hr><h3 id="ba-detail-title">Occupation detail</h3>
+<div id="ba-detail"></div>
+<div class="note">A rate can conceal reversals, fluctuations and statistical breaks. These are descriptive estimates, not an estimate of AI's causal impact. Rates are shown only for complete, positive annual series. Source flags and US occupation-definition warnings are retained; flagged observations are not corrected or silently removed.</div>
+<p class="source" id="ba-source"></p>
+</div></div></section>

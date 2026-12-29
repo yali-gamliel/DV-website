@@ -29,7 +29,6 @@
     };
 
     // Selected occupations for this chart only
-    // Selected occupations for this chart only
     const selectedCodes = new Set([
         "11-0000",  // Management occupations
         "13-0000",  // Business and financial operations occupations

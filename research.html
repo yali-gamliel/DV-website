@@ -16,6 +16,9 @@
     <!-- PART 1 SCRIPTS: END -->
 
     <!-- PART 2 SCRIPTS: START -->
+    <script defer src="js/research_compare_occupations.js"></script>
+    <script defer src="js/research_compare_countries.js"></script>
+    <script defer src="js/eurostat_employment_change_heatmap.js"></script>
     <!-- PART 2 SCRIPTS: END -->
 
     <!-- PART 3 SCRIPTS: START -->
@@ -60,6 +63,92 @@
 
             <!-- Add observed AI usage, automation vs. augmentation and productivity research here. -->
             <!-- Add historical employment trends and employment change visualizations here. -->
+
+            <!-- COMPARE OCCUPATIONS: START (Europe and USA) -->
+            <div class="research-occupations panel" id="research-compare-occupations">
+            <h3 class="occupations-heading">Employment Trends in Europe and the United States</h3>
+            <p>Explore employment trends between 2016 and 2025 for occupations selected for their potential exposure to AI. Choose a country and one or more occupations.</p>
+            <div class="mode">Compare occupations</div>
+            <div class="layout">
+            <aside class="sidebar">
+            <label class="label" for="research-occ-country">Select country</label>
+            <select id="research-occ-country"></select>
+            <p class="region-note" id="research-occ-region-note"></p><hr>
+            <div class="label">Select occupations</div>
+            <div class="tree" id="research-occ-tree"></div>
+            <div class="selection-meta"><span id="research-occ-selection-count"></span><button class="clear" id="research-occ-clear" type="button">Clear selection</button></div>
+            </aside>
+            <div class="chart-card">
+            <h3 id="research-occ-chart-title"></h3>
+            <div id="research-occ-chart-wrap" class="chart-wrap"><div id="research-occ-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-occ-tooltip" hidden></div></div>
+            <div class="legend" id="research-occ-legend"></div>
+            <div class="note" id="research-occ-note"></div>
+            <p class="source" id="research-occ-source"></p>
+            </div></div>
+            <p class="foot">Employment counts describe observed labor-market changes; the chart does not establish that AI caused them.</p>
+            </div>
+            <!-- COMPARE OCCUPATIONS: END -->
+
+            <!-- COMPARE COUNTRIES: START (Europe only) -->
+            <div class="research-occupations panel" id="research-compare-countries">
+                <h3 class="occupations-heading">Employment Trends Across European Countries</h3>
+                <p>Compare the same occupation across countries between 2016 and 2025, using absolute employment or change relative to 2016.</p>
+                <div class="mode">Compare countries</div>
+                <div class="layout">
+                    <aside class="sidebar">
+                        <label class="label" for="research-country-metric">Display mode</label>
+                        <select id="research-country-metric">
+                            <option value="absolute">Absolute Employment</option>
+                            <option value="relative">Relative Employment Change (2016 = 100)</option>
+                        </select>
+                        <hr>
+                        <div class="label" id="research-country-list-label">Select countries</div>
+                        <div class="tree country-list" id="research-country-tree" role="group" aria-labelledby="research-country-list-label" tabindex="0"></div>
+                        <div class="selection-meta"><span id="research-country-count"></span><button class="clear" id="research-country-clear" type="button">Clear selection</button></div>
+                        <p class="region-note">United States is unavailable in this comparison because SOC and ISCO categories are not consistently equivalent.</p>
+                        <hr>
+                        <div class="label" id="research-country-occupation-label">Select occupation</div>
+                        <div class="tree occupation-tree" id="research-country-occupation" role="radiogroup" aria-labelledby="research-country-occupation-label" tabindex="0"></div>
+                    </aside>
+                    <div class="chart-card">
+                        <h3 id="research-country-title"></h3>
+                        <div id="research-country-chart-wrap" class="chart-wrap"><div id="research-country-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-country-tooltip" hidden></div></div>
+                        <div class="legend-section">
+                            <h4>Countries</h4>
+                            <div class="legend" id="research-country-legend"></div>
+                            <h4 class="flags-heading">Observation flags</h4>
+                            <div class="legend flag-legend" id="research-country-flags"></div>
+                        </div>
+                        <div class="note" id="research-country-note"></div>
+                        <p class="source">Source: Eurostat EU Labour Force Survey, employment by occupation, 2016–2025. All values use published ISCO groups.</p>
+                    </div>
+                </div>
+                <p class="foot">Employment trends do not establish that AI caused observed changes. Published aggregate categories include occupations not selected individually.</p>
+            </div>
+            <!-- COMPARE COUNTRIES: END -->
+
+            <!-- EUROSTAT EMPLOYMENT CHANGE MAP: START -->
+            <div class="research-occupations panel" id="eurostat-map-section">
+                <h3 class="occupations-heading">Employment Change Across Europe</h3>
+                <p>Explore percentage changes in employment for selected occupations between 2022 and 2025.</p>
+                <div class="eurostat-map-layout">
+                    <aside class="eurostat-map-controls">
+                        <h4 id="eurostat-map-occupation-label">Select occupations</h4>
+                        <div id="eurostat-map-occupation-tree" role="group" aria-labelledby="eurostat-map-occupation-label" tabindex="0"></div>
+                    </aside>
+                    <div class="eurostat-map-panel">
+                        <h3 id="eurostat-map-title">Employment change, 2022–2025</h3>
+                        <div class="eurostat-map-content">
+                            <div id="eurostat-map-chart">Loading European employment data…</div>
+                            <div id="eurostat-map-legend"></div>
+                        </div>
+                        <p id="eurostat-map-detail" class="eurostat-map-detail" aria-live="polite">Hover over a country or focus it to see employment and observation flags.</p>
+                        <p class="eurostat-map-note">Gray means at least one selected occupation has missing data for 2022 or 2025, or the combined 2022 baseline is zero. When selecting multiple categories, employment is summed before calculating percentage change. Parent categories include all their constituent occupations.</p>
+                        <p class="eurostat-map-source">Source: Eurostat EU Labour Force Survey, employment by occupation (thousands of employed people). Employment changes do not establish that AI caused them.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- EUROSTAT EMPLOYMENT CHANGE MAP: END -->
 
         </section>
         <!-- ===================================================== -->

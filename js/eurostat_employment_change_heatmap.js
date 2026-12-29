@@ -4,8 +4,7 @@
 
 // Data paths
 const EUROSTAT_MAP_PATH = "data/processed/europe_countries.geojson";
-const EUROSTAT_MAP_EMPLOYMENT_PATH = "data/processed/eurostat_employment_trends_clean.json";
-const EUROSTAT_MAP_TREE_PATH = "data/processed/eurostat_occupation_tree.json";
+const EUROSTAT_MAP_EMPLOYMENT_PATH = "data/processed/research_occupations_data.json";
 
 // Global data
 let eurostatMapGeoData = null;
@@ -20,8 +19,8 @@ const EUROSTAT_MAP_COLOR_LIMIT = 50;
 const EUROSTAT_MAP_NO_DATA_COLOR = "#B5B5B5";
 
 // Occupation selection state
-let eurostatMapSelectedOccupations = new Set(["TOTAL"]);
-let eurostatMapExpandedNodes = new Set();
+let eurostatMapSelectedOccupations = new Set(["25"]);
+let eurostatMapExpandedNodes = new Set(["2"]);
 
 // Employment lookup index
 let eurostatMapEmploymentIndex;
@@ -43,12 +42,10 @@ const eurostatMapColorScale = d3.scaleLinear()
 
 // Occupational categories selected for the AI-focused analysis
 const EUROSTAT_MAP_ALLOWED_OCCUPATIONS = new Set([
-    "TOTAL",
-    "1", "11", "12", "13", "14",
-    "2", "21", "22", "23", "24", "25", "26",
-    "3", "31", "32", "33", "34", "35",
-    "4", "41", "42", "43", "44",
-    "52"
+    "1", "11", "12", "13",
+    "2", "21", "23", "24", "25", "26",
+    "3", "31", "33", "34", "35",
+    "4", "41", "42", "43", "44", "52"
 ]);
 
 // ==========================================
@@ -60,20 +57,34 @@ async function initializeEurostatMap() {
     try {
 
         // Load all required data files
-        const [geoData, employmentData, occupationTree] = await Promise.all([
+        const [geoData, researchData] = await Promise.all([
             d3.json(EUROSTAT_MAP_PATH),
-            d3.json(EUROSTAT_MAP_EMPLOYMENT_PATH),
-            d3.json(EUROSTAT_MAP_TREE_PATH)
+            d3.json(EUROSTAT_MAP_EMPLOYMENT_PATH)
         ]);
-
         eurostatMapGeoData = geoData;
-        eurostatMapEmploymentData = employmentData;
-        eurostatMapOccupationTree = filterEurostatMapOccupationTree(occupationTree);
+        eurostatMapOccupationTree = filterEurostatMapOccupationTree(researchData.euTree);
 
-        console.log("EUROSTAT map data:", geoData);
-        console.log("Number of map features:", geoData.features.length);
-        console.log("Employment observations:", employmentData.length);
-        console.log("Occupation tree:", occupationTree);
+        // Reuse the exact Eurostat observations already serving the research trends.
+        // Array index 0 represents 2016; values are in thousands of employed people.
+        const names = new Map();
+        function indexNames(nodes) {
+            nodes.forEach(n => { names.set(String(n.code), n.name); indexNames(n.children || []); });
+        }
+        indexNames(eurostatMapOccupationTree);
+        eurostatMapEmploymentData = [];
+        for (const feature of geoData.features) {
+            const country = feature.properties.country;
+            for (const code of EUROSTAT_MAP_ALLOWED_OCCUPATIONS) {
+                const series = researchData.series[country]?.[code] || [];
+                for (const year of [EUROSTAT_MAP_BASE_YEAR, EUROSTAT_MAP_END_YEAR]) {
+                    const observation = series[year - 2016];
+                    eurostatMapEmploymentData.push({
+                        country, occupation_code: code, occupation: names.get(code), year,
+                        employment: observation?.[0] ?? null, flag: observation?.[1] ?? null
+                    });
+                }
+            }
+        }
 
         buildEurostatMapEmploymentIndex();
         renderEurostatMap();
@@ -107,7 +118,9 @@ function renderEurostatMap() {
     // Create SVG
     const svg = container.append("svg")
         .attr("viewBox", `0 0 ${width} ${height}`)
-        .attr("class", "eurostat-map-svg");
+        .attr("class", "eurostat-map-svg")
+        .attr("role", "group")
+        .attr("aria-label", "Employment change by European country from 2022 to 2025");
 
     // European geographical projection
     const projection = d3.geoConicConformal()
@@ -195,6 +208,7 @@ function renderEurostatMapOccupationTree() {
 
     const container = d3.select("#eurostat-map-occupation-tree");
 
+    const scrollTop = container.node().scrollTop;
     container.html("");
 
     renderEurostatMapTreeNodes(
@@ -207,6 +221,7 @@ function renderEurostatMapOccupationTree() {
         .text(
             `${eurostatMapSelectedOccupations.size} selected categories`
         );
+    container.node().scrollTop = scrollTop;
 }
 
 
@@ -220,11 +235,7 @@ function renderEurostatMapTreeNodes(container, nodes, parentSelected = false) {
         const isExpanded = eurostatMapExpandedNodes.has(code);
         const isSelected = eurostatMapSelectedOccupations.has(code);
 
-        const totalSelected =
-            eurostatMapSelectedOccupations.has("TOTAL");
-
-        const isDisabled =
-            parentSelected || (totalSelected && code !== "TOTAL");
+        const isDisabled = parentSelected;
 
         // Node container
         const nodeContainer = container.append("div")
@@ -308,15 +319,6 @@ function renderEurostatMapTreeNodes(container, nodes, parentSelected = false) {
 function selectEurostatMapOccupation(node) {
 
     const code = String(node.code);
-
-    // Total includes all occupational categories
-    if (code === "TOTAL") {
-
-        eurostatMapSelectedOccupations.clear();
-        eurostatMapSelectedOccupations.add("TOTAL");
-
-        return;
-    }
 
     // Remove selected descendants
     removeEurostatMapDescendants(node);
@@ -475,7 +477,7 @@ function updateEurostatMap() {
                 : EUROSTAT_MAP_NO_DATA_COLOR;
         });
 
-    // Update temporary country tooltip
+    // Native hover and keyboard-accessible labels preserve the original observation flags.
     d3.select("#eurostat-map-chart")
         .selectAll(".eurostat-map-country")
         .select("title")
@@ -485,21 +487,35 @@ function updateEurostatMap() {
                 d.properties.country
             );
 
+            const lines = [d.properties.country];
             if (!result?.hasData) {
-
-                return `${d.properties.country}\nNo data`;
+                lines.push(eurostatMapSelectedOccupations.size ? "No data" : "Select an occupation");
+                if (result?.missingOccupations?.length) lines.push("Missing occupation codes: " + result.missingOccupations.join(", "));
+            } else {
+                lines.push(
+                    `2022: ${d3.format(",.1f")(result.employment2022)} thousand people`,
+                    `2025: ${d3.format(",.1f")(result.employment2025)} thousand people`,
+                    `Change: ${d3.format("+.1f")(result.percentChange)}%`
+                );
             }
-
-            return [
-                result.country,
-                `2022: ${d3.format(",.1f")(result.employment2022)}`,
-                `2025: ${d3.format(",.1f")(result.employment2025)}`,
-                `Change: ${d3.format("+.1f")(result.percentChange)}%`
-            ].join("\n");
+            if (result?.flags?.length) {
+                lines.push("Eurostat flags: " + result.flags.map(f => `${f.occupation} (${f.year}): ${f.flag}`).join("; "));
+            }
+            return lines.join("\n");
         });
+    d3.select("#eurostat-map-chart").selectAll(".eurostat-map-country")
+        .attr("tabindex", 0)
+        .attr("aria-label", function () { return d3.select(this).select("title").text(); });
 
-    console.log("Selected occupations:", eurostatMapSelectedOccupations);
-    console.log("Calculated country changes:", eurostatMapCountryChanges);
+    const detail = d3.select("#eurostat-map-detail");
+    detail.text("Hover over a country or focus it to see employment and observation flags.");
+    d3.select("#eurostat-map-chart").selectAll(".eurostat-map-country")
+        .on("mouseenter focus", function () {
+            detail.text(d3.select(this).select("title").text().replaceAll("\n", " · "));
+        })
+        .on("mouseleave blur", () => {
+            detail.text("Hover over a country or focus it to see employment and observation flags.");
+        });
 
     // Update dynamic color legend
     renderEurostatMapLegend();
@@ -609,4 +625,6 @@ function renderEurostatMapLegend() {
         .text("No data");
 }
 
-document.addEventListener("DOMContentLoaded", initializeEurostatMap);
+document.addEventListener("DOMContentLoaded", () => {
+    if (document.getElementById("eurostat-map-section")) initializeEurostatMap();
+});

@@ -1,0 +1,12 @@
+#before-after .tree{height:320px}
+.ba-toggles{display:flex;justify-content:space-between;margin-bottom:8px}
+.ba-overview{max-height:510px;overflow:auto;overscroll-behavior:contain}
+.ba-head,.ba-row{display:grid;grid-template-columns:minmax(145px,36%) minmax(200px,1fr) 100px;align-items:center;gap:12px}
+.ba-head{font-size:12px;color:#5a6876;position:sticky;top:0;background:#fff;z-index:1;padding:8px 7px;border-bottom:1px solid #dce5ed}
+.ba-row{font:inherit;width:100%;text-align:left;color:#263749;background:white;border:0;border-bottom:1px solid #edf0f3;padding:6px 7px;cursor:pointer;min-height:44px}
+.ba-row:hover,.ba-row:focus-visible{background:#f0f5fa}.ba-row.active{background:#e8f1f8;box-shadow:inset 3px 0 #527f9f}
+.ba-name{font-size:12px;font-weight:600;line-height:1.3}.ba-values{font-size:11px;font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}.ba-values b{font-size:13px;font-weight:600}
+.ba-track{position:relative;height:34px;background:linear-gradient(to bottom,#f8fafc,#f8fafc);border-radius:3px}.ba-zero{position:absolute;height:100%;width:1px;background:#a5afb8;top:0}.ba-bar{position:absolute;height:10px;border-radius:2px}.ba-before{background:#789aba;top:5px}.ba-after{background:#bc8b76;top:20px}
+.ba-detail-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}.ba-detail-grid svg{width:100%;height:auto;display:block}.ba-subtitle{font-weight:600;color:#384a5a;font-size:13px;margin:6px 0}.ba-stat-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 12px}.ba-stat-table th,.ba-stat-table td{text-align:left;padding:7px 5px;border-bottom:1px solid #e3e8ed}.ba-stat-table th:not(:first-child),.ba-stat-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.ba-caution{font-size:12px;color:#886020;background:#fff8e9;padding:9px 10px;border:1px solid #efdfb9;border-radius:4px;margin:8px 0}.ba-empty{color:#607181;font-size:13px;padding:12px}.ba-note-line{font-size:12px;color:#526373;margin:8px 0}.ba-flag{color:#ad792e}
+@media(max-width:1150px){.ba-detail-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.ba-head,.ba-row{grid-template-columns:minmax(100px,1fr) minmax(90px,1fr) 74px;gap:5px}.ba-row{padding:5px 3px}.ba-name{font-size:11px}.ba-values{font-size:10px}.ba-overview{max-height:420px}}
