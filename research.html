@@ -33,10 +33,10 @@
 <style>
 /* Part II: use the labor market chapter's paper, spacing and type scale. */
 #work-productivity {scroll-margin-top:110px}
-#work-productivity article {max-width:730px;margin:auto}
-#work-productivity h2 {font-size:var(--type-section);line-height:1.12;margin:14px 0 24px;color:#203d39}
+#work-productivity .copy {margin-inline:auto}
+#work-productivity .wp-label {margin-bottom:14px}
 #work-productivity h3 {font-size:var(--type-chart-title);margin:8px 0;color:#203d39}
-#work-productivity p {margin:16px 0;font-size:var(--type-body)}
+#work-productivity .copy p.wp-quality {font-size:1.1em!important;line-height:1.5!important;margin-top:22px}
 #work-productivity .wp-result {font-size:var(--type-question);line-height:1.35;color:#203d39;margin:26px 0}
 #work-productivity strong {font-weight:700;color:#203d39}
 #work-productivity .wp-label {font-size:var(--type-note);text-transform:uppercase;letter-spacing:.13em;color:#49665d}
@@ -44,7 +44,7 @@
 #work-productivity aside {border-left:2px solid #aebbb0;padding-left:16px;margin:24px 0}
 #work-productivity a {color:inherit;text-decoration:underline;text-underline-offset:3px}
 #work-productivity hr {border:0;border-bottom:1px solid #dcd7ca;margin:48px 0}
-#work-productivity figure {max-width:920px;margin:40px auto;padding:clamp(16px,3vw,38px);background:#f3efe5}
+#work-productivity figure {max-width:920px;margin:40px auto;padding:20px 0;background:transparent;border:0;box-shadow:none}
 #work-productivity .wp-plot {position:relative;margin:28px 0 14px}
 #work-productivity .wp-plot::before {content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid #8c9288}
 #work-productivity .wp-row {display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:84px}
@@ -239,15 +239,14 @@ The two questions were asked separately. A respondent could consider both outcom
 
 <div class="hero" id="labor-market-intro"><div class="hero-text"><div class="eyebrow">PART II · THE CURRENT REALITY</div><h1>AI and the Changing<br>Labor Market</h1><p class="lede">AI is changing the way we work. But is it also changing the number of people in employment?</p><a class="down" href="#work-productivity" aria-label="Read on">↓</a></div><div role="img" aria-label="An employee walking with a box of personal belongings." class="art art-box"></div></div>
 <section class="story" id="work-productivity">
-<article>
+<div class="copy">
 <div class="wp-label">Productivity &nbsp; · &nbsp; Software development</div>
-<h2>Does AI make us<br>
-<em>more productive?</em>
+<h2>Does AI make us <em>more productive?</em>
 </h2>
 <p>Think of the last time you used AI at work. How much time would you say it saved you?</p>
 <p>In early 2025, METR researchers followed 16 experienced developers through 246 tasks on open-source projects they knew well. For each task, the researchers randomly assigned whether the developer could use AI.</p>
 <p>After the experiment, the developers estimated they had saved a fifth of their time. What did the clock say?</p>
-</article>
+</div>
 <figure>
 <div class="wp-label">METR &nbsp; / &nbsp; February–June 2025</div>
 <h3>Time saved, time spent</h3>
@@ -274,7 +273,7 @@ The two questions were asked separately. A respondent could consider both outcom
 <button type="button" hidden>↻ Replay</button>
 </div>
 </figure>
-<article>
+<div class="copy">
 <h2>Feeling more productive doesn’t always mean <em>being</em> more productive.</h2>
 <p>When AI was available, these developers took an estimated 19% longer on average, even though they felt they had worked faster.</p>
 <aside>This result applies to a small group using early-2025 tools. It cannot tell us how fast developers work with AI today. In a <a href="https://metr.org/blog/2026-02-24-uplift-update/">2026 update</a>, METR reported that developers’ reluctance to work without AI made it harder to measure the effect reliably.</aside>
@@ -282,14 +281,14 @@ The two questions were asked separately. A respondent could consider both outcom
 <div class="wp-label">Productivity &nbsp; · &nbsp; Product development</div>
 <h2>What about the quality of the work?</h2>
 <p>In a 2024 field experiment at Procter & Gamble, researchers analyzed data from 776 employees tackling real product development challenges.</p>
-<p style="font-size:1.1em;line-height:1.45;margin-top:22px">Among employees working alone, <strong>those with AI proposed higher-quality solutions on average than those without AI.</strong>
+<p class="wp-quality">Among employees working alone, <strong>those with AI proposed higher-quality solutions on average than those without AI.</strong>
 </p>
-<p class="wp-result">With AI, an individual’s proposals scored about as well as those from a two-person team working without AI.</p>
+<p class="emphasis wp-result">With AI, an individual’s proposals scored about as well as those from a two-person team working without AI.</p>
 <aside>The comparison concerns the quality of proposals on a specific task. It doesn’t establish that one employee could take over two people’s jobs.</aside>
 <small>
 <a href="https://doi.org/10.1287/orsc.2025.20702">The Cybernetic Teammate · Organization Science, 2026</a>
 </small>
-</article>
+</div>
 </section>
 
 <script>
