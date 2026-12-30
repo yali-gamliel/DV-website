@@ -3,7 +3,7 @@
     const nav = document.querySelector('.research-chapter-nav');
     if (!nav) return;
 
-    const hero = document.querySelector('.research-hero');
+    const hero = document.getElementById('story') || document.querySelector('.research-hero');
     const links = [...nav.querySelectorAll('.research-nav-links a')];
     const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
     if (chapters.some(chapter => !chapter)) return;
@@ -31,6 +31,8 @@
             else link.removeAttribute('aria-current');
         });
 
+        // Restore the sticky introduction height before resolving a chapter anchor.
+        if (changed) window.dispatchEvent(new Event('perception-layout'));
         if (scroll) {
             if (home) window.scrollTo({ top: 0, behavior: 'instant' });
             else target.scrollIntoView({ block: 'start', behavior: 'instant' });
