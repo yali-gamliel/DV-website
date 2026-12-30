@@ -34,12 +34,11 @@
 /* Part II: use the labor market chapter's paper, spacing and type scale. */
 #work-productivity {scroll-margin-top:110px}
 #work-productivity .copy {margin-inline:auto}
-#work-productivity .wp-label {margin-bottom:14px}
 #work-productivity h3 {font-size:var(--type-chart-title);margin:8px 0;color:#203d39}
+#work-productivity .copy p.wp-takeaway {font-size:clamp(20px,2vw,24px)!important;line-height:1.4!important;margin:24px auto;text-align:center}
 #work-productivity .copy p.wp-quality {font-size:1.1em!important;line-height:1.5!important;margin-top:22px}
 #work-productivity .wp-result {font-size:var(--type-question);line-height:1.35;color:#203d39;margin:26px 0}
 #work-productivity strong {font-weight:700;color:#203d39}
-#work-productivity .wp-label {font-size:var(--type-note);text-transform:uppercase;letter-spacing:.13em;color:#49665d}
 #work-productivity aside, #work-productivity small {display:block;font-size:14px;line-height:1.55;color:#555e58}
 #work-productivity aside {border-left:2px solid #aebbb0;padding-left:16px;margin:24px 0}
 #work-productivity a {color:inherit;text-decoration:underline;text-underline-offset:3px}
@@ -237,10 +236,9 @@ The two questions were asked separately. A respondent could consider both outcom
             <div class="labor-market">
                 <div class="labor-market-flow">
 
-<div class="hero" id="labor-market-intro"><div class="hero-text"><div class="eyebrow">PART II · THE CURRENT REALITY</div><h1>AI and the Changing<br>Labor Market</h1><p class="lede">AI is changing the way we work. But is it also changing the number of people in employment?</p><a class="down" href="#work-productivity" aria-label="Read on">↓</a></div><div role="img" aria-label="An employee walking with a box of personal belongings." class="art art-box"></div></div>
+<div class="hero" id="labor-market-intro"><div class="hero-text"><h1>AI and the Changing<br>Labor Market</h1><p class="lede">AI is changing the way we work. But is it also changing the number of people in employment?</p><a class="down" href="#work-productivity" aria-label="Read on">↓</a></div><div role="img" aria-label="An employee walking with a box of personal belongings." class="art art-box"></div></div>
 <section class="story" id="work-productivity">
 <div class="copy">
-<div class="wp-label">Productivity &nbsp; · &nbsp; Software development</div>
 <h2>Does AI make us <em>more productive?</em>
 </h2>
 <p>Think of the last time you used AI at work. How much time would you say it saved you?</p>
@@ -248,7 +246,6 @@ The two questions were asked separately. A respondent could consider both outcom
 <p>After the experiment, the developers estimated they had saved a fifth of their time. What did the clock say?</p>
 </div>
 <figure>
-<div class="wp-label">METR &nbsp; / &nbsp; February–June 2025</div>
 <h3>Time saved, time spent</h3>
 <small>Change in completion time when AI was allowed, compared with tasks where it was unavailable</small>
 <div class="wp-plot">
@@ -268,17 +265,16 @@ The two questions were asked separately. A respondent could consider both outcom
 </div>
 <div class="wp-foot">
 <small>
-<a href="https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf">METR study, 2025</a> &nbsp; · &nbsp; <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf#page=49">Stanford AI Index 2026, p. 49</a>
+<a href="https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf">METR study</a> (February–June 2025) &nbsp; · &nbsp; <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf#page=49">Stanford AI Index 2026, p. 49</a>
 </small>
 <button type="button" hidden>↻ Replay</button>
 </div>
 </figure>
 <div class="copy">
-<h2>Feeling more productive doesn’t always mean <em>being</em> more productive.</h2>
+<p class="wp-takeaway"><strong>Feeling more productive doesn’t always mean <em>being</em> more productive.</strong></p>
 <p>When AI was available, these developers took an estimated 19% longer on average, even though they felt they had worked faster.</p>
 <aside>This result applies to a small group using early-2025 tools. It cannot tell us how fast developers work with AI today. In a <a href="https://metr.org/blog/2026-02-24-uplift-update/">2026 update</a>, METR reported that developers’ reluctance to work without AI made it harder to measure the effect reliably.</aside>
 <hr>
-<div class="wp-label">Productivity &nbsp; · &nbsp; Product development</div>
 <h2>What about the quality of the work?</h2>
 <p>In a 2024 field experiment at Procter & Gamble, researchers analyzed data from 776 employees tackling real product development challenges.</p>
 <p class="wp-quality">Among employees working alone, <strong>those with AI proposed higher-quality solutions on average than those without AI.</strong>
@@ -322,7 +318,7 @@ The two questions were asked separately. A respondent could consider both outcom
     };
 })();
 </script>
-<section class="story" id="productivity"><div class="illustrated-copy productivity-reversed"><div role="img" aria-label="A worker at a laptop with a small AI sparkle." class="art art-worker"></div><div class="copy"><h2>Does Greater Productivity Mean Fewer Jobs?</h2><p>Higher productivity can reduce the need for some workers, but it can also help businesses <strong>expand, develop new services and create jobs.</strong></p><p>A 2026 study of European firms found that AI adoption raised labor productivity by about 4%, <strong>without a short-term decline in employment.</strong> Northwestern University research similarly finds that productivity gains can support job growth at the firm level, even when demand for some occupations falls.</p><p class="sources">Sources: <a href="https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms">BIS, 2026</a> · <a href="https://www.kellogg.northwestern.edu/academics-research/research/detail/2025/artificial-intelligence-and-the-labor-market/">Northwestern University</a></p></div></div></section>
+<section class="story" id="productivity"><div class="illustrated-copy productivity-reversed"><div role="img" aria-label="A worker at a laptop with a small AI sparkle." class="art art-worker"></div><div class="copy"><h2>Does Greater Productivity Mean Fewer Jobs?</h2><p class="opening-question">As we have seen, artificial intelligence <strong>can help people work faster and more efficiently</strong>. But if employees can accomplish more in less time, <strong>does that mean businesses will eventually need fewer workers?</strong></p><p>Higher productivity can reduce the need for some workers, but it can also help businesses <strong>expand, develop new services and create jobs.</strong></p><p>A 2026 study of European firms found that AI adoption raised labor productivity by about 4%, <strong>without a short-term decline in employment.</strong> Northwestern University research similarly finds that productivity gains can support job growth at the firm level, even when demand for some occupations falls.</p><p class="sources">Sources: <a href="https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms">BIS, 2026</a> · <a href="https://www.kellogg.northwestern.edu/academics-research/research/detail/2025/artificial-intelligence-and-the-labor-market/">Northwestern University</a></p></div></div></section>
 <section class="story chapter-block" id="adoption"><div class="chapter-stage"><p class="transition">Whether productivity gains translate into changes in employment also depends on how widely businesses actually use AI.</p></div><div class="copy"><h2>AI Adoption Across Businesses</h2><p>According to Eurostat, <strong>AI adoption among EU businesses is growing at an accelerating pace.</strong> The share of enterprises using AI has more than doubled since 2024.</p></div><figure class="visual compact"><div id="adoption-chart"></div><figcaption>Share of EU enterprises with 10 or more employees using AI technologies. Source: <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261215-2">Eurostat, 2026</a> and <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2">2025 release</a>.</figcaption><details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>No observation for 2022.</p></div></details></figure><div class="copy"><p>In the United States, surveys conducted between December 2025 and May 2026 found that approximately <strong>17–20% of businesses</strong> were using AI in at least one business function. The figures are not directly comparable with the European survey, but both show that <strong>many businesses have yet to adopt AI</strong>.</p><p>Adoption also varies widely across industries. The OECD identifies ICT and professional and scientific services as the leading sectors in 2025.</p><figure class="mini-visual oecd-visual" aria-label="Share of OECD firms using AI in 2025: ICT 57.3%, professional and scientific services 36.8%">
   <div class="mini-bars">
     <div class="mini-bar-row"><span>Information &amp; communication technology</span><div class="mini-track"><i style="--pct:57.3%;--bar-color:#4b8c81"></i></div><strong>57.3%</strong></div>
