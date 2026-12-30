@@ -1,0 +1,1996 @@
+/* Part II — labor-market narrative, scoped to this section. */
+.labor-market *{
+    box-sizing: border-box;
+}
+.labor-market{
+    scroll-behavior: smooth;
+}
+.labor-market{
+    margin: 0;
+    padding: 0;
+    background-color: #F7F8FA;
+    color: #25282A;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+.labor-market h1,
+.labor-market h2,
+.labor-market h3{
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.3;
+}
+.labor-market h1{
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+.labor-market h2{
+    font-size: 1.8rem;
+    color: #002677;
+    margin-top: 0;
+}
+.labor-market h3{
+    font-size: 1.2rem;
+    color: #002677;
+}
+.labor-market p{
+    margin-bottom: 16px;
+}
+.labor-market header{
+    text-align: center;
+    padding: 90px 20px 75px;
+    background-color: #002677;
+    border-bottom: 5px solid #199BFC;
+}
+.labor-market header h1{
+    max-width: 900px;
+    margin: 0 auto 25px;
+}
+.labor-market .subtitle{
+    font-size: 1.2rem;
+    color: #D9D9D6;
+}
+.labor-market .team{
+    display: inline-block;
+    padding: 10px 22px;
+    margin-top: 15px;
+    border-radius: 25px;
+    background-color: #FFFFFF;
+    color: #002677;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+.labor-market .labor-market-flow{
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 55px 20px;
+}
+.labor-market section{
+    background-color: #FFFFFF;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    border: 1px solid #D9D9D6;
+    box-shadow: 0 5px 18px rgba(0, 38, 119, 0.07);
+}
+.labor-market section h2{
+    border-bottom: 2px solid #199BFC;
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+.labor-market a{
+    color: #002677;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.labor-market a:hover{
+    color: #0077CC;
+}
+.labor-market a:focus-visible{
+    outline: 2px solid #199BFC;
+    outline-offset: 4px;
+}
+.labor-market ul{
+    padding-left: 25px;
+}
+.labor-market li{
+    margin-bottom: 12px;
+}
+.labor-market article{
+    background-color: #F1F6FC;
+    border: 1px solid #D9D9D6;
+    border-left: 4px solid #199BFC;
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 20px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+.labor-market article:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 38, 119, 0.10);
+}
+.labor-market article h3{
+    margin-top: 0;
+}
+.labor-market footer{
+    text-align: center;
+    padding: 25px 15px;
+    background-color: #002677;
+    color: #FFFFFF;
+    font-size: 0.9rem;
+}
+.labor-market footer p{
+    margin: 0;
+}
+@media (max-width: 600px){.labor-market header{
+        padding: 60px 20px;
+    }
+.labor-market h1{
+        font-size: 2rem;
+    }
+.labor-market h2{
+        font-size: 1.5rem;
+    }
+.labor-market .labor-market-flow{
+        padding: 25px 15px;
+    }
+.labor-market section{
+        padding: 22px;
+    }
+.labor-market article{
+        padding: 18px;
+    }
+.labor-market .team{
+        font-size: 0.85rem;
+    }}
+.labor-market .planning-controls{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 12px;
+}
+.labor-market .planning-controls label{
+    font-weight: 600;
+}
+.labor-market .planning-controls select{
+    min-width: 165px;
+    padding: 9px 12px;
+    border: 1px solid #8B9BAA;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #25282A;
+    font: inherit;
+}
+.labor-market .planning-controls select:focus-visible,
+.labor-market .planning-glossary summary:focus-visible{
+    outline: 2px solid #199BFC;
+    outline-offset: 3px;
+}
+.labor-market .planning-legend{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.93rem;
+    margin: 12px 0;
+}
+.labor-market .planning-legend > span{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.labor-market .planning-swatch{
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border-radius: 2px;
+}
+.labor-market .planning-standard{ background: #1766a6; }
+.labor-market .planning-obfuscated{ background: #cc722d; }
+.labor-market .planning-figure{ margin: 0; }
+.labor-market .planning-chart-scroll{
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D6;
+    border-radius: 8px;
+    padding: 10px 4px;
+}
+.labor-market .planning-chart-scroll svg{
+    display: block;
+    width: 100%;
+    min-width: 670px;
+    height: auto;
+}
+.labor-market .planning-axis text{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    fill: #39434c;
+}
+.labor-market .planning-axis path,
+.labor-market .planning-axis line{
+    stroke: #87949c;
+}
+.labor-market .planning-grid line{
+    stroke: #E5EAF0;
+}
+.labor-market .planning-grid path{ display: none; }
+.labor-market .planning-axis-title{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    fill: #39434c;
+}
+.labor-market .planning-domain-group rect:focus-visible{
+    outline: none;
+    stroke: #111111;
+    stroke-width: 3px;
+}
+.labor-market .planning-figure figcaption{
+    margin-top: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.labor-market .planning-glossary{
+    margin-top: 18px;
+}
+.labor-market .planning-glossary summary{
+    color: #002677;
+    cursor: pointer;
+    font-weight: 600;
+}
+.labor-market .planning-glossary ul{ margin: 10px 0 0; }
+.labor-market .planning-glossary li{ margin-bottom: 5px; }
+.labor-market .planning-source{
+    font-size: 0.86rem;
+    color: #515d68;
+    margin-top: 16px;
+}
+.labor-market .planning-status{
+    color: #A22D2D;
+    margin: 8px 0;
+}
+@media (max-width: 600px){.labor-market .planning-chart-scroll svg{ min-width: 670px; }}
+.labor-market .opinion-controls{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+.labor-market .opinion-controls label{ font-weight: 600; }
+.labor-market .opinion-controls select{
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #8B9BAA;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #25282A;
+    font: inherit;
+}
+.labor-market .opinion-controls select:focus-visible{
+    outline: 2px solid #199BFC;
+    outline-offset: 3px;
+}
+.labor-market .opinion-scale-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-bottom: 12px;
+    font-size: 0.91rem;
+}
+.labor-market #opinion-scale{ width: 330px; max-width: 100%; }
+.labor-market #opinion-scale svg{ display: block; width: 100%; height: auto; }
+.labor-market .opinion-figure{ margin: 0; }
+.labor-market .opinion-chart-scroll{
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D6;
+    border-radius: 8px;
+    padding: 9px 5px;
+}
+.labor-market .opinion-chart-scroll svg{
+    width: 100%;
+    min-width: 670px;
+    height: auto;
+    display: block;
+}
+.labor-market .opinion-axis-title{
+    font-family: Georgia, "Times New Roman", serif;
+    fill: #39434c;
+    font-size: 15px;
+    font-weight: 600;
+}
+.labor-market .opinion-country-label,
+.labor-market .opinion-scale-label{
+    font-family: Georgia, "Times New Roman", serif;
+    fill: #39434c;
+    font-size: 13px;
+}
+.labor-market .opinion-cell-label{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+.labor-market .opinion-global-row .opinion-country-label{ font-weight: 700; }
+.labor-market .opinion-global-separator{ stroke: #7b8793; stroke-width: 1.5; }
+.labor-market .opinion-country-row rect:focus-visible,
+.labor-market .opinion-global-row rect:focus-visible{
+    outline: none;
+    stroke: #121212;
+    stroke-width: 2.5px;
+}
+.labor-market .opinion-figure figcaption{
+    margin-top: 12px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+.labor-market .opinion-source{
+    font-size: 0.86rem;
+    color: #515d68;
+    margin-top: 16px;
+}
+.labor-market .opinion-status{ color: #A22D2D; }
+@media (max-width: 600px){.labor-market .opinion-chart-scroll svg{ min-width: 670px; }}
+.labor-market .anthropic-visualization{
+    width: 100%;
+    margin-top: 24px;
+}
+.labor-market .anthropic-row{
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(180px, 3fr) 110px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+.labor-market .anthropic-label{
+    font-size: 14px;
+    line-height: 1.4;
+}
+.labor-market .anthropic-bar{
+    display: flex;
+    height: 24px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #e5e7eb;
+}
+.labor-market .anthropic-automation{
+    height: 100%;
+    background-color: #e76f51;
+}
+.labor-market .anthropic-augmentation{
+    height: 100%;
+    background-color: #2a9d8f;
+}
+.labor-market .anthropic-prevalence{
+    font-size: 13px;
+    color: #555;
+    text-align: right;
+    white-space: nowrap;
+}
+.labor-market #anthropic-breadcrumb{
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+@media (max-width: 700px){.labor-market .anthropic-row{
+        grid-template-columns: 1fr;
+        gap: 5px;
+        margin-bottom: 20px;
+    }
+.labor-market .anthropic-prevalence{
+        text-align: left;
+    }}
+.labor-market .anthropic-legend{
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.labor-market .anthropic-legend-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.labor-market .anthropic-legend-color{
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+.labor-market .anthropic-clickable{
+    cursor: pointer;
+}
+.labor-market .anthropic-clickable:hover{
+    background-color: rgba(42, 157, 143, 0.08);
+}
+.labor-market .anthropic-clickable:focus-visible{
+    outline: 2px solid #2a9d8f;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.labor-market #eurostat-section{
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #333;
+}
+.labor-market #eurostat-section *{
+    box-sizing: border-box;
+}
+.labor-market .eurostat-mode-switch{
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+.labor-market .eurostat-mode-button{
+    padding: 11px 22px;
+    border: 1px solid #d5dbe2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+.labor-market .eurostat-mode-button:hover{
+    background: #f0f3f6;
+}
+.labor-market .eurostat-mode-button.active{
+    background: #dce8f4;
+    border-color: #9eb9d5;
+    color: #355b82;
+    font-weight: 600;
+}
+.labor-market .eurostat-layout{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 18px;
+    align-items: start;
+}
+.labor-market .eurostat-controls{
+    padding: 14px;
+    min-width: 0;
+    background: #f8f9fb;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+.labor-market .eurostat-controls h4{
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+.labor-market #eurostat-country-container{
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #dfe3e8;
+}
+.labor-market .eurostat-country-dropdown{
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #d5dbe2;
+    border-radius: 5px;
+    background: white;
+    font-size: 12px;
+}
+.labor-market .eurostat-country-list{
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.labor-market .eurostat-occupation-tree{
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.labor-market .eurostat-tree-row{
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 5px 0;
+}
+.labor-market .eurostat-tree-children{
+    margin-left: 12px;
+    padding-left: 10px;
+    border-left: 1px solid #d5dbe2;
+}
+.labor-market .eurostat-expand-button,
+.labor-market .eurostat-expand-placeholder{
+    width: 18px;
+    min-width: 18px;
+}
+.labor-market .eurostat-expand-button{
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #7b8794;
+    cursor: pointer;
+    font-size: 10px;
+}
+.labor-market .eurostat-major-occupation{
+    font-weight: 600;
+}
+.labor-market .eurostat-option-row{
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+.labor-market .eurostat-tree-row{
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 2px 0;
+}
+.labor-market .eurostat-tree-children{
+    margin-left: 8px;
+    padding-left: 6px;
+    border-left: 1px solid #d5dbe2;
+}
+.labor-market .eurostat-option-row input{
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #6b95bd;
+    cursor: pointer;
+}
+.labor-market .eurostat-no-data{
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+.labor-market .eurostat-no-data input{
+    cursor: not-allowed;
+}
+.labor-market .eurostat-chart-panel{
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+    background: #ffffff;
+}
+.labor-market #eurostat-chart-title{
+    margin-top: 0;
+    font-size: 18px;
+}
+@media (max-width: 850px){.labor-market .eurostat-layout{
+        grid-template-columns: 1fr;
+    }
+.labor-market .eurostat-mode-switch{
+        flex-wrap: wrap;
+    }}
+.labor-market .eurostat-svg{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.labor-market .eurostat-axis text{
+    font-size: 14px;
+    fill: #666;
+}
+.labor-market .eurostat-axis-label{
+    font-size: 15px;
+    font-weight: 500;
+    fill: #555;
+}
+.labor-market .eurostat-axis path,
+.labor-market .eurostat-axis line{
+    stroke: #bfc6ce;
+}
+.labor-market .eurostat-grid line{
+    stroke: #e4e8ec;
+    stroke-opacity: 0.8;
+}
+.labor-market .eurostat-grid path{
+    display: none;
+}
+.labor-market .eurostat-empty-message{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    color: #999;
+    font-size: 15px;
+}
+.labor-market .eurostat-tooltip{
+    position: fixed;
+    display: none;
+    z-index: 9999;
+    pointer-events: none;
+
+    max-width: min(320px, calc(100vw - 20px));
+    padding: 14px 16px;
+
+    background: #ffffff;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #333;
+}
+.labor-market .eurostat-tooltip-title{
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+.labor-market .eurostat-tooltip-warning{
+    margin-top: 10px;
+    padding: 8px 10px;
+
+    background: #f8f8f8;
+    border-left: 3px solid #dc9c3e;
+
+    font-size: 12px;
+    color: #555;
+}
+.labor-market #eurostat-legend{
+    margin-top: 5px;
+    padding-top: 12px;
+    border-top: 1px solid #e4e8ec;
+}
+.labor-market #eurostat-legend h4{
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #555;
+}
+.labor-market .eurostat-legend-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+.labor-market .eurostat-legend-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+}
+.labor-market .eurostat-chart-note{
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #888;
+}
+.labor-market .eurostat-legend-line{
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+.labor-market .eurostat-legend-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.labor-market #eurostat-legend .eurostat-flags-title{
+    margin-top: 25px;
+}
+.labor-market .ai-hiring-viz:hover{ transform: none; }
+.labor-market .ai-hiring-viz .ai-hiring-eyebrow{
+    margin: 0 0 8px;
+    color: #35566D;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+}
+.labor-market .ai-hiring-viz h3{ font-size: clamp(1.2rem, 3vw, 1.65rem); }
+.labor-market .ai-hiring-controls{ display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 22px 0 16px; }
+.labor-market .ai-hiring-controls label{ display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+.labor-market .ai-hiring-controls select,
+.labor-market .ai-hiring-controls button{
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #6B8293;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #173F52;
+    font: inherit;
+}
+.labor-market .ai-hiring-controls button{ cursor: pointer; }
+.labor-market .ai-hiring-controls button:disabled{ color: #64727D; border-color: #AFBCC6; cursor: default; }
+.labor-market .ai-hiring-controls select:focus-visible,
+.labor-market .ai-hiring-controls button:focus-visible,
+.labor-market .ai-hiring-method summary:focus-visible{ outline: 3px solid #0077CC; outline-offset: 3px; }
+.labor-market .ai-hiring-legend{ display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 0.85rem; color: #173F52; }
+.labor-market .ai-hiring-legend > span{ display: inline-flex; align-items: center; gap: 7px; }
+.labor-market .ai-hiring-key{ display: inline-block; flex: 0 0 auto; width: 18px; height: 12px; }
+.labor-market .ai-hiring-key-median{ border-left: 3px solid #173F52; width: 9px; }
+.labor-market .ai-hiring-key-zero{ border-top: 2px dashed #626E78; height: 0; }
+.labor-market .ai-hiring-key-country{ background: #AE4820; width: 9px; height: 9px; transform: rotate(45deg); }
+.labor-market .ai-hiring-figure{ margin: 16px 0 0; }
+.labor-market .ai-hiring-chart{ width: 100%; min-width: 0; background: #FFFFFF; border-radius: 6px; }
+.labor-market .ai-hiring-svg{ display: block; width: 100%; height: auto; overflow: visible; font: 13px Georgia, "Times New Roman", serif; }
+.labor-market .ai-hiring-density{ fill: #8CB9C8; fill-opacity: 0.91; stroke: #2C7088; stroke-width: 1.6; }
+.labor-market .ai-hiring-active .ai-hiring-density{ fill: #5494AC; stroke: #173F52; stroke-width: 2.2; }
+.labor-market .ai-hiring-ridge{ cursor: pointer; outline: none; }
+.labor-market .ai-hiring-ridge:focus-visible .ai-hiring-density{ stroke: #002677; stroke-width: 3; }
+.labor-market .ai-hiring-baseline{ stroke: #6596A8; stroke-width: 1; }
+.labor-market .ai-hiring-year-label{ fill: #173F52; font-weight: 600; font-size: 14px; }
+.labor-market .ai-hiring-share-label{ fill: #35566D; font-size: 12px; }
+.labor-market .ai-hiring-zero{ stroke: #626E78; stroke-width: 1.5; stroke-dasharray: 5 4; pointer-events: none; }
+.labor-market .ai-hiring-median line{ stroke: #173F52; stroke-width: 2; }
+.labor-market .ai-hiring-median circle{ fill: #173F52; stroke: #FFFFFF; stroke-width: 0.7; }
+.labor-market .ai-hiring-country-mark line{ stroke: #AE4820; stroke-width: 2; stroke-dasharray: 3 2; }
+.labor-market .ai-hiring-country-mark path{ fill: #AE4820; stroke: #FFFFFF; stroke-width: 1.3; }
+.labor-market .ai-hiring-axis{ color: #4B6474; font: 12px Georgia, "Times New Roman", serif; }
+.labor-market .ai-hiring-axis-label{ fill: #173F52; font-size: 13px; }
+.labor-market .ai-hiring-tooltip rect{ fill: #FFFFFF; stroke: #35566D; stroke-width: 1; }
+.labor-market .ai-hiring-tooltip text{ fill: #173F52; font-size: 12px; }
+.labor-market .ai-hiring-tooltip-title{ font-weight: 600; }
+.labor-market .ai-hiring-hidden{ display: none; }
+.labor-market .ai-hiring-figure figcaption,
+.labor-market .ai-hiring-source,
+.labor-market .ai-hiring-status,
+.labor-market .ai-hiring-method{
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #35566D;
+}
+.labor-market .ai-hiring-figure figcaption{ margin-top: 12px; }
+.labor-market .ai-hiring-year-detail{ padding: 12px 14px; border-left: 3px solid #2C7088; background: #FFFFFF; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.labor-market .ai-hiring-status{ margin-top: 0; }
+.labor-market .ai-hiring-country-detail table{ width: 100%; border-collapse: collapse; background: #FFFFFF; font-size: 0.85rem; }
+.labor-market .ai-hiring-country-detail caption{ text-align: left; font-weight: 600; color: #173F52; padding: 10px 0; }
+.labor-market .ai-hiring-country-detail th,
+.labor-market .ai-hiring-country-detail td{ padding: 5px 10px; text-align: right; border-bottom: 1px solid #D9E4EA; font-variant-numeric: tabular-nums; }
+.labor-market .ai-hiring-country-detail th:first-child,
+.labor-market .ai-hiring-country-detail td:first-child{ text-align: left; }
+.labor-market .ai-hiring-method{ margin-top: 20px; }
+.labor-market .ai-hiring-method summary{ cursor: pointer; color: #002677; font-weight: 600; }
+.labor-market .ai-hiring-source{ border-top: 1px solid #CCD9E2; padding-top: 14px; margin-bottom: 0; }
+@media (max-width: 600px){.labor-market .ai-hiring-viz{ padding: 12px; }
+.labor-market .ai-hiring-controls > div:first-child{ width: 100%; }
+.labor-market .ai-hiring-controls > div:first-child select{ width: 100%; }
+.labor-market .ai-hiring-legend{ gap: 8px 12px; font-size: 0.78rem; }
+.labor-market .ai-hiring-country-detail th,
+.labor-market .ai-hiring-country-detail td{ padding: 5px; }}
+.labor-market #anthropic-distribution-chart{
+    width: 100%;
+    min-width: 0;
+}
+.labor-market #anthropic-distribution-chart .distribution-wrapper{
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+.labor-market #anthropic-distribution-chart .distribution-legend{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    margin: 18px 0 20px;
+    font-size: 14px;
+}
+.labor-market #anthropic-distribution-chart .distribution-legend-item{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.labor-market #anthropic-distribution-chart .distribution-legend-swatch{
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+.labor-market #anthropic-distribution-chart .distribution-swatch-box{
+    background: #a8dadc;
+}
+.labor-market #anthropic-distribution-chart .distribution-swatch-median{
+    background: #173b60;
+}
+.labor-market #anthropic-distribution-chart .distribution-swatch-whisker{
+    background: #475569;
+}
+.labor-market #anthropic-distribution-chart .distribution-swatch-outlier{
+    background: #e76f51;
+}
+.labor-market #anthropic-distribution-chart .distribution-svg{
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: Georgia, "Times New Roman", serif;
+}
+.labor-market #anthropic-distribution-chart .distribution-tooltip{
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 100;
+    pointer-events: none;
+    box-sizing: border-box;
+    width: min(270px, calc(100% - 24px));
+    max-width: 270px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #243447;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    font-size: 13px;
+    line-height: 1.5;
+}
+.labor-market #anthropic-distribution-chart .distribution-tooltip[hidden]{
+    display: none;
+}
+.labor-market #anthropic-distribution-chart .distribution-tooltip-subtitle{
+    color: #64748b;
+}
+.labor-market #anthropic-distribution-chart .distribution-tooltip hr{
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 8px 0;
+}
+.labor-market #anthropic-distribution-chart .distribution-grid-line{
+    stroke: #d8e2eb;
+    stroke-width: 1;
+}
+.labor-market #anthropic-distribution-chart .distribution-reference-line{
+    stroke: #64748b;
+    stroke-width: 1.4;
+    stroke-dasharray: 4 5;
+}
+.labor-market #anthropic-distribution-chart .distribution-axis text{
+    fill: #243447;
+    font-size: 13px;
+}
+.labor-market #anthropic-distribution-chart .distribution-axis-title{
+    fill: #243447;
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+.labor-market #anthropic-distribution-chart .distribution-family-label{
+    fill: #243447;
+    font-size: 13px;
+    font-weight: 600;
+    text-anchor: end;
+}
+.labor-market #anthropic-distribution-chart .distribution-family-count{
+    fill: #64748b;
+    font-size: 11px;
+    text-anchor: end;
+}
+.labor-market #anthropic-distribution-chart
+.distribution-compact .distribution-family-label,
+.labor-market #anthropic-distribution-chart
+.distribution-compact .distribution-family-count{
+    text-anchor: start;
+}
+.labor-market #anthropic-distribution-chart
+.distribution-compact .distribution-family-count{
+    font-size: 12px;
+}
+.labor-market #anthropic-distribution-chart .distribution-whisker{
+    stroke: #475569;
+    stroke-width: 1.7;
+}
+.labor-market #anthropic-distribution-chart .distribution-box{
+    fill: #a8dadc;
+    stroke: #367587;
+    stroke-width: 1.3;
+    rx: 3px;
+}
+.labor-market #anthropic-distribution-chart .distribution-median{
+    stroke: #173b60;
+    stroke-width: 2.7;
+}
+.labor-market #anthropic-distribution-chart .distribution-outlier{
+    fill: #e76f51;
+    stroke: #ffffff;
+    stroke-width: 1;
+    cursor: help;
+}
+.labor-market #anthropic-distribution-chart .distribution-row-background{
+    fill: transparent;
+    pointer-events: none;
+}
+.labor-market #anthropic-distribution-chart
+.distribution-row-active .distribution-row-background{
+    fill: #dceef2;
+}
+.labor-market #anthropic-distribution-chart .distribution-hit-area{
+    fill: transparent;
+    cursor: help;
+}
+.labor-market #anthropic-distribution-chart .distribution-hit-area:focus-visible,
+.labor-market #anthropic-distribution-chart .distribution-outlier:focus-visible{
+    outline: 2px solid #173b60;
+    outline-offset: -2px;
+}
+@media (max-width: 700px){.labor-market #anthropic-distribution-chart .distribution-legend{
+        gap: 8px 14px;
+        font-size: 12px;
+    }
+.labor-market #anthropic-distribution-chart
+    .distribution-compact .distribution-axis text{
+        font-size: 12px;
+    }
+.labor-market #anthropic-distribution-chart
+    .distribution-compact .distribution-axis-title{
+        font-size: 13px;
+    }}
+.labor-market .section-navigation{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 30px;
+}
+.labor-market .section-navigation a{
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 600;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D6;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.labor-market .section-navigation a:hover{
+    background: #F1F6FC;
+    text-decoration: underline;
+}
+.labor-market .visualization-section{ scroll-margin-top: 20px; }
+.labor-market .visualization-section > .section-subtitle{
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #002677;
+    margin: 0 0 10px;
+}
+.labor-market .visualization-section > .section-intro{ margin: 0 0 24px; }
+.labor-market .visualization-section > article{ margin-top: 24px; }
+.labor-market .visualization-section > article > h3{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    color: #002677;
+    margin-top: 0;
+}
+.labor-market #eurostat-chart-title{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    color: #002677;
+    margin: 0 0 12px;
+}
+@media (max-width: 600px){.labor-market .section-navigation{ gap: 8px; margin-bottom: 20px; }
+.labor-market .section-navigation a{ flex-basis: 100%; }
+.labor-market .visualization-section > article{ margin-top: 20px; }}
+.labor-market #eurostat-map-section{
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #333;
+}
+.labor-market #eurostat-map-section *{
+    box-sizing: border-box;
+}
+.labor-market .eurostat-map-layout{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 18px;
+    align-items: start;
+}
+.labor-market .eurostat-map-controls{
+    min-width: 0;
+    padding: 14px;
+    background: #f8f9fb;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+.labor-market .eurostat-map-controls h4{
+    margin: 0 0 10px;
+    font-size: 13px;
+}
+.labor-market .eurostat-map-panel{
+    min-width: 0;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+}
+.labor-market #eurostat-map-title{
+    margin-top: 0;
+    font-size: 18px;
+}
+.labor-market .eurostat-map-svg{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.labor-market .eurostat-map-country{
+    cursor: pointer;
+    transition: fill 0.2s ease;
+}
+.labor-market .eurostat-map-country:hover{
+    stroke: #555555;
+    stroke-width: 1.5px;
+}
+@media (max-width: 850px){.labor-market .eurostat-map-layout{
+        grid-template-columns: 1fr;
+    }}
+.labor-market #eurostat-map-occupation-tree{
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.labor-market .eurostat-map-tree-row{
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 2px 0;
+}
+.labor-market .eurostat-map-tree-children{
+    margin-left: 8px;
+    padding-left: 6px;
+    border-left: 1px solid #d5dbe2;
+}
+.labor-market .eurostat-map-expand-button,
+.labor-market .eurostat-map-expand-placeholder{
+    width: 18px;
+    min-width: 18px;
+}
+.labor-market .eurostat-map-expand-button{
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #7b8794;
+    cursor: pointer;
+    font-size: 10px;
+}
+.labor-market .eurostat-map-option-row{
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+.labor-market .eurostat-map-option-row input{
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #6b95bd;
+    cursor: pointer;
+}
+.labor-market .eurostat-map-major-occupation{
+    font-weight: 600;
+}
+.labor-market .eurostat-map-disabled{
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+.labor-market .eurostat-map-disabled input{
+    cursor: not-allowed;
+}
+.labor-market .eurostat-map-selection-count{
+    margin-top: 15px;
+    font-size: 12px;
+    color: #777;
+}
+.labor-market .eurostat-map-content{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 5px;
+    align-items: center;
+}
+.labor-market #eurostat-map-chart{
+    min-width: 0;
+}
+.labor-market #eurostat-map-legend{
+    width: 100%;
+}
+.labor-market .eurostat-map-legend-svg{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.labor-market .eurostat-map-legend-title{
+    font-size: 12px;
+    font-weight: 600;
+    fill: #444;
+}
+.labor-market .eurostat-map-legend-axis text{
+    font-size: 11px;
+    fill: #555;
+}
+.labor-market .eurostat-map-legend-axis line{
+    stroke: #999;
+}
+.labor-market .eurostat-map-legend-axis path{
+    display: none;
+}
+.labor-market .eurostat-map-legend-label{
+    font-size: 11px;
+    fill: #555;
+}
+.labor-market{
+    margin: 0;
+    padding: 0;
+}
+.labor-market .labor-market-flow{
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.labor-market .labor-market-flow > section{
+    width: 100%;
+    margin: 0 0 24px;
+    padding: clamp(18px, 3vw, 35px);
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+}
+.labor-market .labor-market-flow > section:last-child{
+    margin-bottom: 0;
+}
+.labor-market .research-nav{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 30px;
+    padding: 16px 20px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #D9D9D6;
+}
+.labor-market .research-nav a{ font-weight: 500; }
+.labor-market #research-compare-occupations{ color:#242b33; font-size:15px; line-height:1.55; }
+.labor-market #research-compare-occupations h3{ font-family:Georgia, "Times New Roman", serif; color:#143665; line-height:1.3; font-size:21px; margin:0 0 8px; }
+.labor-market #research-compare-occupations h3.occupations-heading{ font-size:23px; margin:0 0 14px; }
+.labor-market #research-compare-occupations p{ margin:0 0 14px; }
+.labor-market #research-compare-occupations{ border:1px solid #d5dfe6;border-left:4px solid #349cdb;border-radius:10px;background:#eff5fa;padding:24px;box-shadow:0 2px 8px #1835530a;margin-top:24px }
+.labor-market #research-compare-occupations .mode{ display:inline-block;border:1px solid #aac2d9;background:#dceaf5;border-radius:6px;color:#23486b;padding:9px 22px;font-weight:bold;margin:4px 0 20px }
+.labor-market #research-compare-occupations .layout{ display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px }
+.labor-market #research-compare-occupations .sidebar,
+.labor-market #research-compare-occupations .chart-card{ background:white;border:1px solid #d7e0e5;border-radius:9px;padding:17px }
+.labor-market #research-compare-occupations .sidebar{ background:#f8fafc }
+.labor-market #research-compare-occupations .label{ display:block;font-weight:600;margin-bottom:8px }
+.labor-market #research-compare-occupations select{ font:inherit;width:100%;padding:8px 9px;border:1px solid #cbd4df;border-radius:5px;background:white;color:#24374a }
+.labor-market #research-compare-occupations hr{ border:0;border-top:1px solid #dde4ea;margin:17px 0 }
+.labor-market #research-compare-occupations .tree{ height:410px;overflow:auto;padding-right:3px;font-size:14px }
+.labor-market #research-compare-occupations .node{ display:flex;align-items:flex-start;gap:7px;line-height:1.45;padding:5px 0 }
+.labor-market #research-compare-occupations .node input{ accent-color:#527f9f;flex:none;margin:4px 0 0 }
+.labor-market #research-compare-occupations .node label{ cursor:pointer;flex:1 }
+.labor-market #research-compare-occupations .toggle{ border:0;background:transparent;color:#73869a;cursor:pointer;width:14px;height:20px;padding:0;flex:none }
+.labor-market #research-compare-occupations .spacer{ display:inline-block;width:14px;flex:none }
+.labor-market #research-compare-occupations .children{ padding-left:17px;border-left:1px solid #dce5ed;margin-left:6px }
+.labor-market #research-compare-occupations .children[hidden]{ display:none }
+.labor-market #research-compare-occupations .chart-card{ position:relative;min-width:0 }
+.labor-market #research-compare-occupations .chart-wrap{ width:100%;overflow:hidden;position:relative }
+.labor-market #research-compare-occupations .chart-wrap svg{ display:block;width:100%;height:auto }
+.labor-market #research-compare-occupations .supplement{ font-size:13px;color:#5a6876;margin-top:12px }
+.labor-market #research-compare-occupations .legend{ display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:7px 0 12px }
+.labor-market #research-compare-occupations .legend-item{ display:flex;align-items:center;gap:6px }
+.labor-market #research-compare-occupations .swatch{ width:18px;height:3px;border-radius:2px;display:inline-block }
+.labor-market #research-compare-occupations .note{ border-top:1px solid #e3e8ed;padding-top:12px;color:#526373;font-size:13px }
+.labor-market #research-compare-occupations .source{ font-size:12px;margin:10px 0 0;color:#627181 }
+.labor-market #research-compare-occupations .clear{ font:inherit;cursor:pointer;border:none;background:none;color:#396a93;text-decoration:underline;padding:0;font-size:13px }
+.labor-market #research-compare-occupations .empty{ height:280px;display:flex;align-items:center;justify-content:center;color:#667686 }
+.labor-market #research-compare-occupations .tooltip{ position:absolute;pointer-events:none;z-index:4;background:#fff;border:1px solid #c3d0db;box-shadow:0 4px 16px #16345025;border-radius:6px;padding:10px 12px;max-width:235px;font-size:13px;color:#263749;line-height:1.5 }
+.labor-market #research-compare-occupations .tooltip[hidden]{ display:none }
+.labor-market #research-compare-occupations .tooltip strong{ color:#143665 }
+.labor-market #research-compare-occupations .foot{ font-size:13px;color:#526373;margin-top:15px }
+.labor-market #research-compare-occupations .selection-meta{ display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:10px;color:#637180;font-size:12px }
+.labor-market #research-compare-occupations .region-note{ font-size:12px;color:#637180;margin:7px 0 0 }
+@media (max-width:750px){.labor-market #research-compare-occupations{ padding:12px }
+.labor-market #research-compare-occupations .layout{ grid-template-columns:1fr }
+.labor-market #research-compare-occupations .tree{ height:230px }
+.labor-market #research-compare-occupations .chart-card{ padding:10px }}
+.labor-market #research-compare-countries{
+    color: #242b33;
+    font-size: 15px;
+    line-height: 1.55;
+    border: 1px solid #d5dfe6;
+    border-left: 4px solid #349cdb;
+    border-radius: 10px;
+    background: #eff5fa;
+    padding: clamp(14px, 2vw, 24px);
+    box-shadow: 0 2px 8px #1835530a;
+    margin-top: 24px;
+    min-width: 0;
+}
+.labor-market #research-compare-countries h3{
+    font-family: Georgia, "Times New Roman", serif;
+    color: #143665;
+    line-height: 1.3;
+    font-size: 21px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+.labor-market #research-compare-countries h3.occupations-heading{ font-size: 23px; margin: 0 0 14px; }
+.labor-market #research-compare-countries p{ margin: 0 0 14px; }
+.labor-market #research-compare-countries .mode{
+    display: inline-block;
+    border: 1px solid #aac2d9;
+    background: #dceaf5;
+    border-radius: 6px;
+    color: #23486b;
+    padding: 9px 22px;
+    font-weight: bold;
+    margin: 4px 0 20px;
+}
+.labor-market #research-compare-countries .layout{
+    display: grid;
+    grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+.labor-market #research-compare-countries .sidebar,
+.labor-market #research-compare-countries .chart-card{
+    min-width: 0;
+    border: 1px solid #d7e0e5;
+    border-radius: 9px;
+    padding: 15px;
+    background: #fff;
+}
+.labor-market #research-compare-countries .sidebar{ background: #f8fafc; }
+.labor-market #research-compare-countries .label{ display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.labor-market #research-compare-countries select{
+    font: inherit;
+    font-size: 12px;
+    width: 100%;
+    padding: 8px 7px;
+    border: 1px solid #cbd4df;
+    border-radius: 5px;
+    background: white;
+    color: #24374a;
+}
+.labor-market #research-compare-countries hr{ border: 0; border-top: 1px solid #dde4ea; margin: 14px 0; }
+.labor-market #research-compare-countries .tree{
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding-right: 5px;
+    font-size: 13px;
+}
+.labor-market #research-compare-countries .country-list{ max-height: 200px; }
+.labor-market #research-compare-countries .occupation-tree{ max-height: 280px; }
+.labor-market #research-compare-countries .node{ display: flex; align-items: flex-start; gap: 6px; line-height: 1.4; padding: 3px 0; }
+.labor-market #research-compare-countries .node input{ accent-color: #527f9f; flex: none; margin: 3px 0 0; cursor: pointer; }
+.labor-market #research-compare-countries .node input:disabled{ cursor: not-allowed; }
+.labor-market #research-compare-countries .node label{ cursor: pointer; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.labor-market #research-compare-countries .node.major label{ font-weight: 600; }
+.labor-market #research-compare-countries .toggle{
+    border: 0;
+    background: transparent;
+    color: #73869a;
+    cursor: pointer;
+    width: 14px;
+    height: 18px;
+    padding: 0;
+    flex: none;
+}
+.labor-market #research-compare-countries .spacer{ display: inline-block; width: 14px; flex: none; }
+.labor-market #research-compare-countries .children{ padding-left: 9px; border-left: 1px solid #dce5ed; margin-left: 7px; }
+.labor-market #research-compare-countries .children[hidden]{ display: none; }
+.labor-market #research-compare-countries .chart-card{ position: relative; }
+.labor-market #research-compare-countries .chart-wrap{ width: 100%; overflow: hidden; position: relative; }
+.labor-market #research-compare-countries .chart-wrap svg{ display: block; width: 100%; height: auto; }
+.labor-market #research-compare-countries .legend-section{ border-top: 1px solid #e3e8ed; margin-top: 8px; padding-top: 12px; }
+.labor-market #research-compare-countries .legend-section h4{ font-size: 13px; color: #526373; font-weight: 600; margin: 0 0 8px; }
+.labor-market #research-compare-countries .legend-section .flags-heading{ margin-top: 22px; }
+.labor-market #research-compare-countries .legend{ display: flex; flex-wrap: wrap; gap: 9px 18px; font-size: 13px; margin: 0 0 12px; color: #526373; }
+.labor-market #research-compare-countries .legend-item{ display: inline-flex; align-items: center; gap: 7px; }
+.labor-market #research-compare-countries .swatch{ width: 22px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
+.labor-market #research-compare-countries .flag-dot{ width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.labor-market #research-compare-countries .note{ padding-top: 4px; color: #526373; font-size: 12px; line-height: 1.5; }
+.labor-market #research-compare-countries .source{ font-size: 12px; margin: 10px 0 0; color: #627181; }
+.labor-market #research-compare-countries .clear{ font: inherit; cursor: pointer; border: 0; background: none; color: #396a93; text-decoration: underline; padding: 0; font-size: 12px; }
+.labor-market #research-compare-countries .empty{ min-height: 280px; display: flex; align-items: center; justify-content: center; color: #667686; text-align: center; }
+.labor-market #research-compare-countries .tooltip{
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    background: #fff;
+    border: 1px solid #c3d0db;
+    box-shadow: 0 4px 16px #16345025;
+    border-radius: 6px;
+    padding: 10px 12px;
+    max-width: min(250px, 100%);
+    font-size: 13px;
+    color: #263749;
+    line-height: 1.5;
+}
+.labor-market #research-compare-countries .tooltip[hidden]{ display: none; }
+.labor-market #research-compare-countries .tooltip strong{ color: #143665; }
+.labor-market #research-compare-countries .foot{ font-size: 13px; color: #526373; margin: 15px 0 0; }
+.labor-market #research-compare-countries .selection-meta{ display: flex; justify-content: space-between; gap: 5px; align-items: center; margin-top: 8px; color: #637180; font-size: 12px; }
+.labor-market #research-compare-countries .region-note{ font-size: 11px; color: #637180; margin: 7px 0 0; line-height: 1.4; }
+@media (max-width: 750px){.labor-market #research-compare-countries .layout{ grid-template-columns: 1fr; }
+.labor-market #research-compare-countries .country-list{ max-height: 160px; }
+.labor-market #research-compare-countries .occupation-tree{ max-height: 230px; }
+.labor-market #research-compare-countries .chart-card{ padding: 10px; }}
+.labor-market #eurostat-map-section{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 24px auto 0;
+    padding: clamp(14px, 2vw, 24px);
+    border: 1px solid #d5dfe6;
+    border-left: 4px solid #349cdb;
+    border-radius: 10px;
+    background: #eff5fa;
+    box-shadow: 0 2px 8px #1835530a;
+    color: #242b33;
+    font: 15px/1.55 Georgia, "Times New Roman", serif;
+}
+.labor-market #eurostat-map-section .occupations-heading{ font-size: 23px; color: #143665; margin: 0 0 14px; }
+.labor-market #eurostat-map-section > p{ margin: 0 0 20px; }
+.labor-market #eurostat-map-section .eurostat-map-layout{ grid-template-columns: minmax(210px, 250px) minmax(0, 1fr); gap: 18px; }
+.labor-market #eurostat-map-section .eurostat-map-controls{ background: #f8fafc; border-color: #d7e0e5; }
+.labor-market #eurostat-map-section #eurostat-map-occupation-tree{ max-height: 360px; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
+.labor-market #eurostat-map-section #eurostat-map-title{ color: #143665; font: 21px/1.3 Georgia, "Times New Roman", serif; margin: 0 0 8px; }
+.labor-market #eurostat-map-section .eurostat-map-panel{ border-color: #d7e0e5; }
+.labor-market #eurostat-map-section .eurostat-map-country:focus-visible{ outline: none; stroke: #253f55; stroke-width: 2; }
+.labor-market #eurostat-map-section .eurostat-map-detail{ min-height: 40px; margin: 10px 0; padding: 8px 10px; background: #f8fafc; border: 1px solid #e3e8ed; border-radius: 5px; font-size: 13px; overflow-wrap: anywhere; }
+.labor-market #eurostat-map-section .eurostat-map-note,
+.labor-market #eurostat-map-section .eurostat-map-source{ color: #526373; font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
+@media (max-width: 750px){.labor-market #eurostat-map-section .eurostat-map-layout{ grid-template-columns: 1fr; }
+.labor-market #eurostat-map-section #eurostat-map-occupation-tree{ max-height: 240px; }}
+@media (max-width: 480px){.labor-market #eurostat-map-section .eurostat-map-content{ grid-template-columns: minmax(0, 1fr) 80px; gap: 3px; }}
+.labor-market *{box-sizing:border-box}
+.labor-market{margin:0;color:#242b33;background:#fff;font-family:Georgia, "Times New Roman", serif;font-size:15px;line-height:1.55}
+.labor-market .labor-market-flow{padding:24px 28px;width:100%;margin:auto}
+.labor-market h1,
+.labor-market h2,
+.labor-market h3{font-family:Georgia, "Times New Roman", serif;color:#143665;line-height:1.3}
+.labor-market h1{font-size:30px;border-bottom:2px solid #3099d5;padding-bottom:14px;margin:0 0 24px}
+.labor-market h2{font-size:23px;margin:0 0 14px}
+.labor-market h3{font-size:21px;margin:0 0 8px}
+.labor-market p{margin:0 0 14px}
+.labor-market .intro{max-width:1000px}
+.labor-market .panel{border:1px solid #d5dfe6;border-left:4px solid #349cdb;border-radius:10px;background:#eff5fa;padding:24px;box-shadow:0 2px 8px #1835530a;margin-top:24px}
+.labor-market .mode{display:inline-block;border:1px solid #aac2d9;background:#dceaf5;border-radius:6px;color:#23486b;padding:9px 22px;font-weight:bold;margin:4px 0 20px}
+.labor-market .layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+.labor-market .sidebar,
+.labor-market .chart-card{background:white;border:1px solid #d7e0e5;border-radius:9px;padding:17px}
+.labor-market .sidebar{background:#f8fafc}
+.labor-market .label{display:block;font-weight:600;margin-bottom:8px}
+.labor-market select{font:inherit;width:100%;padding:8px 9px;border:1px solid #cbd4df;border-radius:5px;background:white;color:#24374a}
+.labor-market hr{border:0;border-top:1px solid #dde4ea;margin:17px 0}
+.labor-market .tree{height:410px;overflow:auto;padding-right:3px;font-size:14px}
+.labor-market .node{display:flex;align-items:flex-start;gap:7px;line-height:1.45;padding:5px 0}
+.labor-market .node input{accent-color:#527f9f;flex:none;margin:4px 0 0}
+.labor-market .node label{cursor:pointer;flex:1}
+.labor-market .toggle{border:0;background:transparent;color:#73869a;cursor:pointer;width:14px;height:20px;padding:0;flex:none}
+.labor-market .spacer{display:inline-block;width:14px;flex:none}
+.labor-market .children{padding-left:17px;border-left:1px solid #dce5ed;margin-left:6px}
+.labor-market .children[hidden]{display:none}
+.labor-market .chart-card{position:relative;min-width:0}
+.labor-market .chart-wrap{width:100%;overflow:hidden;position:relative}
+.labor-market .chart-wrap svg{display:block;width:100%;height:auto}
+.labor-market .supplement{font-size:13px;color:#5a6876;margin-top:12px}
+.labor-market .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:7px 0 12px}
+.labor-market .legend-item{display:flex;align-items:center;gap:6px}
+.labor-market .swatch{width:18px;height:3px;border-radius:2px;display:inline-block}
+.labor-market .note{border-top:1px solid #e3e8ed;padding-top:12px;color:#526373;font-size:13px}
+.labor-market .source{font-size:12px;margin:10px 0 0;color:#627181}
+.labor-market .clear{font:inherit;cursor:pointer;border:none;background:none;color:#396a93;text-decoration:underline;padding:0;font-size:13px}
+.labor-market .empty{height:280px;display:flex;align-items:center;justify-content:center;color:#667686}
+.labor-market .tooltip{position:absolute;pointer-events:none;z-index:4;background:#fff;border:1px solid #c3d0db;box-shadow:0 4px 16px #16345025;border-radius:6px;padding:10px 12px;max-width:235px;font-size:13px;color:#263749;line-height:1.5}
+.labor-market .tooltip[hidden]{display:none}
+.labor-market .tooltip strong{color:#143665}
+.labor-market .foot{font-size:13px;color:#526373;margin-top:15px}
+.labor-market .selection-meta{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:10px;color:#637180;font-size:12px}
+.labor-market .region-note{font-size:12px;color:#637180;margin:7px 0 0}
+@media(max-width:750px){.labor-market .labor-market-flow{padding:14px}
+.labor-market .panel{padding:12px}
+.labor-market .layout{grid-template-columns:1fr}
+.labor-market .tree{height:230px}
+.labor-market .chart-card{padding:10px}}
+.labor-market #before-after .tree{height:320px}
+.labor-market .ba-toggles{display:flex;justify-content:space-between;margin-bottom:8px}
+.labor-market .ba-overview{max-height:510px;overflow:auto;overscroll-behavior:contain}
+.labor-market .ba-head,
+.labor-market .ba-row{display:grid;grid-template-columns:minmax(145px,36%) minmax(200px,1fr) 100px;align-items:center;gap:12px}
+.labor-market .ba-head{font-size:12px;color:#5a6876;position:sticky;top:0;background:#fff;z-index:1;padding:8px 7px;border-bottom:1px solid #dce5ed}
+.labor-market .ba-row{font:inherit;width:100%;text-align:left;color:#263749;background:white;border:0;border-bottom:1px solid #edf0f3;padding:6px 7px;cursor:pointer;min-height:44px}
+.labor-market .ba-row:hover,
+.labor-market .ba-row:focus-visible{background:#f0f5fa}
+.labor-market .ba-row.active{background:#e8f1f8;box-shadow:inset 3px 0 #527f9f}
+.labor-market .ba-name{font-size:12px;font-weight:600;line-height:1.3}
+.labor-market .ba-values{font-size:11px;font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
+.labor-market .ba-values b{font-size:13px;font-weight:600}
+.labor-market .ba-track{position:relative;height:34px;background:linear-gradient(to bottom,#f8fafc,#f8fafc);border-radius:3px}
+.labor-market .ba-zero{position:absolute;height:100%;width:1px;background:#a5afb8;top:0}
+.labor-market .ba-bar{position:absolute;height:10px;border-radius:2px}
+.labor-market .ba-before{background:#789aba;top:5px}
+.labor-market .ba-after{background:#bc8b76;top:20px}
+.labor-market .ba-detail-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.labor-market .ba-detail-grid svg{width:100%;height:auto;display:block}
+.labor-market .ba-subtitle{font-weight:600;color:#384a5a;font-size:13px;margin:6px 0}
+.labor-market .ba-stat-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 12px}
+.labor-market .ba-stat-table th,
+.labor-market .ba-stat-table td{text-align:left;padding:7px 5px;border-bottom:1px solid #e3e8ed}
+.labor-market .ba-stat-table th:not(:first-child),
+.labor-market .ba-stat-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.labor-market .ba-caution{font-size:12px;color:#886020;background:#fff8e9;padding:9px 10px;border:1px solid #efdfb9;border-radius:4px;margin:8px 0}
+.labor-market .ba-empty{color:#607181;font-size:13px;padding:12px}
+.labor-market .ba-note-line{font-size:12px;color:#526373;margin:8px 0}
+.labor-market .ba-flag{color:#ad792e}
+@media(max-width:1150px){.labor-market .ba-detail-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.labor-market .ba-head,
+.labor-market .ba-row{grid-template-columns:minmax(100px,1fr) minmax(90px,1fr) 74px;gap:5px}
+.labor-market .ba-row{padding:5px 3px}
+.labor-market .ba-name{font-size:11px}
+.labor-market .ba-values{font-size:10px}
+.labor-market .ba-overview{max-height:420px}}
+.labor-market{--ink:#152e45;--accent:#317e83;--muted:#60717d;--paper:#fbfaf7;--line:#dce4e4}
+.labor-market{background:var(--paper);font-family:Georgia, "Times New Roman", serif;font-size:16px;line-height:1.75;color:#263b47}
+.labor-market .labor-market-flow{padding:0 24px;max-width:1320px;margin:auto}
+.labor-market .top{min-height:64px;display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;background:#fbfaf7f5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;gap:12px;backdrop-filter:blur(8px)}
+.labor-market .top a{text-decoration:none;color:var(--ink)}
+.labor-market .brand{font-family:Georgia,serif;font-size:18px;font-weight:bold}
+.labor-market .top nav{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;font-weight:600}
+.labor-market .progress{height:3px;position:fixed;top:63px;left:0;background:#3c9694;z-index:11;width:0}
+.labor-market .hero{text-align:center;padding:clamp(75px,12vw,150px) 0 90px;max-width:920px;margin:auto;border-bottom:1px solid var(--line)}
+.labor-market .eyebrow{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:24px}
+.labor-market .hero h1{font-family:Georgia,serif;font-size:clamp(43px,6.6vw,80px);letter-spacing:-.04em;line-height:1.05;border:0;margin:0 0 22px;padding:0;color:var(--ink)}
+.labor-market .lede{font-size:clamp(18px,2.4vw,25px);max-width:660px;margin:0 auto 30px;color:var(--muted)}
+.labor-market .down{display:inline-grid;place-items:center;background:var(--ink);color:white;border-radius:50%;width:43px;height:43px;text-decoration:none}
+.labor-market .story{padding:72px 0;border-bottom:1px solid var(--line);scroll-margin-top:85px}
+.labor-market .copy{max-width:790px;text-align:center;margin:0 auto}
+.labor-market .copy h2,
+.labor-market .conclusion h2{color:var(--ink);font-family:Georgia,serif;font-size:clamp(30px,4vw,45px);line-height:1.15;letter-spacing:-.022em;margin:0 0 24px}
+.labor-market .copy p{font-size:17px;margin:0 0 18px}
+.labor-market .copy .transition{color:#387479;font-size:17px;margin:0 auto 22px;max-width:690px;font-style:italic}
+.labor-market .copy .emphasis{font-family:Georgia,serif;font-size:22px;line-height:1.5;color:var(--ink);max-width:740px;margin:25px auto}
+.labor-market .copy .sources,
+.labor-market figcaption{font-size:12px;color:#63757c;line-height:1.6}
+.labor-market .sources a,
+.labor-market figcaption a{color:#326c75;text-underline-offset:3px}
+.labor-market .callout{display:flex;justify-content:center;align-items:stretch;gap:0;max-width:650px;margin:28px auto;padding:18px 0;background:#e8f1ef;border-radius:10px}
+.labor-market .metric{flex:1;padding:12px 18px;display:flex;flex-direction:column;justify-content:center}
+.labor-market .metric+.metric{border-left:1px solid #c1d9d4}
+.labor-market .metric strong{color:#26736e;font-family:Georgia,serif;font-size:clamp(25px,3vw,40px);line-height:1.1}
+.labor-market .metric span{font-size:13px;font-weight:600;margin-top:8px}
+.labor-market .visual{border:1px solid var(--line);background:#fff;border-radius:14px;padding:24px;margin:30px auto;box-shadow:0 6px 24px #213c4010;text-align:center;max-width:1100px}
+.labor-market .visual h3,
+.labor-market .panel h2{font-family:Georgia,serif;color:var(--ink);font-size:clamp(22px,2.5vw,29px);margin:0 0 12px}
+.labor-market .compact{max-width:920px}
+.labor-market .visual svg{display:block;width:100%;height:auto}
+.labor-market .photo img{display:block;width:100%;height:auto;border-radius:5px}
+.labor-market .photo{padding:10px}
+.labor-market .photo figcaption{padding:8px 10px 0}
+.labor-market .panel{padding:24px;margin:32px auto;background:#f0f5f4;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px #163c4010;max-width:1240px;text-align:left}
+.labor-market .panel>h2,
+.labor-market .panel>p:not(.foot),
+.labor-market .panel-intro{text-align:center}
+.labor-market .panel>.mode{display:none}
+.labor-market .layout{grid-template-columns:235px minmax(0,1fr);gap:14px}
+.labor-market .sidebar{background:#fcfdfc}
+.labor-market .tree{height:305px}
+.labor-market .country-tree{height:230px}
+.labor-market .country-scroll{max-height:160px;overflow:auto;display:grid;gap:4px;font-size:13px}
+.labor-market .country-scroll label{display:flex;gap:7px;align-items:center}
+.labor-market .country-scroll input{accent-color:#47898a}
+.labor-market .flag{color:#b37935}
+.labor-market .map-legend{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin:18px 0}
+.labor-market .map-legend i{width:160px;height:11px;background:linear-gradient(90deg,#a51f32,#e49a9a,#faf8f3,#99c8a8,#216b40);border-radius:6px;border:1px solid #d5dad8}
+.labor-market .missing-key{margin-left:9px}
+.labor-market .missing-key:before{content:'';display:inline-block;background:#bbb;width:12px;height:12px;margin-right:4px;vertical-align:middle}
+.labor-market .tile{cursor:pointer;outline:none}
+.labor-market .tile:focus rect,
+.labor-market .tile:hover rect{stroke:#173e4a;stroke-width:3}
+.labor-market .conclusion{margin:0 -24px;padding:88px 24px;background:#173c48;color:#e5f1ed;text-align:center}
+.labor-market .conclusion h2{color:#fff}
+.labor-market .conclusion .copy p{color:#d8e6e5}
+.labor-market .conclusion .copy .closing{font-family:Georgia,serif;font-size:clamp(25px,3.8vw,40px);color:white;line-height:1.3;margin:32px auto}
+.labor-market .next{font-size:12px;letter-spacing:1.6px;color:#b1d8d1;font-weight:700;margin-top:42px}
+.labor-market .next span{display:block;font-size:28px;margin-top:9px}
+.labor-market .chart-card h3{font-size:19px}
+.labor-market .chart-card svg text{font-family:Georgia, "Times New Roman", serif}
+.labor-market .visual .source{margin-top:8px}
+.labor-market a:focus-visible,
+.labor-market button:focus-visible,
+.labor-market select:focus-visible{outline:2px solid #2b898f;outline-offset:3px}
+@media(max-width:850px){.labor-market .top{position:relative;display:block;text-align:center}
+.labor-market .top nav{justify-content:center;gap:10px;margin-top:4px}
+.labor-market .progress{top:0}
+.labor-market .layout{grid-template-columns:1fr}
+.labor-market .story{padding:47px 0}
+.labor-market .hero{padding:66px 0}
+.labor-market .panel{padding:12px}
+.labor-market .copy p{font-size:16px}
+.labor-market .visual{padding:13px}
+.labor-market .photo{padding:5px}
+.labor-market .tree{height:200px}
+.labor-market .country-tree{height:180px}
+.labor-market .conclusion{padding:60px 20px}}
+.labor-market{scroll-behavior:smooth;scroll-padding-top:80px}
+.labor-market .labor-market-flow{max-width:1320px;margin:auto;padding:0 24px}
+.labor-market .story{background:transparent;box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:72px 0}
+.labor-market .story h2{border:0;padding:0}
+.labor-market .top{padding:12px 4vw;border-bottom:1px solid var(--line)}
+.labor-market .hero h1{max-width:none}
+.labor-market .conclusion{border:0;border-radius:0;box-shadow:none;margin-bottom:0}
+.labor-market .conclusion h2{border:0;padding:0}
+.labor-market .story .panel,
+.labor-market .story #eurostat-map-section{width:100%;max-width:1220px;margin:32px auto;background:#eff5fa;border:1px solid #d5dfe6;border-radius:12px;box-shadow:0 6px 24px #213c4010;padding:clamp(12px,2vw,24px)}
+.labor-market .story .panel>.mode{display:none}
+.labor-market .story .panel>.occupations-heading,
+.labor-market .story .panel>p:not(.foot),
+.labor-market .story .panel>h2{text-align:center}
+.labor-market #research-compare-occupations .layout,
+.labor-market #research-compare-countries .layout{grid-template-columns:235px minmax(0,1fr)}
+.labor-market #research-compare-occupations .tree{height:310px}
+.labor-market #research-compare-countries .country-list{height:164px;overflow:auto}
+.labor-market #research-compare-countries .occupation-tree{height:240px;overflow:auto}
+.labor-market #eurostat-map-section .eurostat-map-layout{grid-template-columns:235px minmax(0,1fr);gap:18px}
+.labor-market #eurostat-map-occupation-tree{max-height:350px;overflow:auto}
+.labor-market #ai-hiring-ridgeline{max-width:1050px;margin:30px auto;border:1px solid #d5dfe6;border-radius:12px;padding:24px;box-shadow:0 6px 24px #213c4010}
+.labor-market #ai-hiring-ridgeline>h3,
+.labor-market #ai-hiring-ridgeline>p:first-of-type{text-align:center}
+.labor-market .ai-hiring-controls,
+.labor-market .ai-hiring-legend{justify-content:center}
+.labor-market .ai-hiring-figure figcaption{text-align:center}
+.labor-market #ai-hiring-country-detail table{margin:auto}
+.labor-market .ai-hiring-year-detail{text-align:center}
+.labor-market .ai-hiring-status{text-align:center}
+.labor-market .ai-hiring-source{text-align:center}
+.labor-market #before-after{margin-bottom:0}
+.labor-market #before-after .tree{height:320px}
+.labor-market .copy p{margin-top:0}
+.labor-market .panel .chart-card h3{margin-top:0}
+.labor-market #before-after .ba-overview{overflow:auto}
+.labor-market #before-after .ba-bar{max-width:50%}
+.labor-market .top nav a:hover{color:#317e83}
+@media(max-width:850px){.labor-market .story{padding:48px 0}
+.labor-market #research-compare-occupations .layout,
+.labor-market #research-compare-countries .layout,
+.labor-market #eurostat-map-section .eurostat-map-layout{grid-template-columns:minmax(0,1fr)}
+.labor-market .top{position:relative}
+.labor-market #research-compare-occupations .tree{height:200px}
+.labor-market #before-after .tree{height:200px}
+.labor-market #ai-hiring-ridgeline{padding:12px}
+.labor-market #eurostat-map-occupation-tree{max-height:200px}
+.labor-market .conclusion{padding:60px 24px}}
+.labor-market .story .panel,
+.labor-market .story #eurostat-map-section,
+.labor-market #ai-hiring-ridgeline,
+.labor-market .visual,
+.labor-market .chart-card,
+.labor-market #eurostat-map-section .eurostat-map-panel,
+.labor-market .eurostat-map-content,
+.labor-market .ai-hiring-chart,
+.labor-market .ai-hiring-figure,
+.labor-market .ai-hiring-country-detail table,
+.labor-market .ai-hiring-year-detail,
+.labor-market #eurostat-map-section .eurostat-map-detail{
+ background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+}
+.labor-market .story .panel,
+.labor-market .story #eurostat-map-section,
+.labor-market #ai-hiring-ridgeline{
+ max-width:1100px;margin:40px auto 28px;padding:0!important;overflow:visible;
+}
+.labor-market .visual{padding:0;margin:35px auto;}
+.labor-market .chart-card,
+.labor-market #eurostat-map-section .eurostat-map-panel{padding:0!important;min-width:0;}
+.labor-market #research-compare-occupations .layout,
+.labor-market #research-compare-countries .layout,
+.labor-market #before-after .layout,
+.labor-market #eurostat-map-section .eurostat-map-layout{display:block!important;overflow:visible;}
+.labor-market .panel>.occupations-heading,
+.labor-market .panel>h2,
+.labor-market #ai-hiring-ridgeline>h3{font-family:Georgia,serif;color:var(--ink);font-size:clamp(23px,2.4vw,30px);margin:0 0 9px;}
+.labor-market .panel>p:not(.foot),
+.labor-market #ai-hiring-ridgeline>p:first-of-type{max-width:760px;margin:0 auto 18px;font-size:15px;line-height:1.55;color:var(--muted);}
+.labor-market .chart-toolbar{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin:20px 0 12px;position:relative;overflow:visible;}
+.labor-market .chart-toolbar .chart-title{flex:1 1 255px;font:600 16px/1.35 Georgia, "Times New Roman", serif;color:var(--ink);margin:0;padding:0;border:0;align-self:center;text-align:left;}
+.labor-market .filter-controls{display:flex;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap;gap:8px;flex:0 1 auto;min-width:0;}
+.labor-market .filter-group{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0}
+.labor-market .filter-label,
+.labor-market .ai-hiring-controls label{font-size:11px;font-weight:600;line-height:1.2;color:#64757b;display:block;margin:0 0 3px;}
+.labor-market .filter-group select,
+.labor-market .ai-hiring-controls select,
+.labor-market .ai-hiring-controls button,
+.labor-market .filter-menu>summary{width:auto!important;max-width:238px;min-height:39px;font:500 13px/1.3 Georgia, "Times New Roman", serif;color:var(--ink);border:1px solid #c9d5d4!important;border-radius:7px!important;background:var(--paper)!important;padding:9px 10px;margin:0!important;box-shadow:none;cursor:pointer}
+.labor-market .filter-menu{position:relative;min-width:130px;max-width:230px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;}
+.labor-market .filter-menu>summary{display:flex;position:relative;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:5px 29px 5px 10px;list-style:none;min-height:39px;text-align:left;}
+.labor-market .filter-menu>summary::-webkit-details-marker{display:none}
+.labor-market .filter-menu>summary::after{content:'';position:absolute;right:11px;top:15px;width:7px;height:7px;border-right:1.5px solid #557078;border-bottom:1.5px solid #557078;transform:rotate(45deg)}
+.labor-market .filter-menu[open]>summary::after{transform:rotate(225deg);top:18px}
+.labor-market .filter-menu>summary .filter-label{font-size:10px;margin:0;}
+.labor-market .filter-menu .filter-value{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font-size:13px;font-weight:600}
+.labor-market .filter-popover{z-index:100;position:absolute;right:0;top:calc(100% + 6px);width:min(330px,calc(100vw - 46px));max-height:430px;overflow:auto;background:var(--paper);border:1px solid #c9d5d4;border-radius:9px;padding:13px 15px;box-shadow:0 8px 26px #173a4825;text-align:left;}
+.labor-market .filter-popover .tree,
+.labor-market #eurostat-map-occupation-tree{height:auto!important;max-height:250px!important;overflow-y:auto!important;overscroll-behavior:contain;padding-right:6px;margin:6px 0;scrollbar-width:thin;}
+.labor-market .filter-popover .region-note{font-size:11px;line-height:1.4;margin:5px 0 10px;color:var(--muted)}
+.labor-market .filter-popover .selection-meta{margin-top:5px;display:flex;align-items:center;justify-content:space-between;}
+.labor-market .filter-popover .ba-toggles{display:flex;gap:12px;flex-wrap:wrap;}
+.labor-market .toolbar-notes{text-align:right;margin:0 0 10px;}
+.labor-market .toolbar-notes p{font-size:11px!important;line-height:1.45;color:var(--muted);margin:2px 0!important;}
+.labor-market #before-after .ba-overview{max-height:500px;scrollbar-width:thin;}
+.labor-market #before-after .ba-head{background:var(--paper);}
+.labor-market #before-after .ba-row,
+.labor-market #before-after .ba-track{background:transparent;box-shadow:none;}
+.labor-market #before-after .ba-row:hover,
+.labor-market #before-after .ba-row:focus-visible{background:#e2eeeb66}
+.labor-market #before-after .ba-row.active{background:#e2eeeb66;box-shadow:inset 2px 0 #669a98}
+.labor-market #before-after .ba-row{border-color:var(--line)}
+.labor-market #before-after .deep-dive{margin:18px 0 14px;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:transparent;box-shadow:none;}
+.labor-market #before-after .deep-dive>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;}
+.labor-market .detail-explainer{font-size:13px;color:var(--muted);margin:14px 0}
+.labor-market #eurostat-map-section .eurostat-map-content{display:flex;flex-direction:column;align-items:center}
+.labor-market #eurostat-map-chart{width:100%;max-width:900px;margin:auto;}
+.labor-market #eurostat-map-chart svg{max-height:590px;width:100%;height:auto;}
+.labor-market #eurostat-map-section .eurostat-map-detail{border-left:2px solid #7baea9!important}
+.labor-market .ai-hiring-controls{justify-content:flex-end;margin:12px 0 10px;}
+.labor-market .ai-hiring-legend{justify-content:flex-start;margin:12px 0;}
+.labor-market .ai-hiring-year-detail{border-left:2px solid #7baea9!important;}
+.labor-market .ai-hiring-country-detail table th,
+.labor-market .ai-hiring-country-detail table td{background:transparent!important;}
+.labor-market .photo img{border-radius:0;}
+.labor-market .filter-menu>summary:focus-visible{outline:2px solid #2b898f;outline-offset:3px}
+.labor-market .note,
+.labor-market .source,
+.labor-market .foot,
+.labor-market .eurostat-map-note,
+.labor-market .eurostat-map-source{color:var(--muted);line-height:1.55;}
+@media(max-width:850px){.labor-market .chart-toolbar{align-items:flex-start;gap:10px}
+.labor-market .chart-toolbar .chart-title{flex:1 0 100%}
+.labor-market .filter-controls{width:100%;justify-content:flex-start}
+.labor-market .filter-group select,
+.labor-market .filter-menu{max-width:100%;}
+.labor-market .filter-group{flex:1 1 140px;}
+.labor-market .filter-menu{flex:1 1 140px;max-width:100%;}
+.labor-market .filter-menu>summary{max-width:none;}
+.labor-market .filter-menu .filter-value{max-width:calc(100% - 5px)}
+.labor-market .filter-popover{right:auto;left:0;max-width:calc(100vw - 48px);}
+.labor-market .filter-controls .filter-menu:last-child .filter-popover{left:auto;right:0;}
+.labor-market .toolbar-notes{text-align:left}
+.labor-market .ai-hiring-controls{justify-content:flex-start}
+.labor-market .panel>p:not(.foot){font-size:14px}}
+@media(max-width:480px){.labor-market .filter-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.labor-market .filter-controls .filter-menu .filter-popover{position:fixed;left:20px!important;right:20px!important;top:25vh;width:auto;max-height:55vh;max-width:none}
+.labor-market .ba-detail-grid{grid-template-columns:1fr}}
+.labor-market{--ink:#212323;--accent:#265f58;--muted:#586365;--paper:#fff;--line:#dce4e1;--body-font:Georgia, "Times New Roman", serif;--display-font:Georgia,'Times New Roman',serif}
+.labor-market{background:#fff;color:var(--ink);font-family:var(--body-font);line-height:1.75;}
+.labor-market *,
+.labor-market svg text,
+.labor-market svg tspan,
+.labor-market select,
+.labor-market button,
+.labor-market input,
+.labor-market .ai-hiring-svg{font-family:var(--body-font)!important}
+.labor-market h1,
+.labor-market .copy h2,
+.labor-market .conclusion h2,
+.labor-market .panel>h2,
+.labor-market .panel>.occupations-heading,
+.labor-market #ai-hiring-ridgeline>h3,
+.labor-market .visual>h3,
+.labor-market .brand,
+.labor-market .copy .emphasis,
+.labor-market .conclusion .copy .closing{font-family:var(--display-font)!important}
+.labor-market .top{background:#fffffff5;border-color:#e3e5e3;min-height:62px;}
+.labor-market .top nav a{color:#303636;font-size:12px}
+.labor-market .top nav a:hover{color:#258674}
+.labor-market .progress{background:#427c71;}
+.labor-market .labor-market-flow{width:100%;max-width:none;padding:0!important;margin:0;}
+.labor-market .hero{max-width:none;min-height:clamp(580px,78vh,810px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);justify-content:center;align-content:center;align-items:center;gap:clamp(22px,6vw,100px);padding:75px max(35px,calc((100vw - 1180px)/2));border-bottom:0;background:#fff;margin:0;}
+.labor-market .hero .hero-text{text-align:center}
+.labor-market .hero h1{font-size:clamp(44px,6vw,86px);color:#202424;line-height:1.03;letter-spacing:-.05em;margin-bottom:25px;}
+.labor-market .hero .eyebrow{letter-spacing:2px;color:#427b70}
+.labor-market .hero .lede{max-width:535px;color:#4f595a;font-size:clamp(19px,2vw,24px)}
+.labor-market .hero .down{background:#fff;color:#252929;border:1px solid #252929;margin-top:8px;transition:background .2s;}
+.labor-market .hero .down:hover{background:#e8f4ee}
+.labor-market .story{--section-bg:#fff;position:relative;background:var(--section-bg)!important;border-bottom:0;padding:94px max(28px,calc((100vw - 1240px)/2)) 98px;margin:0;isolation:isolate;}
+.labor-market #adoption{--section-bg:#eef6fa}
+.labor-market #growth{--section-bg:#f5f1fa}
+.labor-market #geography{--section-bg:#fff}
+.labor-market #beyond{--section-bg:#fff3e9}
+.labor-market #hiring{--section-bg:#eef7f1}
+.labor-market .copy{max-width:790px;position:relative;z-index:1;}
+.labor-market .copy h2,
+.labor-market .conclusion h2{color:#232727;font-size:clamp(34px,4.2vw,52px);line-height:1.14;letter-spacing:-.035em;margin:0 auto 24px}
+.labor-market .copy p{font-size:17px;color:#343c3c;line-height:1.85;margin:0 auto 18px}
+.labor-market .copy .transition{color:#52716c;font-size:15px;line-height:1.65;font-style:italic;max-width:680px;margin-bottom:23px}
+.labor-market .copy strong{font-weight:750;color:#202625;}
+.labor-market .copy .emphasis{font-size:24px;line-height:1.55;color:#292e2d}
+.labor-market .copy .sources,
+.labor-market figcaption{font-size:12px;line-height:1.6;color:#67736f}
+.labor-market .copy .sources a,
+.labor-market figcaption a{color:#30675d}
+.labor-market .art{display:block;position:relative;background-repeat:no-repeat;mix-blend-mode:multiply;flex:none;pointer-events:none;align-self:center;justify-self:center;}
+.labor-market .art-box{background-image:var(--art-approved);width:min(100%,390px);aspect-ratio:540/724;background-size:402.2222% 100%;background-position:4.90196% 0}
+.labor-market .art-jobs{background-image:var(--art-approved);width:min(100%,620px);aspect-ratio:820/724;background-size:264.878% 100%;background-position:48.0769% 0;margin:-17px auto -34px}
+.labor-market .art-globe{background-image:var(--art-approved);aspect-ratio:672/724;background-size:323.2143% 100%;background-position:100% 0}
+.labor-market .art-worker,
+.labor-market .art-interview,
+.labor-market .art-future{background-image:var(--art-additional);aspect-ratio:1/1;background-size:300% 100%;}
+.labor-market .art-worker{background-position:0 0;width:min(100%,350px)}
+.labor-market .art-interview{background-position:50% 0;width:min(100%,380px)}
+.labor-market .art-future{background-position:100% 0;width:min(100%,325px)}
+.labor-market .illustrated-copy{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr);align-items:center;gap:clamp(20px,5vw,70px);margin:0 auto;}
+.labor-market .illustrated-copy .copy{max-width:720px}
+.labor-market .illustrated-copy .copy p{font-size:17px}
+.labor-market #beyond .illustrated-copy{grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);}
+.labor-market #beyond .illustrated-copy .art{grid-column:1;grid-row:1}
+.labor-market #beyond .illustrated-copy .copy{grid-column:2;grid-row:1}
+.labor-market .geography-intro{position:relative;max-width:1000px;margin:0 auto 38px;min-height:345px;display:grid;align-items:center;}
+.labor-market .geography-intro .art-globe{position:absolute;width:min(88%,570px);height:auto;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.19;z-index:0}
+.labor-market .geography-intro .copy{position:relative;z-index:1;padding:20px 10px}
+.labor-market .story .panel,
+.labor-market .story #eurostat-map-section,
+.labor-market #ai-hiring-ridgeline,
+.labor-market .visual{max-width:1120px;background:transparent!important;margin:44px auto 24px;padding:0!important;}
+.labor-market .visual.compact:not(.country-adoption){max-width:870px}
+.labor-market .story .panel>.occupations-heading,
+.labor-market .story .panel>h2,
+.labor-market .visual>h3,
+.labor-market #ai-hiring-ridgeline>h3{font-size:clamp(25px,2.7vw,34px);color:#202727;margin-bottom:14px;}
+.labor-market .chart-title{color:#2d3e3a!important;font-weight:650;}
+.labor-market .filter-group select,
+.labor-market .filter-menu>summary,
+.labor-market .ai-hiring-controls select,
+.labor-market .ai-hiring-controls button{font-family:var(--body-font)!important;color:#26332f;background:transparent!important;border:1px solid #aebdb6!important;}
+.labor-market .filter-popover{background:var(--section-bg,#fff);border:1px solid #bdc9c2;}
+.labor-market #before-after .ba-head{background:var(--section-bg);}
+.labor-market .chart-toolbar .filter-menu>summary .filter-label,
+.labor-market .filter-label{color:#556963;}
+.labor-market #eurostat-map-section .eurostat-map-content{display:grid!important;grid-template-columns:minmax(0,1fr) 116px;gap:18px;align-items:center;max-width:920px;margin:0 auto;}
+.labor-market #eurostat-map-chart{width:100%;max-width:800px;}
+.labor-market #eurostat-map-legend{width:112px!important;max-width:112px!important;margin:0!important;align-self:center;justify-self:start}
+.labor-market #eurostat-map-legend svg{width:112px!important;height:auto!important;display:block;}
+.labor-market .eurostat-map-legend-title,
+.labor-market .eurostat-map-legend-label{font-size:12px;}
+.labor-market .country-adoption{max-width:1120px}
+.labor-market .country-adoption-scroll{width:100%;overflow-x:auto;scrollbar-width:thin;padding-bottom:10px;}
+.labor-market #country-adoption-chart svg{width:100%;height:auto;min-width:920px;display:block}
+.labor-market .adoption-key{display:flex;justify-content:center;align-items:center;gap:18px;font-size:13px;margin:10px 0}
+.labor-market .adoption-key span{display:inline-flex;align-items:center;gap:7px;}
+.labor-market .adoption-key i{width:12px;height:12px;border-radius:2px;}
+.labor-market .adoption-key i.y24{background:#94b4c9}
+.labor-market .adoption-key i.y25{background:#3c897e}
+.labor-market #adoption-country-readout{font-size:13px;color:#45635b;min-height:24px;margin:5px 0 0;font-weight:600;}
+.labor-market .conclusion{margin:0;background:#203d39!important;padding:100px max(28px,calc((100vw - 1150px)/2));color:#f7fbf8;position:relative;}
+.labor-market .conclusion .copy h2,
+.labor-market .conclusion .copy p,
+.labor-market .conclusion .copy strong{color:#f5fbf7;}
+.labor-market .conclusion .copy .closing{color:#fff;font-size:clamp(26px,3.8vw,42px);}
+.labor-market .conclusion .art-future{filter:grayscale(1) invert(1);mix-blend-mode:screen;opacity:.93;}
+.labor-market .conclusion .illustrated-copy{grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
+.labor-market .reveal-chart{overflow-anchor:none}
+.labor-market .reveal-enabled .reveal-chart:not(.chart-seen) svg,
+.labor-market .reveal-enabled .reveal-chart:not(.chart-seen) .ba-row{opacity:0}
+.labor-market .reveal-enabled .chart-seen svg{animation:appear-chart .55s both;}
+.labor-market .reveal-enabled .chart-seen.line-reveal svg{animation:draw-chart 1.25s cubic-bezier(.2,.7,.2,1) both;}
+.labor-market .reveal-enabled .chart-seen.bar-reveal svg rect.chart-bar{transform-box:fill-box;transform-origin:center bottom;animation:grow-bar .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay,0ms)}
+.labor-market .reveal-enabled .chart-seen.bar-reveal svg .bar-label{animation:appear-chart .4s both;animation-delay:calc(var(--delay,0ms) + .42s)}
+.labor-market .reveal-enabled .chart-seen .ba-bar{transform-box:fill-box;transform-origin:left center;animation:grow-horizontal .75s both;animation-delay:var(--delay,0ms)}
+.labor-market .reveal-enabled .chart-seen .ba-bar.negative{transform-origin:right center}
+.labor-market .reveal-enabled .chart-seen .eurostat-map-country{animation:appear-chart .65s both;animation-delay:var(--delay,0ms)}
+.labor-market .reveal-enabled .chart-seen .ai-hiring-ridge{animation:appear-chart .65s both;animation-delay:var(--delay,0ms)}
+@keyframes appear-chart{from{opacity:0}to{opacity:1}}
+@keyframes draw-chart{from{clip-path:inset(0 100% 0 0);opacity:0.6}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes grow-bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes grow-horizontal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:850px){.labor-market .hero{grid-template-columns:1fr;min-height:0;padding:64px 24px 50px;gap:10px}
+.labor-market .hero .art-box{width:210px}
+.labor-market .story{padding:64px 22px 65px}
+.labor-market .copy p,
+.labor-market .illustrated-copy .copy p{font-size:16px}
+.labor-market .illustrated-copy,
+.labor-market #beyond .illustrated-copy,
+.labor-market .conclusion .illustrated-copy{display:flex;flex-direction:column;gap:20px}
+.labor-market #beyond .illustrated-copy .art{order:2}
+.labor-market .art-worker,
+.labor-market .art-interview,
+.labor-market .art-future{width:220px}
+.labor-market .art-jobs{width:min(100%,460px);margin:0 auto -12px}
+.labor-market .geography-intro{min-height:280px}
+.labor-market #eurostat-map-section .eurostat-map-content{grid-template-columns:minmax(0,1fr) 80px;gap:4px;}
+.labor-market #eurostat-map-legend,
+.labor-market #eurostat-map-legend svg{width:80px!important;max-width:80px!important;}
+.labor-market .conclusion{padding:65px 22px}}
+@media(prefers-reduced-motion:reduce){.labor-market *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.labor-market .reveal-enabled .reveal-chart svg,
+.labor-market .reveal-enabled .reveal-chart .ba-row{opacity:1!important;clip-path:none!important}}
+.labor-market{--art-approved:url("assets/labor_market/approved.png");--art-additional:url("assets/labor_market/additional.png");}
+.labor-market .story{--section-bg:#fff!important;background:#fff!important;padding-top:58px;padding-bottom:58px}
+.labor-market #productivity{padding-bottom:28px}
+.labor-market #adoption{padding-top:28px}
+.labor-market .hero{min-height:clamp(480px,68vh,680px);padding-top:50px;padding-bottom:45px}
+.labor-market .copy .opening-question{font-family:var(--display-font)!important;font-size:clamp(20px,2.1vw,27px);line-height:1.55;color:#283d37;max-width:680px;margin:0 auto 25px;font-style:italic}
+.labor-market .copy .opening-question strong{font-family:inherit!important;font-weight:700}
+.labor-market #adoption .visual.compact{margin-top:19px;margin-bottom:25px;max-width:760px}
+.labor-market .mini-visual{margin:24px auto!important;max-width:680px;width:100%;padding:0;background:transparent!important;box-shadow:none!important;border:none!important;text-align:center}
+.labor-market .mini-visual figcaption{font-size:11.5px;line-height:1.5;margin:12px auto 0;color:#6b7772}
+.labor-market .mini-bars{display:grid;gap:14px;padding:2px 6px}
+.labor-market .mini-bar-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(100px,1.1fr) 59px;gap:12px;align-items:center;text-align:left;font-size:13px;font-weight:550;line-height:1.35}
+.labor-market .mini-bar-row strong{text-align:right;font-size:18px;color:#23483f;font-variant-numeric:tabular-nums}
+.labor-market .mini-track{width:100%;height:13px;background:#edf1ef;border-radius:20px;overflow:hidden}
+.labor-market .mini-track i{height:100%;display:block;border-radius:20px;background:var(--bar-color);width:var(--pct)}
+.labor-market #occupations .copy{max-width:900px}
+.labor-market #occupations .copy>p{max-width:780px}
+.labor-market .occupation-table-art{width:100%;max-width:850px;aspect-ratio:2172/405;background-image:var(--occupation-table);background-size:100% auto;background-position:center 55%;background-repeat:no-repeat;margin:4px auto -3px;}
+.labor-market #occupations h2{max-width:850px;margin:0 auto 25px}
+.labor-market .adaptive-visual{max-width:660px}
+.labor-market .adaptive-total{display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;color:#324940}
+.labor-market .adaptive-total strong{font-size:26px;font-family:var(--display-font)!important;letter-spacing:-.4px}
+.labor-market .adaptive-total span{font-size:13px;font-weight:600}
+.labor-market .stacked-track{display:flex;height:42px;width:100%;gap:2px;border-radius:6px;overflow:hidden}
+.labor-market .stack-segment{flex:var(--n) 1 0;display:grid;place-items:center;min-width:0;font-size:13px;font-weight:700;color:#1d443b}
+.labor-market .strong-cap{background:#a4d5c3}
+.labor-market .middle-cap{background:#d6e0e7}
+.labor-market .low-cap{background:#efbb9b}
+.labor-market .adaptive-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;text-align:center}
+.labor-market .adaptive-legend>div{display:grid;grid-template-columns:12px auto;justify-content:center;align-items:center;gap:5px;font-size:14px}
+.labor-market .adaptive-legend i{width:10px;height:10px;border-radius:2px;}
+.labor-market .adaptive-legend span{grid-column:1/-1;color:#58655e;font-size:11.5px;line-height:1.3}
+.labor-market .geography-intro.geo-refined{display:block;min-height:0;margin:0 auto 15px;max-width:900px}
+.labor-market .geo-heading{max-width:900px;padding:0!important}
+.labor-market .geo-heading h2{margin-bottom:6px}
+.labor-market .geo-watermark{position:relative;display:grid;place-items:center;max-width:620px;min-height:425px;margin:0 auto;isolation:isolate;}
+.labor-market .geo-watermark::before{content:'';position:absolute;inset:0;background:var(--provided-globe) center/contain no-repeat;opacity:.29;z-index:-1;pointer-events:none}
+.labor-market .geo-paragraphs{padding:36px 35px!important;max-width:510px}
+.labor-market .geo-paragraphs p{line-height:1.65}
+.labor-market .country-adoption{margin-top:25px!important}
+.labor-market .country-adoption .source-minimal{font-size:11px;margin-top:0;}
+.labor-market #hiring #ai-hiring-ridgeline{margin-top:24px}
+.labor-market #hiring .ai-hiring-controls{margin-top:0}
+.labor-market #future{background:#203d39!important;}
+@media(max-width:850px){.labor-market .story{padding:43px 20px}
+.labor-market #productivity{padding-bottom:25px}
+.labor-market #adoption{padding-top:18px}
+.labor-market .hero{min-height:0;padding:40px 20px 30px}
+.labor-market .copy .opening-question{font-size:21px}
+.labor-market .mini-bar-row{grid-template-columns:minmax(0,1.3fr) minmax(65px,1fr) 50px;gap:8px;font-size:11px}
+.labor-market .mini-bar-row strong{font-size:15px}
+.labor-market .geo-watermark{min-height:340px}
+.labor-market .geo-paragraphs{padding:25px 12px!important}
+.labor-market .adaptive-legend span{font-size:10px}
+.labor-market .occupation-table-art{margin-top:0;margin-bottom:0}}
+.labor-market .reveal-enabled .mini-build:not(.chart-seen) .mini-track i{transform:scaleX(0);transform-origin:left center}
+.labor-market .reveal-enabled .mini-build.chart-seen .mini-track i{transform-origin:left center;animation:grow-horizontal .85s both}
+.labor-market .reveal-enabled .mini-build:not(.chart-seen) .stacked-track{clip-path:inset(0 100% 0 0)}
+.labor-market .reveal-enabled .mini-build.chart-seen .stacked-track{animation:draw-chart 1s both}
+.labor-market{--occupation-table:url("assets/labor_market/occupations.png");--provided-globe:url("assets/labor_market/globe.webp");}
+.labor-market{
+ --paper:#fdfaf4;--ink:#262923;--muted:#626960;
+ --body-font:Georgia, "Times New Roman", serif;--display-font:Georgia,"Times New Roman",serif;
+ --type-hero:clamp(44px,6vw,82px);--type-section:clamp(34px,4.2vw,50px);
+ --type-transition:clamp(23px,3vw,34px);--type-body:17px;
+ --type-question:clamp(22px,2.4vw,27px);--type-chart-title:clamp(23px,2.45vw,30px);
+ --type-chart-subtitle:19px;--type-control:13px;--type-chart:13px;--type-chart-value:17px;
+ --type-note:12px;--type-source:11px;--type-nav:12px
+}
+.labor-market{background:var(--paper)!important;font-family:var(--body-font)!important;color:var(--ink);font-size:var(--type-body);line-height:1.75;}
+.labor-market .labor-market-flow,
+.labor-market .hero,
+.labor-market .story,
+.labor-market .story .panel{background:var(--paper)!important}
+.labor-market .story{--section-bg:var(--paper)!important;--page-side:max(28px,calc((100vw - 1240px)/2));padding-inline:var(--page-side)}
+.labor-market .top{background:#fdfaf4f5!important}
+.labor-market .conclusion,
+.labor-market #future{background:#203d39!important;}
+.labor-market .labor-market-flow *{font-family:var(--body-font)!important;}
+.labor-market .labor-market-flow :is(h1,h2,h3),
+.labor-market .brand,
+.labor-market .labor-market-flow .copy :is(.opening-question,.emphasis,.closing),
+.labor-market .labor-market-flow .chapter-stage .transition,
+.labor-market .labor-market-flow .copy .opening-question strong,
+.labor-market .labor-market-flow .copy .emphasis strong,
+.labor-market .labor-market-flow .conclusion .copy .closing strong{font-family:var(--display-font)!important;}
+.labor-market .labor-market-flow h1{font-size:var(--type-hero)!important;line-height:1.06!important}
+.labor-market .labor-market-flow .copy h2{font-size:var(--type-section)!important;line-height:1.14!important}
+.labor-market .labor-market-flow .copy p:not(.sources):not(.opening-question):not(.emphasis):not(.closing):not(.transition){font-size:var(--type-body)!important;line-height:1.8!important}
+.labor-market .labor-market-flow .copy p.opening-question,
+.labor-market .labor-market-flow .copy p.emphasis{font-size:var(--type-question)!important;line-height:1.5!important}
+.labor-market .labor-market-flow .hero .lede{font-size:clamp(19px,2vw,24px)!important}
+.labor-market .labor-market-flow .story :is(.panel>.occupations-heading,.panel>h2,.visual>h3),
+.labor-market .labor-market-flow #ai-hiring-ridgeline>h3{font-size:var(--type-chart-title)!important}
+.labor-market .labor-market-flow .chart-toolbar .chart-title,
+.labor-market .labor-market-flow #eurostat-map-section #eurostat-map-title{font-family:var(--display-font)!important;font-size:var(--type-chart-subtitle)!important;line-height:1.3!important;font-weight:600;}
+.labor-market .labor-market-flow :is(.panel>p:not(.foot),.chart-intro){font-size:15px!important;line-height:1.6!important}
+.labor-market .labor-market-flow :is(select,button,input,summary,.filter-label,.filter-value,.legend,.legend-item,.flag-legend,.eurostat-map-detail,.ai-hiring-legend,.ai-hiring-year-detail,.ai-hiring-status,.ai-hiring-country-detail,.adoption-key,.mini-bar-row,.stack-segment,.ai-hiring-controls,label,.filter-popover){font-family:var(--body-font)!important;font-size:var(--type-control)!important}
+.labor-market .labor-market-flow :is(.filter-label,.flags-heading,.legend-section h4,.ai-hiring-controls label){font-size:12px!important;font-weight:650;}
+.labor-market .labor-market-flow :is(svg text,svg tspan){font-family:var(--body-font)!important;font-size:var(--type-chart)!important}
+.labor-market .labor-market-flow svg .bar-label{font-size:var(--type-chart-value)!important;font-weight:700}
+.labor-market .labor-market-flow .eurostat-map-legend-svg text{font-size:12px!important}
+.labor-market .labor-market-flow .ai-hiring-svg :is(.ai-hiring-axis-label,.ai-hiring-year-label,.ai-hiring-share-label){font-size:var(--type-chart)!important;}
+.labor-market .labor-market-flow :is(.tooltip,.eurostat-map-tooltip,.ai-hiring-tooltip text){font-family:var(--body-font)!important;font-size:var(--type-chart)!important}
+.labor-market .labor-market-flow .mini-bar-row strong{font-size:var(--type-chart-value)!important}
+.labor-market .labor-market-flow .adaptive-total strong{font-family:var(--body-font)!important;font-size:24px!important}
+.labor-market .labor-market-flow .adaptive-legend strong{font-size:14px!important}
+.labor-market .labor-market-flow .adaptive-legend span{font-size:12px!important}
+.labor-market .labor-market-flow :is(.copy .sources,.copy p.sources,figcaption,.source,.eurostat-map-source,.ai-hiring-source,.source-minimal){font-family:var(--body-font)!important;font-size:var(--type-source)!important;line-height:1.55!important;color:#666c65!important;font-weight:400!important;}
+.labor-market .labor-market-flow :is(.copy .sources a,figcaption a,.source a,.ai-hiring-source a){font-size:inherit!important;font-family:inherit!important}
+.labor-market .labor-market-flow .copy p.sources{margin-top:16px!important;margin-bottom:20px!important}
+.labor-market .top nav a,
+.labor-market .eyebrow,
+.labor-market .next{font-size:var(--type-nav)!important}
+.labor-market .top .brand{font-size:19px!important;}
+.labor-market .art,
+.labor-market .occupation-table-art{mix-blend-mode:multiply;}
+.labor-market .filter-popover{background:var(--paper)!important}
+.labor-market #productivity .productivity-reversed{grid-template-columns:minmax(0,.8fr) minmax(0,1.55fr);align-items:center;}
+.labor-market #productivity .productivity-reversed .copy{grid-column:2;grid-row:1}
+.labor-market #productivity .productivity-reversed .art{grid-column:1;grid-row:1}
+.labor-market .chapter-block{padding-top:0!important;}
+.labor-market .chapter-stage{margin-inline:calc(-1 * var(--page-side));min-height:clamp(190px,33vh,310px);display:grid;place-items:center;background:#202522!important;color:#fff;padding:44px var(--page-side);margin-bottom:48px;position:relative;text-align:center;}
+.labor-market .chapter-stage .transition{font-size:var(--type-transition)!important;line-height:1.45!important;font-weight:400;font-style:italic;letter-spacing:-.02em;color:#fcf8f0!important;width:min(100%,865px);margin:0 auto!important;text-wrap:balance;}
+.labor-market .motion-ready .chapter-block:not(.section-revealed) .chapter-stage .transition{opacity:0;transform:translateY(16px);}
+.labor-market .motion-ready .chapter-block.section-revealed .chapter-stage .transition{animation:chapter-phrase .9s cubic-bezier(.15,.75,.2,1) both;}
+.labor-market .motion-ready .chapter-block:not(.section-revealed)>:not(.chapter-stage){opacity:0;}
+.labor-market .motion-ready .chapter-block.section-revealed>:not(.chapter-stage){animation:chapter-open .72s .1s both;}
+@keyframes chapter-phrase{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes chapter-open{from{opacity:0}to{opacity:1}}
+.labor-market .geo-watermark{max-width:760px;min-height:565px;position:relative;display:grid;place-items:center;}
+.labor-market .geo-watermark::before{opacity:.18;background-size:contain;mix-blend-mode:multiply;}
+.labor-market .geo-paragraphs{max-width:475px;padding:22px 15px!important;}
+.labor-market .geo-paragraphs p{font-family:var(--body-font)!important;font-size:var(--type-body)!important;line-height:1.8!important;color:var(--ink)!important}
+.labor-market #geography .geo-heading h2{margin-bottom:0!important}
+.labor-market .labor-market-flow details.chart-notes{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:10px auto 8px;max-width:100%;text-align:left;color:#5a645c;}
+.labor-market .labor-market-flow details.chart-notes>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:3px 0!important;font-size:var(--type-note)!important;font-weight:600!important;color:#4b6a60!important;}
+.labor-market .labor-market-flow details.chart-notes>summary::-webkit-details-marker{display:none}
+.labor-market .labor-market-flow details.chart-notes>summary::before{content:'▸';display:inline-block;font-size:13px;transition:transform .18s ease;}
+.labor-market .labor-market-flow details.chart-notes[open]>summary::before{transform:rotate(90deg)}
+.labor-market .labor-market-flow details.chart-notes :is(.chart-note-body,p,.note,.foot,.eurostat-map-note,.reading-note,.flag-legend,.flags-heading){font-family:var(--body-font)!important;font-size:var(--type-note)!important;line-height:1.55!important;margin:5px 0!important;color:#616b64!important;font-weight:400!important;text-align:left;}
+.labor-market .labor-market-flow .mini-visual details.chart-notes,
+.labor-market .labor-market-flow .visual details.chart-notes{text-align:center;}
+.labor-market .motion-ready .chart-entrance:not(.chart-visible) svg{visibility:hidden;}
+.labor-market .motion-ready .chart-entrance.chart-visible svg{visibility:visible;animation:v5-chart-fade .6s both;}
+.labor-market .motion-ready .chart-entrance.motion-lines.chart-visible svg{animation:v5-line-reveal 1.15s cubic-bezier(.2,.7,.25,1) both;}
+.labor-market .motion-ready .chart-entrance.motion-bars.chart-visible .chart-bar{transform-box:fill-box;transform-origin:center bottom;animation:v5-bar .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay,0ms)}
+.labor-market .motion-ready .chart-entrance.motion-bars.chart-visible .bar-label{animation:v5-chart-fade .4s both;animation-delay:calc(var(--delay,0ms) + .4s)}
+.labor-market .motion-ready .chart-entrance.motion-map.chart-visible .eurostat-map-country,
+.labor-market .motion-ready .chart-entrance.motion-ridges.chart-visible .ai-hiring-ridge{animation:v5-chart-fade .7s both;animation-delay:var(--delay,0ms)}
+.labor-market .motion-ready .chart-entrance.motion-mini:not(.chart-visible) .mini-track i{transform:scaleX(0);transform-origin:left center}
+.labor-market .motion-ready .chart-entrance.motion-mini.chart-visible .mini-track i{transform-origin:left center;animation:v5-mini .85s both}
+.labor-market .motion-ready .chart-entrance.motion-mini:not(.chart-visible) .stacked-track{clip-path:inset(0 100% 0 0)}
+.labor-market .motion-ready .chart-entrance.motion-mini.chart-visible .stacked-track{animation:v5-line-reveal 1s both}
+@keyframes v5-chart-fade{from{opacity:0}to{opacity:1}}
+@keyframes v5-line-reveal{from{clip-path:inset(0 100% 0 0);opacity:.5}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes v5-bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes v5-mini{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:850px){.labor-market{--type-body:16px;--type-source:11px;--type-note:12px;--type-chart:12px;}
+.labor-market .story{--page-side:20px;}
+.labor-market .chapter-stage{min-height:180px;padding:36px 20px;margin-bottom:32px;}
+.labor-market #productivity .productivity-reversed{display:flex;flex-direction:column;gap:15px;}
+.labor-market #productivity .productivity-reversed .art{order:0;}
+.labor-market #productivity .productivity-reversed .copy{order:1;}
+.labor-market .geo-watermark{min-height:360px;}
+.labor-market .geo-paragraphs{max-width:90%;padding:20px 10px!important;}}
+@media(prefers-reduced-motion:reduce){.labor-market .motion-ready .chapter-block>:not(.chapter-stage),
+.labor-market .motion-ready .chapter-stage .transition{opacity:1!important;transform:none!important;animation:none!important}
+.labor-market .motion-ready .chart-entrance svg{visibility:visible!important;clip-path:none!important;animation:none!important}
+.labor-market .motion-ready .chart-entrance .stacked-track{clip-path:none!important;animation:none!important}
+.labor-market .motion-ready .chart-entrance .mini-track i{transform:none!important;animation:none!important;}}
+.labor-market{--body-font:Georgia,"Times New Roman",serif;--display-font:Georgia,"Times New Roman",serif;}
+.labor-market,
+.labor-market *,
+.labor-market svg text,
+.labor-market svg tspan,
+.labor-market input,
+.labor-market select,
+.labor-market button{font-family:Georgia,"Times New Roman",serif!important;}
+.labor-market .chapter-stage{
+   display:grid;place-items:center;gap:26px;min-height:0;
+   margin:0 auto 34px!important;padding:27px 0 0!important;
+   width:min(100%,865px);background:transparent!important;color:var(--ink)!important;
+}
+.labor-market .chapter-stage::before{
+   content:"";display:block;width:clamp(100px,24vw,260px);height:4px;
+   background:#e4d8c5;border-radius:4px;margin:0 auto;
+}
+.labor-market .chapter-stage .transition{
+   color:var(--ink)!important;max-width:865px;
+}
+@media(max-width:850px){.labor-market .chapter-stage{min-height:0;padding:22px 0 0!important;margin-bottom:25px!important;gap:20px;}}
+/* Integration: keep the labor-market story independent of the shared page. */
+.labor-market{width:100%;margin:0 auto;border:0;box-shadow:none;}
+.labor-market .labor-market-flow{display:block;width:100%;}
+.labor-market :is(.story,.conclusion){box-shadow:none;}
