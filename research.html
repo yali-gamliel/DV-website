@@ -33,7 +33,17 @@
 <style>
 /* Part II: use the labor market chapter's paper, spacing and type scale. */
 #work-productivity {scroll-margin-top:110px}
-#work-productivity .copy {margin-inline:auto}
+/* Give prose more room first, then balance short lines on narrower screens. */
+#work-productivity .copy {max-width:900px;margin-inline:auto}
+#work-productivity .wp-result {max-width:860px}
+.labor-market .story .copy :is(h2,h3,p:not(.sources),aside) {text-wrap:balance}
+.labor-market .story .copy :is(p,aside) {overflow-wrap:break-word}
+.labor-market #productivity .productivity-reversed {max-width:1220px}
+.labor-market #productivity .productivity-reversed .copy {max-width:800px;min-width:0}
+.labor-market #productivity .copy .opening-question {max-width:780px}
+@media (min-width:1000px) {
+  .labor-market #productivity .productivity-reversed {grid-template-columns:minmax(0,1fr) minmax(0,2.25fr);gap:clamp(24px,3vw,48px)}
+}
 #work-productivity h3 {font-size:var(--type-chart-title);margin:8px 0;color:#203d39}
 #work-productivity .copy p.wp-takeaway {font-size:clamp(20px,2vw,24px)!important;line-height:1.4!important;margin:24px auto;text-align:center}
 #work-productivity .copy p.wp-quality {font-size:1.1em!important;line-height:1.5!important;margin-top:22px}
