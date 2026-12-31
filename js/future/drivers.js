@@ -84,7 +84,7 @@ function renderLeaf(d,k,defs){
  const value=signed(o.change_thousands,compact),jobs=value;
  const valueText=w>=40?value:glyph(o),small=byFamily[k].length<=5;
  if(!zoom){
-  if(w>=74&&h>=33&&byFamily[k].length<=5){labels.append(svg('text',{x:x+4,y:y+12,class:'drivers-name'},truncate(o.title,w-8,10)));labels.append(svg('text',{x:x+4,y:y+25,class:'drivers-value'},jobs));}
+  if(w>=30&&h>=15){labels.append(svg('text',{x:x+w/2,y:y+h/2+4,'text-anchor':'middle',class:'drivers-value'},jobs))}
  }else if(w>=38&&h>=38){
   const maxLines=Math.min(3,Math.max(1,Math.floor((h-27)/11))),lines=wrapTitle(o.title,w-8,maxLines);
   lines.forEach((line,i)=>labels.append(svg('text',{x:x+4,y:y+11+i*11,class:'drivers-name'},line)));
