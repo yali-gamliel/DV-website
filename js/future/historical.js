@@ -7,7 +7,7 @@ const occupations=futureData['very-high-occupations'];
 const history=futureData['historical-occupation-data'];
 const names={'11':'Management','13':'Business & Finance','15':'Computer & Mathematics','17':'Architecture & Engineering','19':'Life, Physical & Social Science','21':'Community & Social Service','23':'Legal','25':'Education & Library','27':'Arts, Design & Media','29':'Healthcare','39':'Personal Care & Service','41':'Sales','43':'Office & Administrative Support','51':'Production'};
 const codes=Object.keys(names),byFamily=Object.fromEntries(codes.map(code=>[code,occupations.filter(d=>d.family===code)]));
-const years={start:2021,end:2025};let active=null;
+const years={start:2021,end:2025};let active=null,page=0;
 const $=id=>document.getElementById(id);
 const startEl=$('scenario-start'),endEl=$('scenario-end'),chart=$('scenario-chart'),coverage=$('scenario-coverage'),warning=$('scenario-short-warning'),back=$('scenario-back'),viewTitle=$('scenario-view-title'),hint=$('scenario-hint');
 const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
@@ -63,7 +63,7 @@ function marks(row,d){
 }
 function makeRow(r,d){
  const family=!active,block=el(family?'button':'div','scenario-row'+(family?' family':'')+(!r.valid?' missing':''));
- if(family){block.type='button';block.dataset.family=r.code;block.addEventListener('click',()=>{active=r.code;render();viewTitle.focus({preventScroll:true})})}
+ if(family){block.type='button';block.dataset.family=r.code;block.addEventListener('click',()=>{active=r.code;page=0;render();viewTitle.focus({preventScroll:true})})}
  else{block.dataset.soc=r.d.soc;block.tabIndex=0;}
  const title=family?names[r.code]:r.d.title;
  const name=el('span','scenario-name'),nameText=el('span');
@@ -96,24 +96,22 @@ function render(){
  warning.hidden=years.end-years.start>=3;
  const groups=codes.map(summary),g=active?groups.find(g=>g.code===active):null,rows=g?g.rows:groups;
  const total=g?g.total:occupations.length,matched=g?g.count:groups.reduce((s,g)=>s+g.count,0);
- const valid=rows.filter(r=>r.valid),growing=valid.filter(r=>growth(r)==='growth'),slower=growing.filter(r=>r.bls<r.scenario-1e-8),below=valid.filter(r=>r.bls<r.scenario-1e-8),unit=g?'occupations':'families';
- const insight=$('scenario-insight');
- insight.textContent=valid.length? `For ${years.start}–${years.end}, ${below.length} of ${valid.length} comparable ${unit} have a BLS projection below the historical trend scenario.`+(growing.length?` Of the ${growing.length} projected to grow relative to 2025, ${slower.length} are projected to grow less than the historical trend would imply.`:''):'No comparable observations for the selected period.';
  coverage.textContent=matched+' / '+total+' occupations comparable'+(matched<total?' · Gray rows excluded':'');
  back.hidden=!g;hint.hidden=!!g;viewTitle.textContent=g?names[g.code]:'All 14 occupational families';
  chart.setAttribute('aria-label',g?'Compare projected employment for '+names[g.code]:'Compare projected employment by occupational family');
  chart.replaceChildren();const d=domain(rows);
- for(const r of rows)chart.append(makeRow(r,d));
+ const pageSize=14,maxPage=Math.ceil(rows.length/pageSize);page=Math.min(page,Math.max(0,maxPage-1));for(const r of rows.slice(page*pageSize,(page+1)*pageSize))chart.append(makeRow(r,d));
  const axis=el('div','scenario-axis'),p=el('span','scenario-axis-plot');
  for(const t of ticks(d)){const tick=el('span','scenario-axis-tick'+(t===0?' reference':''),mode==='dumbbell'?compact(t):t+'%');tick.style.left=pos(t,d)+'%';p.append(tick)}
  axis.append(p);chart.append(axis);
  chart.append(el('p','scenario-axis-caption',mode==='dumbbell'?'Projected employment in 2035 (jobs) · labels show BLS minus trend':'Gap vs. historical trend (%) · 0% = equal projections'));
+ if(maxPage>1){const nav=el('div','future-pagination'),prev=el('button','','← Previous'),next=el('button','','Next →');prev.type=next.type='button';prev.disabled=page===0;next.disabled=page===maxPage-1;prev.onclick=()=>{page--;render()};next.onclick=()=>{page++;render()};nav.append(prev,el('span','',String(page+1)+' / '+maxPage),next);chart.append(nav);}
  layoutLabels();
 }
 function update(which){
  let a=Number(startEl.value),b=Number(endEl.value);
  if(a>=b){if(which==='start')a=b-1;else b=a+1;}
- years.start=a;years.end=b;startEl.value=String(a);endEl.value=String(b);
+ years.start=a;years.end=b;page=0;startEl.value=String(a);endEl.value=String(b);
  startEl.setAttribute('aria-valuetext',String(a));endEl.setAttribute('aria-valuetext',String(b));
  $('scenario-period').textContent=a+'–'+b;
  const fill=$('scenario-range-fill');fill.style.left=(a-2016)/9*100+'%';fill.style.width=(b-a)/9*100+'%';
@@ -121,7 +119,7 @@ function update(which){
 }
 for(let y=2016;y<=2025;y++)root.querySelector('.scenario-year-ticks').append(el('span','',String(y)));
 startEl.addEventListener('input',()=>update('start'));endEl.addEventListener('input',()=>update('end'));
-back.addEventListener('click',()=>{const prev=active;active=null;render();chart.querySelector('[data-family="'+prev+'"]')?.focus({preventScroll:true})});
+back.addEventListener('click',()=>{const prev=active;active=null;page=0;render();chart.querySelector('[data-family="'+prev+'"]')?.focus({preventScroll:true})});
 update();
 if('ResizeObserver' in window)new ResizeObserver(layoutLabels).observe(chart);else window.addEventListener('resize',layoutLabels);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){chart.classList.add('scenario-ready');const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){chart.classList.add('scenario-revealed');obs.disconnect()}},{threshold:0,rootMargin:'0px 0px -24px 0px'});obs.observe(chart);chart.addEventListener('focusin',()=>{chart.classList.add('scenario-revealed');obs.disconnect()},{once:true});}

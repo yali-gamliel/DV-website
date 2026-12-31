@@ -33,3 +33,30 @@ async function initialize() {
     }
 }
 initialize();
+
+// Scroll-driven opening crossfade and conclusion reveal, without hiding content if JS is off.
+function setupStoryMotion() {
+  if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const opening=root.querySelector('.future-opening-story'), intro=opening.querySelector('.future-opening-intro'), sample=opening.querySelector('.future-sample');
+  let scheduled=false;
+  function paint(){
+    scheduled=false;
+    const rect=opening.getBoundingClientRect(), sticky=opening.querySelector('.future-opening-sticky');
+    if(!root.getClientRects().length)return;
+    const top=parseFloat(getComputedStyle(sticky).top)||0, travel=Math.max(1,rect.height-sticky.offsetHeight);
+    const progress=Math.max(0,Math.min(1,(top-rect.top)/travel));
+    const a=1-Math.max(0,Math.min(1,(progress-.12)/.40)), b=Math.max(0,Math.min(1,(progress-.43)/.38));
+    intro.style.opacity=a;intro.style.transform='translateY('+(-20*(1-a))+'px)';
+    sample.style.opacity=b;sample.style.transform='translateY('+(20*(1-b))+'px)';
+    intro.inert=a<.15;sample.inert=b<.15;
+  }
+  function update(){if(!scheduled){scheduled=true;requestAnimationFrame(paint)}}
+  // Short or narrow screens use the normal reading flow rather than clipping the introduction.
+  const media=matchMedia('(min-width: 760px) and (min-height: 640px)');
+  function sync(){opening.classList.toggle('future-motion',media.matches);if(!media.matches){for(const x of [intro,sample]){x.style.opacity='';x.style.transform='';x.inert=false}}else update()}
+  window.addEventListener('scroll',()=>{if(media.matches)update()},{passive:true});window.addEventListener('resize',sync);
+  media.addEventListener('change',sync);sync();
+  const conclusion=root.querySelector('.future-conclusion-body');
+  if(conclusion&&'IntersectionObserver' in window){conclusion.classList.add('future-reveal-ready');const observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){conclusion.classList.add('future-revealed');observer.disconnect()}},{threshold:.08});observer.observe(conclusion);}
+}
+setupStoryMotion();

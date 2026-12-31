@@ -8,7 +8,7 @@ const byCode=Object.fromEntries(occupations.map(o=>[o.soc,o]));
 const families={'11':'Management','13':'Business & Finance','15':'Computer & Mathematics','17':'Architecture & Engineering','19':'Life, Physical & Social Science','21':'Community & Social Service','23':'Legal','25':'Education & Library','27':'Arts, Design & Media','29':'Healthcare','39':'Personal Care & Service','41':'Sales','43':'Office & Administrative Support','51':'Production'};
 const $=id=>document.getElementById(id);
 const chart=$('industry-chart'),caption=$('industry-caption'),legend=$('industry-legend'),list=$('industry-picker-list'),search=$('industry-search'),levelEl=$('industry-level');
-let selected=['15-1252','15-1251'],level='sector';
+let selected=['15-1252','15-1251','17-3022','13-2061'],level='sector';
 const maxSelected=5,expanded=new Set();
 const el=(tag,cls='',str)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(str!==undefined)e.textContent=str;return e};
 const count=n=>Math.round(n*1000).toLocaleString('en-US');

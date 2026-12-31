@@ -8,7 +8,9 @@ const factors={demand:'Demand change',productivity:'Productivity change',capital
 const families={'11':['Management','#A1BCE7'],'13':['Business & Finance','#F2B18F'],'15':['Computer & Mathematics','#9ACFB2'],'17':['Architecture & Engineering','#C5B1E2'],'19':['Life, Physical & Social Science','#DCC68A'],'21':['Community & Social Service','#E9B3D5'],'23':['Legal','#A8B1CA'],'25':['Education & Library','#A2D9EA'],'27':['Arts, Design & Media','#F4A8B2'],'29':['Healthcare','#81C4C8'],'39':['Personal Care & Service','#F4DE9E'],'41':['Sales','#D7B5A1'],'43':['Office & Administrative Support','#D99BAA'],'51':['Production','#C1D699']};
 const codes=Object.keys(families),byFamily=Object.fromEntries(codes.map(k=>[k,occupations.filter(o=>o.family===k)]));
 const $=id=>document.getElementById(id),map=$('drivers-map'),filters=$('drivers-filters'),detail=$('drivers-detail'),back=$('drivers-back'),coverage=$('drivers-coverage'),hint=$('drivers-hint'),matchEl=$('drivers-match'),matchWrap=$('drivers-match-wrap');
-const familySelect=$('drivers-family-select');
+const familySelect=$('drivers-family-select'),tooltip=$('drivers-tooltip');
+function showTooltip(o,event,g){tooltip.replaceChildren(el('strong','',o.title),el('span','',signed(o.change_percent,pct)),el('span','',signed(o.change_thousands,count)));tooltip.hidden=false;const b=map.parentElement.getBoundingClientRect(),r=g.getBoundingClientRect();const x=event?.clientX??(r.x+r.width/2),y=event?.clientY??r.y;tooltip.style.left=Math.max(0,Math.min(x-b.left+10,b.width-tooltip.offsetWidth-5))+'px';tooltip.style.top=Math.max(0,Math.min(y-b.top+10,b.height-tooltip.offsetHeight-5))+'px';}
+function hideTooltip(){tooltip.hidden=true;}
 const NS='http://www.w3.org/2000/svg';const chosen=new Set();let mode='magnitude',match='any',zoom=null,active=null;
 const el=(tag,cls='',str)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(str!==undefined)e.textContent=str;return e};
 function svg(tag,attrs={},str){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(str!==undefined)e.textContent=str;return e}
@@ -98,7 +100,7 @@ function renderLeaf(d,k,defs){
  }else if(h>=12&&w>=12){labels.append(svg('text',{x:x+w/2,y:y+h/2+4,'text-anchor':'middle',class:'drivers-value'},valueText))}
  group.append(labels);
  const desc=o.title+' · National employment change: '+signed(o.change_percent,pct)+' ('+signed(o.change_thousands,count)+' jobs) · '+(known(o)?tags(o).map(t=>factors[t]).join(', '):'No BLS explanation')+' · Select to read details';
- group.setAttribute('aria-label',desc);group.append(svg('title',{},desc));
+ group.setAttribute('aria-label',desc);group.addEventListener('pointerenter',e=>showTooltip(o,e,group));group.addEventListener('pointermove',e=>showTooltip(o,e,group));group.addEventListener('pointerleave',hideTooltip);group.addEventListener('focus',()=>showTooltip(o,null,group));group.addEventListener('blur',hideTooltip);
  activate(group,()=>{for(const t of map.querySelectorAll('.drivers-leaf'))t.classList.remove('selected');group.classList.add('selected');showDetail(o)});
  map.append(group);
 }
@@ -110,7 +112,7 @@ function render(){
  coverage.textContent=(zoom?families[zoom][0]+' · ':'')+(chosen.size?matched+' / '+universe.length+' occupations match selected factors':covered+' / '+universe.length+' occupations have BLS explanations')+' · '+(universe.length-covered)+' without explanations';
  hint.textContent='';
  $('drivers-reset').disabled=chosen.size===0;
- map.replaceChildren();const defs=makeDefs();
+ hideTooltip();map.replaceChildren();const defs=makeDefs();
  const groups=(zoom?[zoom]:codes).map(k=>{const rows=byFamily[k];return{id:k,rows,weight:rows.reduce((s,o)=>s+weight(o),0)}}).filter(g=>g.rows.length);
  const gLayout=layout(groups,{x:2,y:2,w:996,h:656});
  if(!groups.length){map.append(svg('text',{x:500,y:330,'text-anchor':'middle',class:'drivers-empty'},'No occupations match the selected factors.'))}

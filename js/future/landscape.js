@@ -44,7 +44,7 @@ function hideTooltip(){tooltip.hidden=true}
 function selectPoint(d){if(scope==='families'){chooseScope(d.family);scopeEl.focus();return}active=active&&active.id===d.id?null:d;layer.querySelectorAll('.bubble-point').forEach(n=>n.classList.toggle('active',n.dataset.id===active?.id));showDetail(active||d)}
 function render(animate){
  cancelAnimationFrame(anim);
- const rows=current(),isFamily=scope==='families',w=Math.max(320,Math.round(wrap.clientWidth||980)),h=w<600?395:480,m={l:w<600?51:76,r:w<600?16:37,t:36,b:59},pw=w-m.l-m.r,ph=h-m.t-m.b;
+ const rows=current(),isFamily=scope==='families',w=Math.max(320,Math.round(wrap.clientWidth||980)),h=Math.min(w<600?395:480,Math.max(345,window.innerHeight-225)),m={l:w<600?51:76,r:w<600?16:37,t:36,b:59},pw=w-m.l-m.r,ph=h-m.t-m.b;
  chart.setAttribute('viewBox','0 0 '+w+' '+h);
  const xdomain=isFamily?[-10,15]:[-40,40], maxY=isFamily?20000:5000;
  // Fixed projected-employment scale within each view.
@@ -70,7 +70,7 @@ function render(animate){
    g.dataset.id=d.id;
    const hit=svg('circle',{r:Math.max(8,tr),fill:'transparent','pointer-events':'all'});
    const dot=svg('circle',{class:'bubble-dot',r:tr,fill:names[d.family][2],'pointer-events':'none'});
-   const value=share(d,year), label=value<.001?value.toFixed(4)+'%':value<.01?value.toFixed(3)+'%':value.toFixed(2)+'%';
+   const label=percent(d.change_percent);
    const marketLabel=svg('text',{class:'bubble-share-label','font-size':Math.max(8,Math.min(11,tr*.43)),'aria-hidden':'true'},label);
    g.append(hit,dot,marketLabel);
    g.addEventListener('pointerenter',e=>{hovered=d;showDetail(d);tooltipAt(d,e,g)});
