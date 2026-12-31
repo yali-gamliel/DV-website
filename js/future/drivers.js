@@ -8,6 +8,7 @@ const factors={demand:'Demand change',productivity:'Productivity change',capital
 const families={'11':['Management','#A1BCE7'],'13':['Business & Finance','#F2B18F'],'15':['Computer & Mathematics','#9ACFB2'],'17':['Architecture & Engineering','#C5B1E2'],'19':['Life, Physical & Social Science','#DCC68A'],'21':['Community & Social Service','#E9B3D5'],'23':['Legal','#A8B1CA'],'25':['Education & Library','#A2D9EA'],'27':['Arts, Design & Media','#F4A8B2'],'29':['Healthcare','#81C4C8'],'39':['Personal Care & Service','#F4DE9E'],'41':['Sales','#D7B5A1'],'43':['Office & Administrative Support','#D99BAA'],'51':['Production','#C1D699']};
 const codes=Object.keys(families),byFamily=Object.fromEntries(codes.map(k=>[k,occupations.filter(o=>o.family===k)]));
 const $=id=>document.getElementById(id),map=$('drivers-map'),filters=$('drivers-filters'),detail=$('drivers-detail'),back=$('drivers-back'),coverage=$('drivers-coverage'),hint=$('drivers-hint'),matchEl=$('drivers-match'),matchWrap=$('drivers-match-wrap');
+const familySelect=$('drivers-family-select');
 const NS='http://www.w3.org/2000/svg';const chosen=new Set();let mode='magnitude',match='any',zoom=null,active=null;
 const el=(tag,cls='',str)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(str!==undefined)e.textContent=str;return e};
 function svg(tag,attrs={},str){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(str!==undefined)e.textContent=str;return e}
@@ -17,7 +18,7 @@ const pct=n=>Number(n).toFixed(1)+'%';const signed=(n,f)=>n>0?'+'+f(n):n<0?'−'
 const glyph=o=>o.change_percent>0?'+':o.change_percent<0?'−':'0';
 const known=o=>!!explanations[o.soc];const tags=o=>explanations[o.soc]?.tags||[];
 function matches(o){if(!chosen.size)return known(o);return match==='all'?[...chosen].every(k=>tags(o).includes(k)):[...chosen].some(k=>tags(o).includes(k))}
-const weight=o=>Math.max(1,Math.abs(o.change_percent));
+const weight=o=>Math.max(1,Math.abs(o.change_thousands));
 const familyCount=k=>byFamily[k].filter(matches).length;
 function truncate(str,pixels,size){let cap=Math.floor(pixels/(size*.56));if(cap<2)return '';return str.length<=cap?str:str.slice(0,cap-1)+'…'}
 function wrapTitle(str,pixels,maxLines,size=10){
@@ -78,20 +79,22 @@ function renderLeaf(d,k,defs){
  if(!known(o))group.append(svg('rect',{x,y,width:w,height:h,rx:3,fill:'url(#drivers-unknown-pattern)','pointer-events':'none'}));
  const clipId='drivers-clip-'+o.soc,clip=svg('clipPath',{id:clipId});clip.append(svg('rect',{x:x+2,y:y+1,width:Math.max(0,w-4),height:Math.max(0,h-2),rx:2}));defs.append(clip);
  const labels=svg('g',{'clip-path':'url(#'+clipId+')'});
- const value=signed(o.change_percent,pct),jobs=signed(o.change_thousands,compact);
+ const value=signed(o.change_thousands,compact),jobs=value;
  const valueText=w>=40?value:glyph(o),small=byFamily[k].length<=5;
- if(w>=38&&h>=38){
+ if(!zoom){
+  if(w>=74&&h>=33&&byFamily[k].length<=5){labels.append(svg('text',{x:x+4,y:y+12,class:'drivers-name'},truncate(o.title,w-8,10)));labels.append(svg('text',{x:x+4,y:y+25,class:'drivers-value'},jobs));}
+ }else if(w>=38&&h>=38){
   const maxLines=Math.min(3,Math.max(1,Math.floor((h-27)/11))),lines=wrapTitle(o.title,w-8,maxLines);
   lines.forEach((line,i)=>labels.append(svg('text',{x:x+4,y:y+11+i*11,class:'drivers-name'},line)));
   const next=11+lines.length*11;
   if(h>=next+2)labels.append(svg('text',{x:x+4,y:y+next,class:'drivers-value'},valueText));
-  if(h>=next+15)labels.append(svg('text',{x:x+4,y:y+next+12,class:'drivers-count'},jobs));
+  
  }else if(small&&w>=35&&h>=19){
   labels.append(svg('text',{x:x+4,y:y+10,class:'drivers-name'},truncate(o.title,w-8,10)));
   if(h>=25)labels.append(svg('text',{x:x+4,y:y+22,class:'drivers-value'},valueText));
  }else if(h>=28&&w>=40){
   labels.append(svg('text',{x:x+w/2,y:y+12,'text-anchor':'middle',class:'drivers-value'},valueText));
-  labels.append(svg('text',{x:x+w/2,y:y+24,'text-anchor':'middle',class:'drivers-count'},jobs));
+  
  }else if(h>=12&&w>=12){labels.append(svg('text',{x:x+w/2,y:y+h/2+4,'text-anchor':'middle',class:'drivers-value'},valueText))}
  group.append(labels);
  const desc=o.title+' · National employment change: '+signed(o.change_percent,pct)+' ('+signed(o.change_thousands,count)+' jobs) · '+(known(o)?tags(o).map(t=>factors[t]).join(', '):'No BLS explanation')+' · Select to read details';
@@ -103,9 +106,9 @@ function render(){
  const universe=zoom?byFamily[zoom]:occupations,covered=universe.filter(known).length,matched=universe.filter(matches).length;
  $('drivers-filter-mode').setAttribute('aria-pressed',String(mode==='magnitude'));$('drivers-family-mode').setAttribute('aria-pressed',String(mode==='families'));
  for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(chosen.has(b.dataset.factor)));
- matchWrap.hidden=chosen.size<2;back.hidden=!zoom;
+ matchWrap.hidden=chosen.size<2;back.hidden=!zoom;familySelect.value=zoom||'';
  coverage.textContent=(zoom?families[zoom][0]+' · ':'')+(chosen.size?matched+' / '+universe.length+' occupations match selected factors':covered+' / '+universe.length+' occupations have BLS explanations')+' · '+(universe.length-covered)+' without explanations';
- hint.textContent='Area = absolute projected % change';
+ hint.textContent='';
  $('drivers-reset').disabled=chosen.size===0;
  map.replaceChildren();const defs=makeDefs();
  const groups=(zoom?[zoom]:codes).map(k=>{const rows=byFamily[k];return{id:k,rows,weight:rows.reduce((s,o)=>s+weight(o),0)}}).filter(g=>g.rows.length);
@@ -117,7 +120,7 @@ function render(){
   const title=svg('g',{class:'drivers-family-header','aria-label':'Explore '+families[k][0]+', '+familyCount(k)+' of '+byFamily[k].length+' occupations '+(chosen.size?'match':'have explanations')});
   title.append(svg('rect',{class:'drivers-family-backdrop',x,y,width:w,height:headerH,rx:3,style:mode==='families'?'fill:'+families[k][1]+';fill-opacity:.55':''}));
   if(w>=35&&headerH>=14){
-   const ratio=familyCount(k)+'/'+byFamily[k].length,titleText=small?truncate(byFamily[k].length===1?byFamily[k][0].title:families[k][0],w-8,12):w>=115?truncate(families[k][0],w-42,12)+' '+ratio:ratio;
+   const ratio=familyCount(k)+'/'+byFamily[k].length,titleText=truncate(families[k][0],w-(chosen.size?39:8),12)+(chosen.size&&w>=85?' '+ratio:'');
    title.append(svg('text',{x:x+4,y:y+13},titleText));
   }
   title.append(svg('title',{},families[k][0]+' · '+familyCount(k)+' / '+byFamily[k].length+(chosen.size?' match':' have explanations')));
@@ -135,6 +138,8 @@ $('drivers-reset').addEventListener('click',()=>{chosen.clear();match='any';matc
 $('drivers-filter-mode').addEventListener('click',()=>{mode='magnitude';resetDetail();render()});
 $('drivers-family-mode').addEventListener('click',()=>{mode='families';resetDetail();render()});
 matchEl.addEventListener('change',()=>{match=matchEl.value;resetDetail();render()});
+for(const k of codes)familySelect.add(new Option(families[k][0],k));
+familySelect.addEventListener('change',()=>{zoom=familySelect.value||null;resetDetail();render()});
 back.addEventListener('click',()=>{zoom=null;resetDetail();render()});render();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){map.classList.add('drivers-ready');const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){map.classList.add('drivers-revealed');obs.disconnect()}},{threshold:0});obs.observe(map);map.addEventListener('focusin',()=>{map.classList.add('drivers-revealed');obs.disconnect()},{once:true})}
 })();

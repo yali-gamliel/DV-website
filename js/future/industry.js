@@ -16,15 +16,15 @@ const short=n=>Math.abs(n)>=1000?Number((n/1000).toPrecision(3)).toLocaleString(
 const sign=(n,s)=>n>0?'+'+s(n):n<0?'−'+s(-n):s(0);
 const pct=n=>Number(n).toFixed(1)+'%';
 const title=k=>data.industries[k];
-const top=code=>data.levels[level].filter(id=>data.occupations[code][id]).sort((a,b)=>data.occupations[code][b][0]-data.occupations[code][a][0]||title(a).localeCompare(title(b))).slice(0,10);
+const top=code=>data.levels[level].filter(id=>data.occupations[code][id]).sort((a,b)=>data.occupations[code][b][0]-data.occupations[code][a][0]||title(a).localeCompare(title(b))).slice(0,7);
 function chooseIndustries(codes){
  const tops=codes.map(top),candidates=[...new Set(tops.flat())];
  const score=id=>codes.reduce((acc,c)=>acc+(data.occupations[c][id]?.[0]||0)/data.totals[c][0],0)/codes.length;
  const overlap=id=>tops.filter(a=>a.includes(id)).length;
  const ranked=candidates.sort((a,b)=>overlap(b)-overlap(a)||score(b)-score(a)||title(a).localeCompare(title(b)));
  const keep=new Set(tops.map(a=>a[0]).filter(Boolean));
- if(keep.size>10)return ranked.slice(0,10);
- for(const id of ranked){if(keep.size>=10)break;keep.add(id);}
+ if(keep.size>7)return ranked.slice(0,7);
+ for(const id of ranked){if(keep.size>=7)break;keep.add(id);}
  return [...keep].sort((a,b)=>overlap(b)-overlap(a)||score(b)-score(a)||title(a).localeCompare(title(b)));
 }
 function labelItem(cls,label){const n=el('span'),i=el('i',cls);n.append(i,document.createTextNode(label));return n}

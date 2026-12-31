@@ -96,6 +96,9 @@ function render(){
  warning.hidden=years.end-years.start>=3;
  const groups=codes.map(summary),g=active?groups.find(g=>g.code===active):null,rows=g?g.rows:groups;
  const total=g?g.total:occupations.length,matched=g?g.count:groups.reduce((s,g)=>s+g.count,0);
+ const valid=rows.filter(r=>r.valid),growing=valid.filter(r=>growth(r)==='growth'),slower=growing.filter(r=>r.bls<r.scenario-1e-8),below=valid.filter(r=>r.bls<r.scenario-1e-8),unit=g?'occupations':'families';
+ const insight=$('scenario-insight');
+ insight.textContent=valid.length? `For ${years.start}–${years.end}, ${below.length} of ${valid.length} comparable ${unit} have a BLS projection below the historical trend scenario.`+(growing.length?` Of the ${growing.length} projected to grow relative to 2025, ${slower.length} are projected to grow less than the historical trend would imply.`:''):'No comparable observations for the selected period.';
  coverage.textContent=matched+' / '+total+' occupations comparable'+(matched<total?' · Gray rows excluded':'');
  back.hidden=!g;hint.hidden=!!g;viewTitle.textContent=g?names[g.code]:'All 14 occupational families';
  chart.setAttribute('aria-label',g?'Compare projected employment for '+names[g.code]:'Compare projected employment by occupational family');

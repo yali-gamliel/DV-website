@@ -383,7 +383,7 @@ The two questions were asked separately. A respondent could consider both outcom
 <div id="research-future-content">
 
 <section class="opening" aria-labelledby="part-3-title">
-<p class="transition">We have explored how AI is reshaping the way we work today. But what might the labor market look like a decade from now?</p>
+<p class="transition">The changes we see today are only the beginning of a longer story. Let’s look ahead to 2035.</p>
 
 <div class="copy"><p>According to the U.S. Bureau of Labor Statistics (BLS), the American economy is projected to add approximately <strong>5.9 million jobs between 2025 and 2035.</strong></p>
 <p>These projections draw on historical employment patterns and models of future labor supply, economic growth, consumer demand, industry production and technological progress. They describe a possible future under a set of assumptions, <strong>rather than a guaranteed outcome.</strong></p>
@@ -402,7 +402,7 @@ The two questions were asked separately. A respondent could consider both outcom
 <details class="chart-notes"><summary>How to read this chart &amp; methodology</summary><p>Each full square represents 1% of the 206 detailed occupations classified as Very high relative exposure. Split squares preserve the exact category proportions. Percentages are rounded to one decimal place and may not sum to exactly 100%.</p><p>Growth, decline and no reported change are determined by the sign of the published numeric employment change (in thousands of jobs) from 2025 to 2035, consistent with the earlier waffle chart. The reported change is rounded; zero does not necessarily mean literally no change. Each occupation is weighted equally, regardless of how many people work in it.</p><p>Exposure indicates relative potential for AI to assist or perform occupational tasks, not the likelihood of job loss. BLS projections incorporate multiple structural factors and do not isolate employment effects caused by AI.</p></details>
 <p class="source">Source: <a href="https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx" target="_blank" rel="noopener">BLS, AI exposure categories and 2025–35 employment projections (XLSX)</a> · 206 detailed occupations</p>
 </section>
-<section class="next-transition" aria-label="Transition to the next section"><p class="transition">Knowing how many occupations are expected to grow tells us only part of the story. Where will this growth actually take place?</p></section>
+<section class="next-transition" aria-label="Transition to the next section"><p class="transition">Counting growing occupations gives every profession equal weight, even when some employ millions more people than others.</p></section>
 <section class="story-section" id="occupational-landscape" aria-labelledby="landscape-heading">
   <h2 class="story-heading" id="landscape-heading">Which Occupations Will Grow, and Which Will Decline?</h2>
   <div class="copy">
@@ -416,12 +416,12 @@ The two questions were asked separately. A respondent could consider both outcom
         <label class="bubble-select-label"><span>Occupations</span><select id="bubble-scope"><option value="families">All families</option><option value="all">All occupations</option></select></label>
       <label class="bubble-select-label"><span>Employment axis</span><select id="bubble-scale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></label>
     </div>
-    <div class="bubble-chart-wrap" id="bubble-wrap">
+    <div class="bubble-layout"><div class="bubble-chart-wrap" id="bubble-wrap">
       <svg id="bubble-chart" role="group" aria-label="Interactive projected employment bubble chart" preserveAspectRatio="xMidYMid meet"><g id="bubble-axes" aria-hidden="true"></g><g id="bubble-points"></g></svg>
       <div class="bubble-tooltip" id="bubble-tooltip" role="tooltip" hidden></div>
     </div>
+    <div class="bubble-legend" id="bubble-legend" role="group" aria-label="Occupational families ranked by projected employment share"></div></div>
     <p class="bubble-hint" id="bubble-hint">Select a family bubble or its name to explore its occupations. Hover or focus a bubble for details.</p>
-    <div class="bubble-legend" id="bubble-legend" role="group" aria-label="Occupational families"></div>
     <div class="bubble-detail" id="bubble-detail" aria-live="polite" hidden></div>
     <details class="chart-notes"><summary>How to read this chart &amp; methodology</summary>
       <p>The horizontal axis is the projected percentage employment change between 2025 and 2035. The vertical axis is projected employment in 2035. Bubble area increases with an occupation or family’s projected share of total U.S. employment; a small visibility offset (minimum radius of 20 px for families and 18 px for occupations) makes the percentage labels legible. Labels show each occupation’s or family’s share of total projected U.S. employment in 2035; hover for more detail. In dense views, select a family for easier reading. Color distinguishes SOC major occupational groups.</p>
@@ -430,13 +430,13 @@ The two questions were asked separately. A respondent could consider both outcom
     </details>
     <p class="source">Sources: <a href="https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx" target="_blank" rel="noopener">BLS AI exposure categories and 2025–35 employment projections</a> · <a href="https://www.bls.gov/emp/tables/occupational-separations-and-openings.htm" target="_blank" rel="noopener">BLS total U.S. employment</a></p>
   </figure>
-  <div class="next-transition"><p class="transition">A growing occupation might seem like a promising sign. But what if it is expected to grow more slowly than it did in the past?</p></div>
+  <div class="next-transition"><p class="transition">The direction of change is only part of the story. To put these projections in context, we need a historical benchmark.</p></div>
 </section>
 
 <section class="story-section" id="historical-projection" aria-labelledby="historical-projection-heading">
   <h2 class="story-heading" id="historical-projection-heading">Does Growth Necessarily Mean Progress?</h2>
   <div class="copy">
-    <p>A positive employment projection does not necessarily mean that an occupation will continue growing at the same pace as before.</p>
+    
     <p>By comparing historical employment trends with future projections, we can explore <strong>whether occupations are expected to experience accelerated growth, slower growth, or a reversal of their previous trends.</strong> Different historical periods can lead to different expectations for the future.</p>
   </div>
   <figure class="scenario-figure" aria-labelledby="scenario-heading">
@@ -463,6 +463,7 @@ The two questions were asked separately. A respondent could consider both outcom
     <p class="scenario-hint" id="scenario-hint">Select a family to explore its individual occupations.</p>
     
     <div class="scenario-scroll"><div class="scenario-chart" id="scenario-chart" aria-label="Compare projected number of jobs by occupational family"></div></div>
+    <p id="scenario-insight" class="scenario-insight" aria-live="polite"></p>
     <details class="chart-notes"><summary>How to read this chart &amp; methodology</summary>
       <p>For each occupation, we fit a log-linear regression to all annual OEWS employment estimates within the selected inclusive year range. Only complete, positive and comparable series are eligible; missing or changed-scope observations are not imputed. The fitted annual log growth rate is applied to the occupation's 2025 National Employment Matrix baseline for ten years: scenario = 2025 BLS employment × exp(10 × estimated annual log-growth rate). We use the BLS baseline because the OEWS historical survey and the National Employment Matrix cover different employment populations.</p>
       <p>Family totals sum individually calculated scenarios, not a regression on pooled employment. Both compared totals include exactly the same eligible occupations. Coverage indicates the number of eligible occupations and their share of 2025 family employment. Gray rows are excluded from both family totals; any available official projection is shown separately as a reference only. The signed percentage and signed job count compare BLS with the historical scenario, not with 2025. Color separately indicates whether official 2035 employment is higher, lower, or unchanged relative to 2025, using the same matched occupations in each family. Compact labels are rounded; hover for the exact job-count labels and BLS / trend ratio. All families share a linear scale; a selected family has a separate linear scale for its occupations.</p>
@@ -470,7 +471,7 @@ The two questions were asked separately. A respondent could consider both outcom
     </details>
     <p class="source">Sources: <a href="https://www.bls.gov/oes/tables.htm" target="_blank" rel="noopener">BLS OEWS, May 2016–2025</a> · <a href="https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx" target="_blank" rel="noopener">BLS AI exposure categories and 2025–35 employment projections</a> · <a href="https://www.bls.gov/emp/frequently-asked-questions.htm" target="_blank" rel="noopener">Employment Projections methodology and population coverage</a></p>
   </figure>
-  <div class="next-transition"><p class="transition">But even within the same occupation, the future may look very different depending on where people work.</p></div>
+  <div class="next-transition"><p class="transition">National projections can hide important differences beneath a single occupation’s overall trajectory.</p></div>
 </section>
 
 <section id="industry-projections" class="story-section" aria-labelledby="industry-heading">
@@ -498,20 +499,20 @@ The two questions were asked separately. A respondent could consider both outcom
     <div id="industry-legend" class="industry-legend"></div>
     <details class="chart-notes"><summary>How to read this chart &amp; methodology</summary>
       <p>Only the 206 detailed occupations identified as having very high AI exposure are selectable. The first industry level uses 20 mutually exclusive BLS major industries; the second uses 90 published subsector-level categories, with BLS-specific groupings where necessary. Self-employed workers and aggregate totals that overlap the selected level are excluded. Both levels reconcile to total wage-and-salary employment, apart from rounding.</p>
-      <p>With one occupation, the ten largest published industries in the selected level are displayed. With multiple occupations, candidates come from each occupation's ten largest published industries by 2025 employment. Each occupation's largest industry is retained when space permits; remaining slots prioritize industries shared in more of those top-ten lists, then mean 2025 employment share. Missing cells contribute no evidence to the ranking and are shown as unavailable, not zero. BLS suppresses cells with fewer than 50 jobs, poor statistical quality or confidentiality restrictions.</p>
+      <p>With one occupation, the seven largest published industries in the selected level are displayed. With multiple occupations, candidates come from each occupation's seven largest published industries by 2025 employment. Each occupation's largest industry is retained when space permits; remaining slots prioritize industries shared in more of those top-seven lists, then mean 2025 employment share. Missing cells contribute no evidence to the ranking and are shown as unavailable, not zero. BLS suppresses cells with fewer than 50 jobs, poor statistical quality or confidentiality restrictions.</p>
       <p>Employment estimates are published in thousands of jobs, rounded to the nearest hundred; published percentage and numeric changes are used rather than recomputing from rounded endpoints.</p>
       <p>Heatmap color intensity represents the magnitude of the published 2025–2035 percentage change on a shared scale within the selected comparison. Cells may not have corresponding data for every occupation. The source projections reflect multiple economic, demographic and technological factors, not AI alone.</p>
     </details>
     <p class="source">Source: <a href="https://www.bls.gov/emp/ind-occ-matrix/matrix.xlsx" target="_blank" rel="noopener">BLS National Employment Matrix, 2025–2035</a> · <a href="https://www.bls.gov/emp/tables/industry-occupation-matrix-occupation.htm" target="_blank" rel="noopener">Table 1.8</a></p>
   </figure>
-  <div class="next-transition"><p class="transition">But what drives these differences in employment projections? Is AI the only force reshaping the future of work?</p></div>
+  <div class="next-transition"><p class="transition">The same skills can face very different prospects across industries. Technology is not the only force behind these changes.</p></div>
 </section>
 
 <section id="projection-drivers" class="story-section" aria-labelledby="drivers-heading">
   <h2 class="story-heading" id="drivers-heading">What Is Driving Employment Changes?</h2>
   <div class="copy">
     <p>AI is only one part of a much broader transformation of work. <strong>Projected employment changes reflect changing demand, new ways of organizing work and technological advances.</strong></p>
-    <p>The BLS provides qualitative explanations for changes in how occupations are used across industries. The BLS groups these explanations into five factors:</p>
+    <p>The BLS provides five qualitative explanations for changes in how occupations are used across industries:</p>
     <ul class="drivers-factor-copy">
       <li><strong>Demand change:</strong> changing demand for products, services or skills, including AI-related demand.</li>
       <li><strong>Productivity change:</strong> greater efficiency, including AI-assisted work.</li>
@@ -533,25 +534,25 @@ The two questions were asked separately. A respondent could consider both outcom
       <button id="drivers-reset" type="button" class="drivers-reset">Reset factors</button>
       <label id="drivers-match-wrap" class="drivers-match" hidden>Match <select id="drivers-match"><option value="any">Any selected factor</option><option value="all">All selected factors</option></select></label>
     </div>
-    <div class="drivers-key"><span id="drivers-coverage" aria-live="polite"></span><button id="drivers-back" type="button" hidden>← All families</button></div>
+    <div class="drivers-key"><label class="drivers-family-picker">Family <select id="drivers-family-select"><option value="">All families</option></select></label><span id="drivers-coverage" aria-live="polite"></span><button id="drivers-back" type="button" hidden>← All families</button></div>
     <div class="drivers-scroll"><svg id="drivers-map" width="1000" height="660" viewBox="0 0 1000 660" role="group" aria-label="Treemap of projected occupational employment changes"></svg></div>
     <p id="drivers-hint" class="drivers-hint"></p>
     <div id="drivers-detail" class="drivers-detail" aria-live="polite" hidden></div>
     <details class="chart-notes"><summary>How to read this chart &amp; methodology</summary>
       <p>The five factor categories are the original BLS labels in Table 1.12: demand change, productivity change, capital/labor substitution, occupational substitution and sourcing change. An occupation is associated with a factor if at least one of its national or industry-specific explanations has that label. A label can appear alongside other factors. The filter defaults to matching any selected factor; multiple factors can also be required together. An industry-specific explanation does not necessarily describe the national change.</p>
       <p>The national percentage and numeric employment changes are from BLS Table 1.2 and reflect all causes combined. Neither is an estimate of the contribution of the selected factor. Table 1.12 describes changes in occupational utilization (shares), which are not equivalent to changes in the absolute number of jobs. A missing explanation is not proof of no effect.</p>
-      <p>In both modes, each occupation's area is proportional to its absolute projected percentage change, with a minimum weight of one percentage point so zero or extremely small changes remain visible. In Change magnitude mode, green indicates projected growth and red indicates projected decline relative to 2025. In Occupational families mode, colors identify occupational families instead. In both modes, white indicates no change when an explanation is available; grey diagonal hatching indicates no BLS explanation, regardless of the projected direction. The signed percentage still communicates the direction. Both modes retain all occupations in place when factors are selected, including within a family. Known nonmatching occupations fade; occupations without an explanation dim but retain their hatching. Because area is weighted by projected change, highlighted area is not the proportion of occupations; use the counts for exact shares. Select a family header in the map to zoom in, and an occupation to read its original BLS explanations.</p>
+      <p>In both modes, each occupation's area is proportional to the absolute projected change in number of jobs, with a minimum weight of 1,000 jobs so zero or extremely small changes remain visible. In Change magnitude mode, green indicates projected growth and red indicates projected decline relative to 2025. In Occupational families mode, colors identify occupational families instead. In both modes, white indicates no change when an explanation is available; grey diagonal hatching indicates no BLS explanation, regardless of the projected direction. The signed job count communicates the direction when shown; select a tile for its full details. Both modes retain all occupations in place when factors are selected, including within a family. Known nonmatching occupations fade; occupations without an explanation dim but retain their hatching. Because area is weighted by projected change, highlighted area is not the proportion of occupations; use the counts for exact shares. Select a family header in the map to zoom in, and an occupation to read its original BLS explanations.</p>
     </details>
     <p class="source">Sources: <a href="https://www.bls.gov/emp/tables/factors-affecting-occupational-utilization.htm" target="_blank" rel="noopener">BLS Table 1.12</a> · <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Table 1.2</a></p>
   </figure>
-  <div class="next-transition"><p class="transition">But beyond the forces reshaping occupations, do workers' qualifications and experience make a difference?</p></div>
+  <div class="next-transition"><p class="transition">We have looked at the forces transforming jobs. Now let’s turn to the people those jobs require.</p></div>
 </section>
 
 <section id="worker-qualifications" class="story-section" aria-labelledby="qualifications-heading">
   <h2 class="story-heading" id="qualifications-heading">Do Workers’ Qualifications and Experience Matter?</h2>
   <div class="copy">
-    <p>Beyond the forces reshaping employment, <strong>the impact of AI may differ according to the skills and qualifications a job requires.</strong> The IMF finds that college-educated workers are more exposed to AI, but may also be better positioned to benefit from it. Higher income does not necessarily mean lower exposure: AI can complement highly paid cognitive work as well as automate parts of it.</p>
-    <p>Experience may matter too. Research from the Stanford Digital Economy Lab finds that employment among younger workers in highly exposed occupations has weakened relative to their less-exposed peers, while more experienced workers have not shown a comparable gap. <strong>Does the projected employment outlook vary with the pay, education and prior experience typically associated with an occupation?</strong></p>
+    <p>The IMF finds that <strong>college-educated workers are more exposed to AI, but may also be better positioned to benefit from it.</strong> Higher pay does not necessarily mean lower exposure: AI can both assist and automate highly paid cognitive work.</p>
+    <p>Stanford researchers find weaker employment among younger workers in highly exposed occupations, without a comparable gap for older workers. <strong>Education, pay and experience may therefore tell different stories about future employment.</strong></p>
   </div>
   <p class="source">Sources: <a href="https://www.imf.org/en/publications/staff-discussion-notes/issues/2024/01/14/gen-ai-artificial-intelligence-and-the-future-of-work-542379" target="_blank" rel="noopener">IMF, 2024</a> · <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford Digital Economy Lab, 2026</a></p>
   <figure class="qual-figure" aria-labelledby="qual-chart-title">
@@ -570,13 +571,11 @@ The two questions were asked separately. A respondent could consider both outcom
       <button type="button" data-exp="5 years or more" aria-pressed="false">5 years or more</button>
     </div>
     <p id="qual-status" class="qual-status" aria-live="polite"></p>
-    <div class="qual-scroll"><div class="qual-wrap" id="qual-wrap">
+    <div class="qual-layout"><aside class="qual-family-side"><div class="qual-family-heading"><span>Occupational families</span><button id="qual-family-reset" type="button">Reset families</button></div><div id="qual-family-legend" class="qual-family-legend" role="group" aria-label="Highlight occupational family"></div></aside><div class="qual-scroll"><div class="qual-wrap" id="qual-wrap">
       <svg id="qual-chart" viewBox="0 0 1000 550" role="group" aria-label="Occupation employment change by qualifications"><g id="qual-axes" aria-hidden="true"></g><g id="qual-distribution" aria-hidden="true"></g><g id="qual-points"></g><g id="qual-trend" aria-hidden="true"></g></svg>
       <div id="qual-tooltip" class="qual-tooltip" role="tooltip" hidden></div>
     </div></div>
-    <div id="qual-size-legend" class="qual-size-legend" hidden></div>
-    <div class="qual-family-heading"><span>Highlight one or more occupational families</span><button id="qual-family-reset" type="button">Reset families</button></div>
-    <div id="qual-family-legend" class="qual-family-legend" role="group" aria-label="Highlight occupational family"></div>
+    <div id="qual-size-legend" class="qual-size-legend" hidden></div></div>
     <div id="qual-detail" class="qual-detail" aria-live="polite" hidden></div>
     <details class="chart-notes"><summary>How to read this chart &amp; methodology</summary>
       <p>Each bubble represents one detailed occupation. The vertical scale is fixed for every combination and highlight selection; the horizontal wage scale is also fixed. Pay is the median annual wage reported for 2025, not a 2035 wage forecast. When pay is selected, it determines the horizontal position; education sets one of eight discrete bubble sizes if also selected. Sizes order categories visually, but do not represent quantitative distances between qualifications. Select one or more education levels in the bubble-size legend to highlight them alongside family and experience filters; when the legend is hidden, the education selection is cleared. When education or experience is the horizontal variable, small horizontal offsets reduce overlap within categories and have no numeric meaning. Violin outlines estimate the distribution of projected percentage changes within each category with a Gaussian kernel (bandwidth 3.5 percentage points). Width represents normalized density, not the number of occupations; the same width scale is used across categories in each view. Outlines are omitted for groups with fewer than three occupations. Counts are shown above each category. When pay is on the horizontal axis, the dashed line is an unweighted least-squares linear fit, limited to the observed wage range. Both summaries use the currently highlighted occupations; they are descriptive and not causal.</p>
@@ -584,7 +583,7 @@ The two questions were asked separately. A respondent could consider both outcom
     </details>
     <p class="source">Data: <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Table 1.2</a> · <a href="https://www.bls.gov/emp/documentation/definitions.htm" target="_blank" rel="noopener">BLS definitions</a></p>
   </figure>
-  <div class="next-transition"><p class="transition">Even where employment is projected to decline, people may still find new opportunities. What happens when workers leave an occupation, or leave the labor market altogether?</p></div>
+  <div class="next-transition"><p class="transition">So far, we have considered changes in the total number of jobs. But a stable or shrinking workforce can still offer opportunities to new entrants.</p></div>
 </section>
 
 <section id="future-opportunities" class="story-section" aria-labelledby="openings-heading">
@@ -608,8 +607,8 @@ The two questions were asked separately. A respondent could consider both outcom
       </div>
     </div>
     <div class="openings-legend">
-      <span><i style="background:#BDFBFF;border-color:#94CFD5"></i>Labor force exits</span>
-      <span><i style="background:#18217A"></i>Occupational transfers</span>
+      <span><i style="background:#F8E7A8;border-color:#DBCA83"></i>Labor force exits</span>
+      <span><i style="background:#D5AA42"></i>Occupational transfers</span>
       <span><b class="opening-marker growth"></b>Openings · Growth</span>
       <span><b class="opening-marker decline"></b>Openings · Decline</span>
       <span><b class="opening-marker neutral"></b>No change</span>
@@ -620,7 +619,7 @@ The two questions were asked separately. A respondent could consider both outcom
     </details>
     <p class="source">Sources: <a href="https://www.bls.gov/emp/tables/occupational-separations-and-openings.htm" target="_blank" rel="noopener">BLS Table 1.10</a> · <a href="https://www.bls.gov/emp/factsheets/concepts.htm" target="_blank" rel="noopener">Employment Projections concepts</a></p>
   </figure>
-  <div class="next-transition"><p class="transition">So, is AI really replacing us?</p></div>
+  <div class="next-transition"><p class="transition">Taken together, these projections reveal a more nuanced future than a simple story of jobs disappearing.</p></div>
   <div class="copy openings-conclusion">
     <p>The future of work is not a simple choice between replacement and growth. <strong>Exposure to AI, changing demand, new skills and the movement of workers all shape what comes next.</strong> The projections suggest that even within the most exposed occupations, employment can expand, contract, or create opportunities through replacement of departing workers.</p>
     <p>Rather than asking only which jobs will disappear, we should also ask how existing jobs will change — and what opportunities workers will have to adapt.</p>
