@@ -3,7 +3,7 @@ export default function init(root,futureData){
 const occupations=futureData['very-high-occupations'], explanations=futureData['drivers-data'];
 const families={'11':'Management','13':'Business & Finance','15':'Computer & Mathematics','17':'Architecture & Engineering','19':'Life, Physical & Social Science','21':'Community & Social Service','23':'Legal','25':'Education & Library','27':'Arts, Design & Media','29':'Healthcare','39':'Personal Care & Service','41':'Sales','43':'Office & Administrative Support','51':'Production'};
 const factors={demand:'Demand change',productivity:'Productivity change',capital:'Capital / labor substitution',occupation:'Occupational substitution',sourcing:'Sourcing change'};
-const palette=['#D99BAA','#A1BCE7','#DCC68A','#C5B1E2','#81C4C8'];
+const palette=['#496F9E','#88713D','#755B9B','#34888B','#647C42'];
 const defaults=['43-4051','15-1254','13-1071'],byId=Object.fromEntries(occupations.map(o=>[o.soc,o]));
 let chosen=[...defaults],active=null;const colors=new Map(defaults.map((id,i)=>[id,palette[i]])),expanded=new Set();const $=id=>document.getElementById('network-'+id),chart=$('chart'),details=$('detail');
 const NS='http://www.w3.org/2000/svg';
