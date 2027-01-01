@@ -356,7 +356,7 @@ The two questions were asked separately. A respondent could consider both outcom
                     45 equally weighted countries · 2018–2025.
                 </p>
             </article></section>
-<section class="conclusion" id="future"><div class="copy"><h2>What Does This Mean for the Future of Work?</h2></div></section>
+<section class="conclusion" id="future"><div class="illustrated-copy"><div class="copy"><h2>What Does This Mean for the Future of Work?</h2></div><img class="future-door-art" src="assets/labor_market/door-question.webp" alt="Two people looking through an open doorway at a question mark." loading="lazy"></div></section>
 
                 </div>
             </div>
@@ -522,23 +522,23 @@ The two questions were asked separately. A respondent could consider both outcom
   <div class="copy">
     <p>AI is only one part of a much broader transformation of work. <strong>Projected employment changes reflect changing demand, new ways of organizing work and technological advances.</strong></p>
     <p>The BLS provides five qualitative explanations for changes in how occupations are used across industries:</p>
-    <ul class="drivers-factor-copy">
+    <div class="drivers-board-scene"><img src="assets/future_work/board-writer.webp" class="drivers-board-writer" alt="" loading="lazy"><div class="drivers-board"><ul class="drivers-factor-copy">
       <li><strong>Demand change:</strong> changes in demand for specific products or services alter how many workers are needed to supply them.</li>
       <li><strong>Productivity change:</strong> improvements in methods and workflows mean fewer workers may be needed to produce the same output.</li>
       <li><strong>Capital/labor substitution:</strong> equipment, software or AI takes over tasks previously performed by workers, or changes the balance between labor and capital.</li>
       <li><strong>Occupational substitution:</strong> responsibilities move from one occupation to another as employers reorganize how work is performed.</li>
       <li><strong>Sourcing change:</strong> employers change where work is performed, such as by bringing tasks in-house or outsourcing them to another organization.</li>
-    </ul>
+    </ul></div></div>
     <p>These factors can overlap; none is exclusive to AI.</p>
   </div>
   <figure class="drivers-figure" aria-labelledby="drivers-chart-title">
     <h3 id="drivers-chart-title">Factors Shaping the Future of Occupations</h3>
     <p class="subtitle">Projected employment changes, 2025–2035</p>
-    <div class="drivers-mode" role="group" aria-label="Treemap display">
+    <div class="drivers-mode" role="group" aria-label="Visualization display">
       <button id="drivers-filter-mode" type="button" aria-pressed="true">Change magnitude</button>
-      <button id="drivers-family-mode" type="button" aria-pressed="false">Occupational families</button>
+      <button id="drivers-family-mode" type="button" aria-pressed="false">Compare occupations</button>
     </div>
-    <div class="drivers-controls">
+    <div id="drivers-treemap-panel"><div class="drivers-controls">
       <div id="drivers-filters" class="drivers-filters" role="group" aria-label="Select factors"></div>
       <button id="drivers-reset" type="button" class="drivers-reset">Reset factors</button>
       <label id="drivers-match-wrap" class="drivers-match" hidden>Match <select id="drivers-match"><option value="any">Any selected factor</option><option value="all">All selected factors</option></select></label>
@@ -546,11 +546,19 @@ The two questions were asked separately. A respondent could consider both outcom
     <div class="drivers-key"><label class="drivers-family-picker">Family <select id="drivers-family-select"><option value="">All families</option></select></label><span id="drivers-coverage" aria-live="polite"></span><button id="drivers-back" type="button" hidden>← All families</button></div>
     <div class="drivers-scroll"><div class="drivers-tooltip" id="drivers-tooltip" role="tooltip" hidden></div><svg id="drivers-map" width="1000" height="660" viewBox="0 0 1000 660" role="group" aria-label="Treemap of projected occupational employment changes"></svg></div>
     <p id="drivers-hint" class="drivers-hint"></p>
-    <div id="drivers-detail" class="drivers-detail" aria-live="polite" hidden></div>
+    <div id="drivers-detail" class="drivers-detail" aria-live="polite" hidden></div></div>
+<div id="future-network" hidden>
+<div class="toolbar"><details class="picker" id="network-picker"><summary><span id="network-selection-label"></span></summary><div class="panel"><input type="search" id="network-search" placeholder="Search occupations…" aria-label="Search occupations"><div class="panel-top"><span id="network-count"></span><button id="network-clear" type="button">Clear</button></div><div class="groups" id="network-groups"></div></div></details><button id="network-reset" type="button">Reset selection</button></div>
+<div class="chips" id="network-chips"></div>
+<div class="chart-wrap"><svg id="network-chart" class="chart" viewBox="0 0 980 470" role="group" aria-label="Connections between selected occupations and employment drivers"></svg></div>
+<div class="legend"><span><i style="background:#DDEFE2"></i>Projected growth</span><span><i style="background:#F8DDDA"></i>Projected decline</span><span><i style="background:#e2e0da"></i>No change</span></div>
+<div id="network-detail" class="details muted" aria-live="polite">Select a connection or factor to read its BLS explanation.</div>
+<p class="note network-note">Connections indicate factors mentioned in BLS explanations, not the magnitude or direction of an individual factor's effect. Occupations with no published explanation remain visible but have no connections. <a href="https://www.bls.gov/emp/tables/factors-affecting-occupational-utilization.htm">BLS Table 1.12</a></p>
+</div>
     <details class="chart-notes"><summary>How to read this chart &amp; methodology</summary>
       <p>The five factor categories are the original BLS labels in Table 1.12: demand change, productivity change, capital/labor substitution, occupational substitution and sourcing change. An occupation is associated with a factor if at least one of its national or industry-specific explanations has that label. A label can appear alongside other factors. The filter defaults to matching any selected factor; multiple factors can also be required together. An industry-specific explanation does not necessarily describe the national change.</p>
       <p>The national percentage and numeric employment changes are from BLS Table 1.2 and reflect all causes combined. Neither is an estimate of the contribution of the selected factor. Table 1.12 describes changes in occupational utilization (shares), which are not equivalent to changes in the absolute number of jobs. A missing explanation is not proof of no effect.</p>
-      <p>In both modes, each occupation's area is proportional to the absolute projected change in number of jobs, with a minimum weight of 1,000 jobs so zero or extremely small changes remain visible. In Change magnitude mode, green indicates projected growth and red indicates projected decline relative to 2025. In Occupational families mode, colors identify occupational families instead. In both modes, white indicates no change when an explanation is available; grey diagonal hatching indicates no BLS explanation, regardless of the projected direction. The signed job count communicates the direction when shown; select a tile for its full details. Both modes retain all occupations in place when factors are selected, including within a family. Known nonmatching occupations fade; occupations without an explanation dim but retain their hatching. Because area is weighted by projected change, highlighted area is not the proportion of occupations; use the counts for exact shares. Select a family header in the map to zoom in, and an occupation to read its original BLS explanations.</p>
+      <p>In the treemap, each occupation's area is proportional to the absolute projected change in number of jobs, with a minimum weight of 1,000 jobs so zero or extremely small changes remain visible. Green indicates projected growth, red indicates projected decline, white indicates no change when an explanation is available, and grey diagonal hatching indicates no BLS explanation. The signed job count communicates direction when shown; select a tile for its full details. The treemap retains all occupations in place when factors are selected, including within a family. Known nonmatching occupations fade; occupations without an explanation dim but retain their hatching. Because area is weighted by projected change, highlighted area is not the proportion of occupations; use the counts for exact shares. Select a family header in the map to zoom in, and an occupation to read its original BLS explanations.</p><p>In the network view, select up to five occupations. A connection indicates that BLS mentions the factor in at least one occupation-specific explanation; it does not quantify the factor’s effect. The fill encodes the overall direction of projected employment and the outline and connecting lines distinguish occupations. Occupations without published explanations remain visible with no connections.</p>
     </details>
     <p class="source">Sources: <a href="https://www.bls.gov/emp/tables/factors-affecting-occupational-utilization.htm" target="_blank" rel="noopener">BLS Table 1.12</a> · <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Table 1.2</a></p>
   </figure>
@@ -631,13 +639,13 @@ The two questions were asked separately. A respondent could consider both outcom
   </figure>
 </section>
 <section id="future-conclusion" class="future-conclusion" aria-label="Conclusion">
-  <div class="future-conclusion-bridge"><p class="transition">So, after looking at our fears, today’s reality and tomorrow’s projections, what story does the evidence tell us?</p></div>
+  <div class="future-conclusion-bridge"><div class="future-conclusion-sticky"><p class="transition">So, after looking at our fears, today’s reality and tomorrow’s projections, what story does the evidence tell us?</p></div></div>
   <div class="future-conclusion-body">
     <div class="copy openings-conclusion">
       <p>The future of work is not a simple choice between replacement and growth. <strong>Exposure to AI, changing demand, new skills and the movement of workers all shape what comes next.</strong> The projections suggest that even within the most exposed occupations, employment can expand, contract, or create opportunities through replacement of departing workers.</p>
       <p>Rather than asking only which jobs will disappear, we should also ask how existing jobs will change, what new jobs AI might create — and what opportunities workers will have to adapt.</p>
       <img class="future-conclusion-art" src="assets/future_work/change.webp" alt="A person turning gears as new tools and possibilities emerge." loading="lazy">
-      <p class="future-history">During the Industrial Revolution, the arrival of machines raised fears that human labor would become obsolete. Many livelihoods were disrupted, yet new industries and occupations emerged, and existing jobs were transformed. Today, as artificial intelligence reshapes the world of work, <strong>we are standing at the threshold of another technological revolution.</strong> As economic historian Joel Mokyr reminds us:</p>
+      <p class="future-history">The Industrial Revolution sparked fears of machines replacing workers, yet new jobs emerged and existing ones changed. Today, as AI reshapes work, <strong>we are standing at the threshold of another technological revolution.</strong> As economic historian Joel Mokyr reminds us:</p>
     </div>
     <blockquote>“we are continuously creating new jobs and new tasks that nobody could have dreamed about before.”</blockquote>
     <p class="source">Joel Mokyr, economic historian · <a href="https://www.aventine.org/joel-mokyr-nobel-prize-economics-ai-steam-engine/">Aventine, 2025</a> · <a href="https://pubs.aeaweb.org/doi/10.1257/jep.29.3.31">Mokyr, Vickers &amp; Ziebarth, 2015</a></p>

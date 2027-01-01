@@ -106,7 +106,7 @@ function renderLeaf(d,k,defs){
 }
 function render(){
  const universe=zoom?byFamily[zoom]:occupations,covered=universe.filter(known).length,matched=universe.filter(matches).length;
- $('drivers-filter-mode').setAttribute('aria-pressed',String(mode==='magnitude'));$('drivers-family-mode').setAttribute('aria-pressed',String(mode==='families'));
+
  for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(chosen.has(b.dataset.factor)));
  matchWrap.hidden=chosen.size<2;back.hidden=!zoom;familySelect.value=zoom||'';
  coverage.textContent=(zoom?families[zoom][0]+' · ':'')+(chosen.size?matched+' / '+universe.length+' occupations match selected factors':covered+' / '+universe.length+' occupations have BLS explanations')+' · '+(universe.length-covered)+' without explanations';
@@ -137,8 +137,8 @@ for(const [k,name] of Object.entries(factors)){
  b.addEventListener('click',()=>{if(chosen.has(k))chosen.delete(k);else chosen.add(k);resetDetail();render()});filters.append(b);
 }
 $('drivers-reset').addEventListener('click',()=>{chosen.clear();match='any';matchEl.value='any';resetDetail();render()});
-$('drivers-filter-mode').addEventListener('click',()=>{mode='magnitude';resetDetail();render()});
-$('drivers-family-mode').addEventListener('click',()=>{mode='families';resetDetail();render()});
+
+
 matchEl.addEventListener('change',()=>{match=matchEl.value;resetDetail();render()});
 for(const k of codes)familySelect.add(new Option(families[k][0],k));
 familySelect.addEventListener('change',()=>{zoom=familySelect.value||null;resetDetail();render()});

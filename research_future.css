@@ -646,3 +646,131 @@
 #research-future-content #openings-chart{min-width:850px}
 }
 @media(prefers-reduced-motion:reduce){#research-future-content .future-reveal-ready{opacity:1!important;transition:none!important}}
+
+/* Comparison network shares the existing Georgia/cream chapter aesthetic. */
+#research-future-content #future-network *{box-sizing:border-box}
+#research-future-content #future-network button,#research-future-content #future-network input{font:inherit;color:inherit}
+#research-future-content #future-network button{cursor:pointer;background:transparent;border:1px solid #d8cdbb;border-radius:4px;padding:7px 12px}
+#research-future-content #future-network button:hover,#research-future-content #future-network button:focus-visible,#research-future-content #future-network summary:focus-visible{outline:2px solid #52776b;outline-offset:2px}
+#research-future-content #future-network button:disabled{opacity:.4;cursor:default}
+#research-future-content #future-network .toolbar{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 12px;flex-wrap:wrap;font-size:14px}
+#research-future-content #future-network .picker{position:relative;text-align:left}
+#research-future-content #future-network .picker>summary{list-style:none;padding:7px 14px;border:1px solid #d8cdbb;border-radius:4px;cursor:pointer;min-width:215px;display:flex;justify-content:space-between;gap:12px}
+#research-future-content #future-network .picker>summary:after{content:"▾";color:#52776b}
+#research-future-content #future-network .panel{position:absolute;z-index:5;left:0;top:calc(100% + 5px);width:min(420px,86vw);background:#fdfaf4;box-shadow:0 8px 26px #252a211f;border:1px solid #d8cdbb;padding:12px;border-radius:6px}
+#research-future-content #future-network .panel input[type=search]{width:100%;padding:8px 10px;border:1px solid #d8cdbb;background:transparent;border-radius:4px}
+#research-future-content #future-network .groups{max-height:300px;overflow:auto;margin-top:8px}
+#research-future-content #future-network .group{margin:4px 0}
+#research-future-content #future-network .group summary{padding:7px 4px;cursor:pointer;font-weight:bold;font-size:13px}
+#research-future-content #future-network .groups label{display:flex;align-items:center;gap:8px;padding:5px 8px;font-size:13px}
+#research-future-content #future-network .groups input{accent-color:#52776b}
+#research-future-content #future-network .groups label:has(input:checked){background:#e8f0e2}
+#research-future-content #future-network .groups label:has(input:disabled){opacity:.5}
+#research-future-content #future-network .panel-top{display:flex;justify-content:space-between;align-items:center;margin-top:7px;color:#686e65;font-size:12px}
+#research-future-content #future-network .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 8px}
+#research-future-content #future-network .chip{font-size:12px;border:1px solid #c8c0b4;padding:4px 7px;border-radius:4px;display:inline-flex;gap:6px;align-items:center}
+#research-future-content #future-network .chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+#research-future-content #future-network .chip button{border:0;padding:0 2px;color:#656b63;font-size:15px;line-height:1;cursor:pointer}
+#research-future-content #future-network .chart-wrap{width:100%;margin:auto;position:relative;overflow-x:auto}
+#research-future-content #future-network .chart{width:100%;max-height:min(480px,65vh);display:block;text-anchor:middle;overflow:visible;min-width:595px}
+#research-future-content #future-network .chart text{font-family:Georgia,"Times New Roman",serif;pointer-events:none;fill:#282e28}
+#research-future-content #future-network .link{transition:opacity .15s,stroke-width .15s;fill:none;stroke-width:3.3;stroke-opacity:.9;stroke-linecap:round}
+#research-future-content #future-network .edge-target{cursor:pointer;stroke:transparent;stroke-width:15;fill:none}
+#research-future-content #future-network .node,#research-future-content #future-network .factor{cursor:pointer}
+#research-future-content #future-network .node:focus,#research-future-content #future-network .factor:focus{outline:none}
+#research-future-content #future-network .node:focus rect,#research-future-content #future-network .factor:focus rect{stroke-width:3.8}
+#research-future-content #future-network .dim{opacity:.15}
+#research-future-content #future-network .highlight{stroke-width:4.7;stroke-opacity:1}
+#research-future-content #future-network .legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:#626960;font-size:12px;margin:8px auto 15px}
+#research-future-content #future-network .legend span{display:inline-flex;align-items:center;gap:6px}
+#research-future-content #future-network .legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+#research-future-content #future-network .details{max-width:850px;margin:10px auto 0;padding:13px 15px;border-top:1px solid #ded5c7;text-align:left;font-size:14px;line-height:1.55}
+#research-future-content #future-network .details h3{margin:0 0 7px;color:#356b60;font-size:18px}
+#research-future-content #future-network .details p{margin:6px 0}
+#research-future-content #future-network .details .industry{font-weight:bold;font-size:12px;color:#626960;margin-top:12px}
+#research-future-content #future-network .muted{color:#626960;font-size:12px;line-height:1.4}
+#research-future-content #future-network .note{font-size:11px;color:#626960;max-width:760px;margin:12px auto;text-align:center}
+#research-future-content #future-network .note a{color:inherit}
+#research-future-content #future-network .empty{font-size:16px;color:#626960}
+#research-future-content #future-network .chart .node-label{font-size:16px;font-weight:bold}
+#research-future-content #future-network .chart .change{font-size:16px;font-weight:bold}
+#research-future-content #future-network .chart .factor-title{font-size:16px;font-weight:bold}
+#research-future-content #future-network .chart .no-note{font-size:11px;fill:#676c65}
+#research-future-content #future-network .chart .decline-text{fill:#953f43}
+#research-future-content #future-network .chart .growth-text{fill:#31694b}
+#research-future-content #future-network .chart .neutral-text{fill:#666d65}
+#research-future-content #future-network .chart .factor rect{fill:#f1ece2;stroke:#d9cfbb;stroke-width:1}
+#research-future-content #future-network .chart .factor:hover rect{fill:#e9e4d7}
+#research-future-content #future-network .chart .factor.unused{opacity:.44}
+@media(max-width:650px){#research-future-content #future-network .chart{max-height:none;min-width:630px}
+#research-future-content #future-network .legend{gap:9px}
+#research-future-content #future-network .panel{left:50%;transform:translateX(-50%)}}#research-future-content #future-network{max-width:1050px;margin:auto;text-align:center}
+#research-future-content #future-network .chart{display:block;width:100%;height:auto;max-height: min(520px,70vh);min-width:0}
+#research-future-content #future-network .chart-wrap{padding:0}
+#research-future-content #future-network .panel{font-family:Georgia,serif;text-align:left}
+#research-future-content #future-network .details{background:transparent}
+#research-future-content #future-network .chart .factor-title{font-size:16px}
+#research-future-content #future-network .chart .node-label{font-size:16px}
+#research-future-content #future-network .chart .link{stroke-width:3.3}
+#research-future-content #future-network .chart .link.highlight{stroke-width:4.7}
+#research-future-content #future-network .legend{display:flex;justify-content:center;gap:20px;margin:6px auto 12px}
+#research-future-content #future-network .legend span{display:inline-flex}
+#research-future-content #future-network .legend i{width:13px;height:13px}
+#research-future-content #future-network .note{font-size:11px}
+#research-future-content #future-network .chips{font-size:12px}
+#research-future-content #future-network .chip button{border:0}
+#research-future-content #future-network .picker>summary{font-size:13px}
+#research-future-content #future-network .chart .node:focus rect,#research-future-content #future-network .chart .factor:focus rect{stroke-width:4}
+
+/* Looser historical chart; maintain original type and bar height. */
+@media(min-width:851px){
+#research-future-content .scenario-row{min-height:40px;margin:0 0 4px;padding:3px 6px}
+#research-future-content .scenario-name{font-size:14px;line-height:1.26}
+#research-future-content .scenario-name small.scenario-counts{display:block;margin-left:0;margin-top:3px;font-size:10.5px}
+#research-future-content .scenario-name small{font-size:11px;margin-top:3px}
+#research-future-content .scenario-plot{height:30px}
+#research-future-content .scenario-gap-label{font-size:12px}
+#research-future-content .scenario-toolbar,#research-future-content .scenario-key,#research-future-content .scenario-nav{margin-bottom:8px}
+}
+
+/* Board illustration with a readable, HTML-based explanation. */
+#research-future-content .drivers-board-scene{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);align-items:end;gap:0;max-width:860px;margin:22px auto 16px}
+#research-future-content .drivers-board-writer{width:100%;max-height:380px;object-fit:contain;object-position:bottom right;mix-blend-mode:multiply;position:relative;z-index:1;align-self:end;margin-bottom:0}
+#research-future-content .drivers-board{background:#203d39;color:#faf3e6;border:6px solid #cdbfa3;border-radius:4px;padding:18px 22px;box-shadow:0 3px 0 #b6a58d;text-align:left}
+#research-future-content .drivers-board .drivers-factor-copy{margin:0;max-width:none;text-align:left}
+#research-future-content .drivers-board .drivers-factor-copy li{color:#faf3e6;font-size:clamp(13px,1.3vw,16px);line-height:1.55;margin:9px 0}
+#research-future-content .drivers-board strong{color:#fff7e8}
+#research-future-content .drivers-board .drivers-factor-copy li+li{border-top:1px solid #ffffff24;padding-top:8px}
+
+/* Use the full available viewport width and height for the last chart. */
+@media(min-width:851px){
+#research-future-content .openings-figure{width:min(1550px,calc(100vw - 42px));max-width:none;position:relative;left:50%;margin-left:0;margin-right:0;transform:translateX(-50%)}
+#research-future-content #openings-chart{max-height:calc(100vh - 100px);width:100%;height:auto;display:block}
+#research-future-content .openings-label{font-size:12px}
+#research-future-content .openings-change,#research-future-content .openings-rate{font-size:13px}
+#research-future-content .openings-tick,#research-future-content .openings-axis-label{font-size:14px}
+}
+
+/* Slower crossfades at chapter opening and finale. */
+#research-future-content .future-opening-story.future-motion{height:220vh}
+#research-future-content .future-conclusion-bridge{min-height:85vh;display:block}
+#research-future-content .future-conclusion-sticky{min-height:85vh;display:grid;place-items:center}
+#research-future-content .future-conclusion-bridge.future-motion{height:220vh}
+#research-future-content .future-motion .future-conclusion-sticky{position:sticky;top:82px;height:calc(100vh - 100px);min-height:0}
+#research-future-content .future-motion .future-conclusion-sticky .transition{opacity:0}
+#research-future-content .future-conclusion-body{width:100vw;max-width:none;min-height:95vh;background:linear-gradient(180deg,var(--paper),#e8f0e2);padding-inline:max(24px,calc((100vw - 1050px)/2))}
+#research-future-content .future-conclusion-body .copy,#research-future-content .future-conclusion-body .future-history{font-size:clamp(17px,1.8vw,23px)}
+#research-future-content .future-conclusion-body .copy{max-width:870px;line-height:1.72}
+#research-future-content .future-conclusion-body .copy p{margin-bottom:20px}
+@media(max-width:850px){
+#research-future-content #future-network .chart{min-width:610px;max-height:none}
+#research-future-content .drivers-board-scene{grid-template-columns:minmax(45px,95px) minmax(0,1fr)}
+#research-future-content .drivers-board{padding:12px;border-width:4px}
+#research-future-content .drivers-board .drivers-factor-copy li{font-size:13px}
+#research-future-content .future-conclusion-sticky{min-height:65vh}
+#research-future-content .future-conclusion-body{width:100vw}
+}
+#research-future-content .future-conclusion-body{box-sizing:border-box}
+#research-future-content .future-conclusion-body .copy p,#research-future-content .future-conclusion-body .copy p.future-history{font-size:clamp(17px,1.8vw,23px)}
+#research-future-content #future-network:not([hidden]){display:block}
+#research-future-content :is(#future-network,#drivers-treemap-panel)[hidden]{display:none!important}

@@ -1994,3 +1994,22 @@
 .labor-market{width:100%;margin:0 auto;border:0;box-shadow:none;}
 .labor-market .labor-market-flow{display:block;width:100%;}
 .labor-market :is(.story,.conclusion){box-shadow:none;}
+
+/* Match illustration backgrounds to the surrounding paper; continue the final
+   dark panel through chapter navigation and the site footer. */
+.research-shell #part-2-reality .labor-market{--paper:var(--research-paper,#fdfaf4);}
+.research-shell #part-2-reality .labor-market .art{background-color:transparent!important;mix-blend-mode:multiply;}
+.research-shell #part-2-reality .labor-market .illustrated-copy{background:transparent;}
+.research-shell #part-2-reality .labor-market .illustrated-copy img:not(.future-door-art){mix-blend-mode:multiply;background:transparent;}
+.research-shell #part-2-reality .labor-market .geo-watermark{background:var(--paper);}
+.research-shell #part-2-reality .labor-market .geo-watermark::before{mix-blend-mode:multiply;}
+.research-shell #part-2-reality .labor-market #future{padding-top:48px;padding-bottom:38px;background:#203d39!important;color:#f4e8d4;}
+.research-shell #part-2-reality .labor-market #future .illustrated-copy{max-width:1180px;margin:0 auto;align-items:center;}
+.research-shell #part-2-reality .labor-market #future .copy h2{color:#f4e8d4;font-size:clamp(34px,4.2vw,56px);}
+.research-shell #part-2-reality .future-door-art{display:block;width:min(100%,390px);height:auto;object-fit:contain;mix-blend-mode:normal;justify-self:center;align-self:center;}
+.research-shell #part-2-reality > .research-chapter-end{box-sizing:border-box;width:100%;margin:0;padding:24px max(var(--research-gutter,24px),calc((100vw - var(--research-content,1200px))/2)) 48px;background:#203d39;border-top:1px solid #f4e8d433;color:#f4e8d4;}
+.research-shell #part-2-reality .research-chapter-end :is(.research-chapter-next,.research-next-copy small,.research-next-copy strong,.research-next-arrow){color:#f4e8d4;}
+.research-shell #part-2-reality .research-chapter-end .research-next-arrow{border-color:#f4e8d4;}
+.research-shell #part-2-reality .research-chapter-next:hover .research-next-arrow{background:#f4e8d4;color:#203d39;}
+.research-shell:has(#part-2-reality:not([hidden])) > .research-footer{background:#203d39;color:#f4e8d4;border-top-color:#f4e8d433;}
+@media(max-width:850px){.research-shell #part-2-reality .future-door-art{width:min(75%,300px);}}
