@@ -1,0 +1,648 @@
+/* Local resets keep shared page styles out of the three illustrations. */
+.anthropic-story :where(header, footer, section, article, h3, h4, h5, p, nav, figure, table, th, td, button, select, details, summary, ol, li, blockquote) {
+    all: revert;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+.anthropic-story [hidden] { display: none !important; }
+#aei-error { text-align: center; }
+
+
+/* usage */
+#aei-usage * { box-sizing:border-box }
+#aei-usage { margin:0; background:#fdfaf4; color:#202f39; font:18px/1.6 Georgia,serif }
+#aei-usage .aei-body { max-width:980px; margin:auto; padding:6vh 5vw 9vh }
+#aei-usage header,
+#aei-usage .pair,
+#aei-usage ol,
+#aei-usage .split { display:flex; align-items:center }
+#aei-usage header div { flex:1 }
+#aei-usage h3,
+#aei-usage h4,
+#aei-usage p { margin:0 0 16px }
+#aei-usage h3 { font-size:clamp(35px,5vw,62px); line-height:1.04; letter-spacing:-.04em }
+#aei-usage small { font-size:13px; letter-spacing:.13em }
+#aei-usage blockquote { margin:16px 0; font-size:23px; font-style:italic }
+#aei-usage svg { width:34%; stroke:#263844; stroke-width:2.6; fill:none; stroke-linecap:round; stroke-linejoin:round }
+#aei-usage ol { list-style:none; padding:20px 0; border-block:1px solid #e4d8c5; justify-content:space-between; font-size:16px; text-align:center }
+#aei-usage li { flex:1 }
+#aei-usage li svg { display:block; width:45px; margin:0 auto 6px }
+#aei-usage li:nth-child(2) { color:#864624; font-weight:bold }
+#aei-usage li:nth-child(2) svg { stroke:currentColor }
+#aei-usage section { margin:36px 0; text-align:center }
+#aei-usage .pair { align-items:stretch; text-align:left; gap:32px }
+#aei-usage .pair article { flex:1; border-top:3px solid; padding:15px 0; color:#864624 }
+#aei-usage article+article { color:#356b60!important }
+#aei-usage article p { color:#202f39 }
+#aei-usage h4 { line-height:1.2; font-size:30px }
+#aei-usage .split { color:white; font-weight:bold; font-size:22px }
+#aei-usage .split div { padding:14px 0; background:#864624 }
+#aei-usage .split div+div { background:#356b60 }
+#aei-usage footer { text-align:center; font-style:italic; font-size:25px }
+#aei-usage aside { font-size:14px; margin:10px 0; color:#626960 }
+@media(max-width:680px) {
+#aei-usage header,
+#aei-usage .pair { display:block }
+#aei-usage header svg { display:block; width:60%; margin:auto }
+#aei-usage ol { font-size:13px }
+#aei-usage li svg { width:32px }
+#aei-usage .split { font-size:16px }
+#aei-usage .aei-body { padding:30px 5% }
+#aei-usage { font-size:17px }
+ }
+#aei-usage button { font:inherit; color:inherit; cursor:pointer; border:none; background:none; padding:0 }
+#aei-usage button:focus-visible { outline:3px solid #222; outline-offset:3px; z-index:3 }
+#aei-usage figure { margin:30px 0 }
+#aei-usage .axis,
+#aei-usage .mainbar,
+#aei-usage .strip { display:flex }
+#aei-usage .axis { justify-content:space-between; font-size:15px; border-bottom:1px solid #8a8b80; margin-bottom:8px }
+#aei-usage .mainbar { color:white; line-height:1.35 }
+#aei-usage .mainbar div { padding:14px 0; background:#864624; width:var(--aei-rate, 48.62%) }
+#aei-usage .mainbar div+div { background:#356b60; width:51.38% }
+#aei-usage .mainbar strong { display:block; font-size:30px }
+#aei-usage .link { height:13px; border-inline:1px solid #888; background:linear-gradient(to right,transparent 48.5%,#777 48.5% 48.7%,transparent 48.7%) }
+#aei-usage .strip button { background:var(--tone); height:52px; color:white; font-weight:bold; box-shadow:inset -1px 0 #fdfaf4; position:relative }
+#aei-usage .strip button:nth-child(2),
+#aei-usage .strip button:nth-child(n+4) { color:#14282a }
+#aei-usage .strip button.active { outline:3px solid #172e35; outline-offset:2px; z-index:2 }
+#aei-usage .example { display:grid; grid-template-columns:30px 175px 1fr; align-items:center; text-align:left; width:100%; gap:12px; padding:13px 10px; border-top:1px solid #e4d8c5; line-height:1.4; font-size:16px }
+#aei-usage .example.active { background:#fdfaf4; box-shadow:inset 4px 0 var(--tone) }
+#aei-usage .example em { display:block; color:#465557; margin-top:3px }
+#aei-usage .num { background:var(--tone); border-radius:50%; text-align:center; line-height:30px; color:white }
+#aei-usage .example:nth-child(2) .num,
+#aei-usage .example:nth-child(n+4) .num { color:#132723 }
+#aei-usage .example b span { display:block; font-weight:400 }
+#aei-usage .hint { font-size:15px; margin:12px 0 18px }
+#aei-usage .examples { border-bottom:1px solid #e4d8c5 }
+#aei-usage footer { border-top:1px solid #e4d8c5; padding-top:22px }
+@media(max-width:680px) {
+#aei-usage .mainbar { font-size:15px }
+#aei-usage .mainbar strong { font-size:23px }
+#aei-usage .example { grid-template-columns:30px 1fr; gap:6px 12px }
+#aei-usage .example b span { float:right }
+#aei-usage .example>span:last-child { grid-column:2 }
+#aei-usage .strip button { font-size:13px }
+#aei-usage .pair article { padding-bottom:0 }
+#aei-usage .strip button:last-child { font-size:11px }
+#aei-usage h3 { font-size:36px }
+ }
+#aei-usage { display:block; background:#fdfaf4; color:#262923 }
+#aei-usage .aei-body { max-width:1060px; margin:auto; padding-block:44px }
+#aei-usage #aei-chart { scroll-margin-top:84px }
+#aei-usage #aei-map { scroll-margin-top:80px }
+#aei-usage .prompt { padding-left:16px; border-left:3px solid #356b60 }
+#aei-usage h3 { font-size:clamp(34px,5vw,58px) }
+@media(max-width:680px) {
+#aei-usage .aei-body { padding-block:30px }
+ }
+#aei-usage { font:17px/1.8 Georgia,"Times New Roman",serif; color:var(--research-ink); background:var(--research-paper) }
+#aei-usage .aei-body { width:min(1200px,calc(100% - 2 * var(--research-gutter))); margin:auto; padding:52px 0 0 }
+#aei-usage h3 { font-size:clamp(34px,4.2vw,50px); line-height:1.14; letter-spacing:-.035em; margin:0 0 22px }
+#aei-usage h4 { font-size:clamp(23px,2.45vw,30px); line-height:1.23 }
+#aei-usage header>small,
+#aei-usage .kicker,
+#aei-usage header div>small { display:none }
+#aei-usage header p,
+#aei-usage .intro p { font-size:17px; line-height:1.8; max-width:820px }
+#aei-usage .intro .lead,
+#aei-usage blockquote,
+#aei-usage .prompt { font-size:clamp(22px,2.4vw,27px); line-height:1.45 }
+#aei-usage blockquote,
+#aei-usage .prompt { font-style:italic; color:var(--research-accent) }
+#aei-usage aside,
+#aei-usage .note,
+#aei-usage details p,
+#aei-usage #aei-status { font-size:12px; line-height:1.55; color:#666c65 }
+#aei-usage button,
+#aei-usage select,
+#aei-usage .tools,
+#aei-usage .legend,
+#aei-usage .path,
+#aei-usage .tip,
+#aei-usage .grid,
+#aei-usage .axis,
+#aei-usage .bar span,
+#aei-usage summary,
+#aei-usage .hint,
+#aei-usage #aei-detail,
+#aei-usage .example,
+#aei-usage table { font-family:Georgia,"Times New Roman",serif; font-size:13px }
+#aei-usage button,
+#aei-usage select { line-height:1.4 }
+#aei-usage button:focus-visible,
+#aei-usage select:focus-visible,
+#aei-usage summary:focus-visible { outline-color:#356b60 }
+#aei-usage .grid { padding-block:11px }
+#aei-usage .example { font-size:15px }
+#aei-usage .bar { height:36px }
+#aei-usage .example.active,
+#aei-usage button.grid:hover,
+#aei-usage select:hover,
+#aei-usage .tools button:hover { background:#e9eee4 }
+#aei-usage #aei-chart>p:first-of-type,
+#aei-usage figcaption,
+#aei-usage .insight { font-size:15px; line-height:1.6 }
+#aei-usage #aei-chart,
+#aei-usage .examples,
+#aei-usage .pair { margin-top:24px }
+#aei-usage #aei-chart { scroll-margin-top:88px }
+#aei-usage #aei-chart nav button,
+#aei-usage nav button { font-size:14px }
+@media(max-width:720px) {
+#aei-usage .aei-body { padding-top:32px }
+#aei-usage,
+#aei-usage header p,
+#aei-usage .intro p { font-size:16px }
+#aei-usage .axis,
+#aei-usage .bar span { font-size:12px }
+#aei-usage .example { font-size:14px }
+#aei-usage nav button { font-size:13px }
+#aei-usage .grid { padding-inline:0 }
+#aei-usage .tools { gap:10px }
+#aei-usage button,
+#aei-usage select { min-height:36px }
+#aei-usage .tile { min-height:0 }
+#aei-usage .pair b { font-size:17px }
+ }
+#aei-usage footer { font:italic clamp(23px,3vw,34px)/1.45 Georgia,serif; text-align:center; border:0; margin:48px auto 0; max-width:865px; padding:0 }
+#aei-usage footer:before { content:""; display:block; width:clamp(100px,24vw,260px); height:4px; background:var(--research-rule); border-radius:4px; margin:0 auto 26px }
+#aei-usage header h3 { font-size:clamp(44px,6vw,82px); line-height:1.06 }
+#aei-usage header svg { width:38% }
+@media(max-width:680px) {
+#aei-usage header svg { width:60% }
+#aei-usage header h3 { font-size:clamp(35px,10vw,54px) }
+ }
+#aei-usage .strip { margin-bottom:52px }
+#aei-usage .strip button,
+#aei-usage .strip button:last-child { min-width:0; height:68px; font: bold 13px/1.2 Georgia,serif }
+#aei-usage .direct { display:block }
+#aei-usage .direct b { display:block; margin-top:4px; font-size:14px }
+#aei-usage .strip button:last-child .direct { position:absolute; top:calc(100% + 15px); right:0; color:#203d39; white-space:nowrap }
+#aei-usage .strip button:last-child .direct b { display:inline; margin-left:6px }
+#aei-usage .strip button:last-child:after { content:''; position:absolute; left:50%; top:100%; height:13px; border-left:1px solid #356b60 }
+#aei-usage .example .num { width:13px; height:13px; justify-self:center }
+#aei-usage .example { grid-template-columns:24px 165px 1fr }
+@media(max-width:720px) {
+#aei-usage .example { grid-template-columns:20px 1fr }
+#aei-usage .strip button,
+#aei-usage .strip button:last-child { height:64px; font-size:12px }
+#aei-usage .direct { writing-mode:horizontal-tb; white-space:normal; line-height:1.2 }
+#aei-usage .direct b { font-size:12px }
+#aei-usage .strip button:last-child .direct { font-size:12px }
+ }
+@media(max-width:495px) {
+#aei-usage .strip button:nth-child(2) .direct { position:absolute; top:calc(100% + 15px); left:50%; transform:translateX(-50%); white-space:nowrap; color:#262923 }
+#aei-usage .strip button:nth-child(2):after { content:''; position:absolute; left:50%; top:100%; height:13px; border-left:1px solid #864624 }
+#aei-usage .strip { margin-bottom:62px }
+#aei-usage .strip button:last-child .direct b { display:block; margin:4px 0 }
+#aei-usage .strip button:nth-child(4) { font-size:11px }
+ }
+@media (max-width: 375px) {
+    /* Fit Learning inside its proportional segment without changing the bar widths. */
+    #aei-usage .strip button:nth-child(4) .direct {
+        font-weight: normal;
+        letter-spacing: -0.2px;
+    }
+}
+
+/* activities */
+#aei-activities * { box-sizing:border-box }
+#aei-activities { margin:0; color:#203d39; background:#fdfaf4; font:18px/1.65 Georgia,serif }
+#aei-activities .aei-body { max-width:1120px; padding:48px 5% 72px; margin:auto }
+#aei-activities h3,
+#aei-activities h4,
+#aei-activities p { margin:0 0 16px }
+#aei-activities h3 { font-size:clamp(38px,5vw,62px); line-height:1.04; letter-spacing:-.035em; max-width:800px }
+#aei-activities h4 { font-size:29px; line-height:1.2 }
+#aei-activities .kicker,
+#aei-activities small { font-size:13px; letter-spacing:.1em; text-transform:uppercase }
+#aei-activities .kicker { color:#356b60; font-weight:bold; margin:0 0 18px }
+#aei-activities .intro { max-width:810px }
+#aei-activities .lead { font-size:22px }
+#aei-activities details { border-block:1px solid #e4d8c5; margin:22px 0 40px; padding:12px 0 }
+#aei-activities summary { cursor:pointer; color:#356b60 }
+#aei-activities .levels { display:flex; gap:15px; margin-top:12px }
+#aei-activities .levels div { flex:1; padding-left:14px; border-left:3px solid #aebdb4; font-size:16px }
+#aei-activities .levels b { display:block }
+#aei-activities button,
+#aei-activities select { font:inherit; color:inherit; cursor:pointer; background:transparent; border:1px solid #938f83; border-radius:4px; padding:6px 12px }
+#aei-activities button:hover,
+#aei-activities select:hover { background:#eee9dd }
+#aei-activities button:focus-visible,
+#aei-activities select:focus-visible,
+#aei-activities summary:focus-visible { outline:3px solid #876111; outline-offset:3px }
+#aei-activities .tools,
+#aei-activities .legend,
+#aei-activities .path { display:flex; gap:12px; flex-wrap:wrap; align-items:center; font-size:16px; margin:14px 0 }
+#aei-activities .tools { justify-content:space-between }
+#aei-activities .path { border-top:1px solid #e4d8c5; padding-top:14px; color:#356b60 }
+#aei-activities .legend { gap:20px }
+#aei-activities .legend i { display:inline-block; width:12px; height:12px; margin-right:6px; background:#864624 }
+#aei-activities .legend span+span i { background:#356b60 }
+#aei-activities .grid { width:100%; display:grid; grid-template-columns:26% minmax(0,1fr) 12%; align-items:center; gap:12px; text-align:left; padding:10px 6px; border:0; border-bottom:1px solid #e4d8c5; border-radius:0; font-size:16px; line-height:1.3 }
+#aei-activities .label { overflow-wrap:anywhere }
+#aei-activities button.grid .label:after { content:' ›'; color:#356b60; font-weight:bold }
+#aei-activities .axis { font-size:14px; color:#566368 }
+#aei-activities .scale,
+#aei-activities .bar { display:flex; justify-content:space-between; position:relative }
+#aei-activities .bar { height:34px; background:#e4e0d6 }
+#aei-activities .bar:after { content:''; position:absolute; left:var(--reference); top:-3px; bottom:-3px; border-left:2px dashed white; filter:drop-shadow(0 0 1px #18252b); pointer-events:none }
+#aei-activities .bar span { display:grid; place-items:center; color:white; font-size:15px; background:#864624 }
+#aei-activities .bar span+span { background:#356b60 }
+#aei-activities .usage { text-align:right; font-variant-numeric:tabular-nums }
+#aei-activities .missing { text-align:center; background:#e7e2d7; padding:6px }
+#aei-activities .note { font-size:15px; color:#626960; margin-top:12px }
+#aei-activities #aei-detail { padding:10px 0; color:#356b60; font-size:16px; min-height:54px }
+#aei-activities .insight { margin:36px 0 24px; border-left:3px solid #356b60; padding-left:18px; font-size:20px }
+#aei-activities footer { font-size:clamp(24px,3vw,34px); line-height:1.25; font-style:italic }
+#aei-activities #aei-chart { scroll-margin:15px }
+@media(max-width:720px) {
+#aei-activities .aei-body { padding:28px 5% }
+#aei-activities .levels { display:grid }
+#aei-activities .grid { grid-template-columns:1fr auto; gap:6px }
+#aei-activities .scale,
+#aei-activities .bar,
+#aei-activities .missing { grid-row:2; grid-column:1/-1 }
+#aei-activities .usage { grid-column:2; grid-row:1 }
+#aei-activities .legend { gap:10px; font-size:15px }
+#aei-activities .bar span { font-size:13px }
+#aei-activities .lead { font-size:19px }
+ }
+#aei-activities #aei-chart { --reference:var(--aei-rate, 48.62%) }
+#aei-activities .scale { height:46px; align-items:end }
+#aei-activities .reference { position:absolute; left:var(--reference); bottom:0; transform:translateX(-50%); white-space:nowrap; text-align:center; line-height:1.35; color:#203d39 }
+#aei-activities .reference b { font-size:16px }
+#aei-activities .reference:after { content:''; position:absolute; left:50%; top:100%; height:18px; border-left:2px dashed #35454a }
+#aei-activities #aei-rows .grid { position:relative }
+#aei-activities .tip { display:none; position:absolute; bottom:calc(100% - 3px); left:6%; width:88%; max-width:640px; z-index:5; padding:10px 14px; background:#203d39; color:white; font:15px/1.45 Georgia,serif; text-align:left; border-radius:4px; pointer-events:none }
+#aei-activities #aei-rows .grid:is(:hover,:focus):not(.dismissed) .tip { display:block }
+@media(max-width:720px) {
+#aei-activities .reference:after { height:32px }
+#aei-activities .reference { font-size:13px }
+ }
+#aei-activities { display:block; background:#fdfaf4; color:#262923 }
+#aei-activities .aei-body { max-width:1060px; margin:auto; padding-block:44px }
+#aei-activities #aei-chart { scroll-margin-top:84px }
+#aei-activities #aei-map { scroll-margin-top:80px }
+#aei-activities .prompt { padding-left:16px; border-left:3px solid #356b60 }
+#aei-activities h3 { font-size:clamp(34px,5vw,58px) }
+@media(max-width:680px) {
+#aei-activities .aei-body { padding-block:30px }
+ }
+#aei-activities { font:17px/1.8 Georgia,"Times New Roman",serif; color:var(--research-ink); background:var(--research-paper) }
+#aei-activities .aei-body { width:min(1200px,calc(100% - 2 * var(--research-gutter))); margin:auto; padding:52px 0 0 }
+#aei-activities h3 { font-size:clamp(34px,4.2vw,50px); line-height:1.14; letter-spacing:-.035em; margin:0 0 22px }
+#aei-activities h4 { font-size:clamp(23px,2.45vw,30px); line-height:1.23 }
+#aei-activities header>small,
+#aei-activities .kicker,
+#aei-activities header div>small { display:none }
+#aei-activities header p,
+#aei-activities .intro p { font-size:17px; line-height:1.8; max-width:820px }
+#aei-activities .intro .lead,
+#aei-activities blockquote,
+#aei-activities .prompt { font-size:clamp(22px,2.4vw,27px); line-height:1.45 }
+#aei-activities blockquote,
+#aei-activities .prompt { font-style:italic; color:var(--research-accent) }
+#aei-activities aside,
+#aei-activities .note,
+#aei-activities details p,
+#aei-activities #aei-status { font-size:12px; line-height:1.55; color:#666c65 }
+#aei-activities button,
+#aei-activities select,
+#aei-activities .tools,
+#aei-activities .legend,
+#aei-activities .path,
+#aei-activities .tip,
+#aei-activities .grid,
+#aei-activities .axis,
+#aei-activities .bar span,
+#aei-activities summary,
+#aei-activities .hint,
+#aei-activities #aei-detail,
+#aei-activities .example,
+#aei-activities table { font-family:Georgia,"Times New Roman",serif; font-size:13px }
+#aei-activities button,
+#aei-activities select { line-height:1.4 }
+#aei-activities button:focus-visible,
+#aei-activities select:focus-visible,
+#aei-activities summary:focus-visible { outline-color:#356b60 }
+#aei-activities .grid { padding-block:11px }
+#aei-activities .example { font-size:15px }
+#aei-activities .bar { height:36px }
+#aei-activities .example.active,
+#aei-activities button.grid:hover,
+#aei-activities select:hover,
+#aei-activities .tools button:hover { background:#e9eee4 }
+#aei-activities #aei-chart>p:first-of-type,
+#aei-activities figcaption,
+#aei-activities .insight { font-size:15px; line-height:1.6 }
+#aei-activities #aei-chart,
+#aei-activities .examples,
+#aei-activities .pair { margin-top:24px }
+#aei-activities #aei-chart { scroll-margin-top:88px }
+#aei-activities #aei-chart nav button,
+#aei-activities nav button { font-size:14px }
+@media(max-width:720px) {
+#aei-activities .aei-body { padding-top:32px }
+#aei-activities,
+#aei-activities header p,
+#aei-activities .intro p { font-size:16px }
+#aei-activities .axis,
+#aei-activities .bar span { font-size:12px }
+#aei-activities .example { font-size:14px }
+#aei-activities nav button { font-size:13px }
+#aei-activities .grid { padding-inline:0 }
+#aei-activities .tools { gap:10px }
+#aei-activities button,
+#aei-activities select { min-height:36px }
+#aei-activities .tile { min-height:0 }
+#aei-activities .pair b { font-size:17px }
+ }
+#aei-activities footer { font:italic clamp(23px,3vw,34px)/1.45 Georgia,serif; text-align:center; border:0; margin:48px auto 0; max-width:865px; padding:0 }
+#aei-activities footer:before { content:""; display:block; width:clamp(100px,24vw,260px); height:4px; background:var(--research-rule); border-radius:4px; margin:0 auto 26px }
+#aei-activities .levels { gap:26px; margin:20px 0 }
+#aei-activities .levels div { position:relative; line-height:1.55 }
+#aei-activities .levels b { margin:5px 0 }
+#aei-activities .levels div+div:before { content:'→'; position:absolute; left:-24px; top:38%; color:#356b60 }
+#aei-activities details .levels+p,
+#aei-activities details summary+p { font-size:16px; color:#262923 }
+@media(max-width:720px) {
+#aei-activities .levels div+div:before { content:'↓'; left:13px; top:-26px }
+ }
+#aei-activities #aei-within { margin:54px auto 0 }
+#aei-activities #aei-within h4 { font-size:clamp(30px,4vw,44px) }
+#aei-activities #aei-within>p { max-width:820px }
+#aei-activities .bxrow,
+#aei-activities .bxaxis { display:grid; grid-template-columns:26% minmax(0,1fr); gap:14px; align-items:center; padding:0 12px; font:14px/1.45 Georgia,serif }
+#aei-activities .bxrow { border-bottom:1px solid #e4d8c5; position:relative }
+#aei-activities .bxrow:hover,
+#aei-activities .bxrow:focus-within { background:#e9eee4 }
+#aei-activities .bxname { border:0; background:transparent; text-align:left; padding:6px 0; font:14px/1.45 Georgia,serif }
+#aei-activities .bxname span { display:block; color:#626960; font-size:13px }
+#aei-activities .bxtrack { position:relative; height:75px; background:linear-gradient(to right,#deded8 1px,transparent 1px) left center/25% 100%; border-right:1px solid #deded8 }
+#aei-activities .bxtrack:before { content:''; position:absolute; left:50%; inset-block:0; border-left:1.4px dashed #64748b }
+#aei-activities .bxtrack i { position:absolute; top:50%; transform:translateY(-50%) }
+#aei-activities .whisk,
+#aei-activities .bxkey .line { height:18px; border-inline:2px solid #475569; background:linear-gradient(#475569,#475569) center/100% 2px no-repeat }
+#aei-activities .quart,
+#aei-activities .bxkey .box { height:30px; background:#a8dadc; border:1.3px solid #367587; border-radius:3px }
+#aei-activities .mid,
+#aei-activities .bxkey .median { height:30px; width:3px; background:#173b60; margin-left:-1.5px }
+#aei-activities .bxtrack .point { position:absolute; top:50%; transform:translate(-50%,-50%); width:20px; height:20px; min-height:0; border:none; background:none; padding:0 }
+#aei-activities .point:before,
+#aei-activities .bxkey .out { content:''; display:block; margin:auto; width:8px; height:8px; box-sizing:border-box; border:1px solid white; border-radius:50%; background:#e76f51 }
+#aei-activities .point:focus-visible,
+#aei-activities .bxname:focus-visible { outline:2px solid #173b60 }
+#aei-activities .bxaxis { font-size:13px; padding-block:6px }
+#aei-activities .bxaxis div { display:flex; justify-content:space-between }
+#aei-activities .bxkey,
+#aei-activities .bxkey span { display:flex; align-items:center; gap:7px }
+#aei-activities .bxkey { gap:20px; flex-wrap:wrap; font-size:14px; margin:18px 0 }
+#aei-activities .bxkey .box,
+#aei-activities .bxkey .line { width:26px; height:14px }
+#aei-activities .bxkey .median { height:17px }
+#aei-activities .bxtip { display:none; position:absolute; bottom:calc(50% + 17px); left:25%; width:min(380px,72%); padding:10px 14px; z-index:5; pointer-events:none; background:#203d39; color:white; font-size:14px; border-radius:4px }
+#aei-activities .bxrow.hasinfo .bxtip { display:block }
+#aei-activities #aei-within details { margin-bottom:20px }
+@media(max-width:720px) {
+#aei-activities .bxrow,
+#aei-activities .bxaxis { grid-template-columns:1fr; gap:0 }
+#aei-activities .bxname span { display:inline; margin-left:10px }
+#aei-activities .bxaxis>span { display:none }
+#aei-activities .bxtrack { height:58px }
+#aei-activities .quart,
+#aei-activities .mid { height:24px }
+#aei-activities .bxtip { left:0; width:100%; bottom:55px }
+#aei-activities .bxkey { gap:12px }
+ }
+
+/* volume */
+#aei-volume * { box-sizing:border-box }
+#aei-volume { background:#fdfaf4; color:#203d39; font:18px/1.55 Georgia,serif; margin:0 }
+#aei-volume .aei-body { max-width:1070px; margin:auto; padding:44px 5% 70px }
+#aei-volume h3,
+#aei-volume h4,
+#aei-volume p { margin:0 0 16px }
+#aei-volume h3 { font-size:clamp(38px,5vw,60px); letter-spacing:-.04em; line-height:1.04; max-width:800px }
+#aei-volume h4 { font-size:27px; line-height:1.25 }
+#aei-volume small { font-size:13px; letter-spacing:.13em; color:#356b60 }
+#aei-volume header p { max-width:790px; font-size:21px }
+#aei-volume .pair { display:flex; gap:4%; margin:28px 0 }
+#aei-volume .pair div { flex:1; border-top:2px solid #864624; padding-top:10px; font-size:16px }
+#aei-volume .pair b { display:block; font-size:22px }
+#aei-volume .pair span { display:inline-block; margin-right:15px }
+#aei-volume button { font:inherit; color:inherit; cursor:pointer; background:none; border:0 }
+#aei-volume button:focus-visible,
+#aei-volume summary:focus-visible { outline:3px solid #986316; outline-offset:3px }
+#aei-volume nav { display:flex; border-block:1px solid #e4d8c5; padding:7px 0; margin-top:30px }
+#aei-volume nav button { flex:1; padding:8px 0 }
+#aei-volume nav button[aria-pressed=true] { color:white; background:var(--ink) }
+#aei-volume .summary { display:flex; gap:24px; align-items:center; margin:20px 0 }
+#aei-volume .summary strong { font-size:clamp(34px,5vw,56px); color:var(--ink); font-weight:400 }
+#aei-volume .summary p { margin:0; max-width:630px }
+#aei-volume #aei-map { position:relative; height:clamp(470px,57vw,600px); background:#fdfaf4 }
+#aei-volume .tile { position:absolute; background:#d6dcd5; box-shadow:inset 0 0 0 1.5px #fdfaf4; overflow:hidden; padding:0; display:grid; place-content:center; text-align:center; line-height:1.18 }
+#aei-volume .tile:nth-child(2n) { background:#c9d2ce }
+#aei-volume .tile.major { color:white; background:var(--ink) }
+#aei-volume .tile b { font-weight:400; font-size:1.24em }
+#aei-volume .tile:hover,
+#aei-volume .tile:focus-visible,
+#aei-volume .tile.pick { box-shadow:inset 0 0 0 3px #162c36,inset 0 0 0 5px white; z-index:1 }
+#aei-volume .tile:focus-visible { outline:none }
+#aei-volume #aei-readout { border-left:4px solid var(--ink); padding:4px 14px; margin:16px 0; font-size:16px; min-height:76px }
+#aei-volume #aei-readout b { display:block; font-size:19px }
+#aei-volume .note,
+#aei-volume footer { font-size:15px; color:#626960 }
+#aei-volume details { border-block:1px solid #e4d8c5; margin:20px 0; padding:12px 0 }
+#aei-volume summary { cursor:pointer }
+#aei-volume table { border-collapse:collapse; font-size:15px; width:100%; margin-top:12px }
+#aei-volume th,
+#aei-volume td { text-align:right; border-bottom:1px solid #e4d8c5; padding:6px }
+#aei-volume th:first-child,
+#aei-volume td:first-child { text-align:left }
+#aei-volume td button { text-align:left; padding:0; text-decoration:underline; text-underline-offset:3px }
+#aei-volume td.active { color:var(--ink); font-weight:bold }
+#aei-volume .overflow { overflow:auto }
+#aei-volume article { margin:32px 0 }
+#aei-volume footer { margin-top:24px }
+@media(max-width:620px) {
+#aei-volume .aei-body { padding:26px 4% }
+#aei-volume header p { font-size:18px }
+#aei-volume nav button { font-size:14px }
+#aei-volume .summary { display:block }
+#aei-volume .summary p { font-size:16px }
+#aei-volume #aei-map { height:570px }
+#aei-volume .pair b { font-size:18px }
+#aei-volume .pair div { font-size:15px }
+ }
+#aei-volume { display:block; background:#fdfaf4; color:#262923 }
+#aei-volume .aei-body { max-width:1060px; margin:auto; padding-block:44px }
+#aei-volume #aei-chart { scroll-margin-top:84px }
+#aei-volume #aei-map { scroll-margin-top:80px }
+#aei-volume .prompt { padding-left:16px; border-left:3px solid #356b60 }
+#aei-volume h3 { font-size:clamp(34px,5vw,58px) }
+@media(max-width:680px) {
+#aei-volume .aei-body { padding-block:30px }
+ }
+#aei-volume { font:17px/1.8 Georgia,"Times New Roman",serif; color:var(--research-ink); background:var(--research-paper) }
+#aei-volume .aei-body { width:min(1200px,calc(100% - 2 * var(--research-gutter))); margin:auto; padding:52px 0 0 }
+#aei-volume h3 { font-size:clamp(34px,4.2vw,50px); line-height:1.14; letter-spacing:-.035em; margin:0 0 22px }
+#aei-volume h4 { font-size:clamp(23px,2.45vw,30px); line-height:1.23 }
+#aei-volume header>small,
+#aei-volume .kicker,
+#aei-volume header div>small { display:none }
+#aei-volume header p,
+#aei-volume .intro p { font-size:17px; line-height:1.8; max-width:820px }
+#aei-volume .intro .lead,
+#aei-volume blockquote,
+#aei-volume .prompt { font-size:clamp(22px,2.4vw,27px); line-height:1.45 }
+#aei-volume blockquote,
+#aei-volume .prompt { font-style:italic; color:var(--research-accent) }
+#aei-volume aside,
+#aei-volume .note,
+#aei-volume details p,
+#aei-volume #aei-status { font-size:12px; line-height:1.55; color:#666c65 }
+#aei-volume button,
+#aei-volume select,
+#aei-volume .tools,
+#aei-volume .legend,
+#aei-volume .path,
+#aei-volume .tip,
+#aei-volume .grid,
+#aei-volume .axis,
+#aei-volume .bar span,
+#aei-volume summary,
+#aei-volume .hint,
+#aei-volume #aei-detail,
+#aei-volume .example,
+#aei-volume table { font-family:Georgia,"Times New Roman",serif; font-size:13px }
+#aei-volume button,
+#aei-volume select { line-height:1.4 }
+#aei-volume button:focus-visible,
+#aei-volume select:focus-visible,
+#aei-volume summary:focus-visible { outline-color:#356b60 }
+#aei-volume .grid { padding-block:11px }
+#aei-volume .example { font-size:15px }
+#aei-volume .bar { height:36px }
+#aei-volume .example.active,
+#aei-volume button.grid:hover,
+#aei-volume select:hover,
+#aei-volume .tools button:hover { background:#e9eee4 }
+#aei-volume #aei-chart>p:first-of-type,
+#aei-volume figcaption,
+#aei-volume .insight { font-size:15px; line-height:1.6 }
+#aei-volume #aei-chart,
+#aei-volume .examples,
+#aei-volume .pair { margin-top:24px }
+#aei-volume #aei-chart { scroll-margin-top:88px }
+#aei-volume #aei-chart nav button,
+#aei-volume nav button { font-size:14px }
+@media(max-width:720px) {
+#aei-volume .aei-body { padding-top:32px }
+#aei-volume,
+#aei-volume header p,
+#aei-volume .intro p { font-size:16px }
+#aei-volume .axis,
+#aei-volume .bar span { font-size:12px }
+#aei-volume .example { font-size:14px }
+#aei-volume nav button { font-size:13px }
+#aei-volume .grid { padding-inline:0 }
+#aei-volume .tools { gap:10px }
+#aei-volume button,
+#aei-volume select { min-height:36px }
+#aei-volume .tile { min-height:0 }
+#aei-volume .pair b { font-size:17px }
+ }
+#aei-volume footer { font-size:12px; color:#666c65; padding:0 0 44px }
+#aei-volume #aei-map { background:#fdfaf4 }
+#aei-volume .summary p { line-height:1.5 }
+.anthropic-story .aei-body { padding-inline: 0; }
+#aei-usage aside, #aei-volume footer, #aei-activities .note { font-size: 11px; }
+#aei-usage .strip button { min-width: 0; }
+#aei-usage .mainbar div + div { width: calc(100% - var(--aei-rate, 48.62%)); }
+#aei-activities .bxname, #aei-volume button { font-family: Georgia, serif; }
+@media (prefers-reduced-motion: reduce) {
+    .anthropic-story * { transition: none !important; animation: none !important; }
+}
+
+/* Activity breakdown and mode-specific treemap key. */
+#aei-activities #aei-breakdown,
+#aei-volume .map-key,
+#aei-activities #aei-pattern-key > div,
+#aei-activities .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+#aei-activities #aei-breakdown { margin: 20px 0 14px; gap: 6px; }
+#aei-activities #aei-breakdown button[aria-pressed="true"] {
+    background: #203d39;
+    color: white;
+    border-color: #203d39;
+}
+#aei-activities #aei-pattern-key,
+#aei-volume .map-key { font-size: 15px; margin-bottom: 16px; }
+#aei-activities #aei-pattern-key strong { min-width: 120px; }
+#aei-activities #aei-pattern-key > div { margin-block: 8px; }
+#aei-activities .directive { --pattern: #864624; }
+#aei-activities .feedback_loop { --pattern: #c58d55; --label: #14282a; }
+#aei-activities .task_iteration { --pattern: #356b60; }
+#aei-activities .learning { --pattern: #66a5a8; --label: #14282a; }
+#aei-activities .validation { --pattern: #a1d6c6; --label: #14282a; }
+#aei-activities .automation { --pattern: #864624; }
+#aei-activities .augmentation { --pattern: #356b60; }
+#aei-activities #aei-pattern-key span::before,
+#aei-volume .map-key span::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    background: var(--pattern, var(--ink));
+}
+#aei-volume .map-key span:nth-child(2)::before { background: #d6dcd5; }
+#aei-volume .map-key span:last-child::before {
+    background: transparent;
+    border: 2px solid #162c36;
+    box-sizing: border-box;
+}
+#aei-activities #aei-rows .bar span {
+    container-type: inline-size;
+    min-width: 0;
+    background: var(--pattern);
+    color: var(--label, white);
+}
+#aei-activities .bar b { display: none; font-weight: normal; }
+@container (min-width: 64px) {
+    #aei-activities .bar b { display: block; }
+}
+#aei-activities .tip,
+#aei-activities #aei-detail { white-space: pre-line; }
+#aei-activities #aei-rows .grid { scroll-margin-block: 180px 32px; }
+#aei-activities #aei-rows .pattern-details { display: none; }
+@media (max-width: 720px), (any-pointer: coarse) {
+    #aei-activities #aei-rows .pattern-details {
+        display: block;
+        margin: 0 0 10px;
+        padding: 4px 0;
+        border: 0;
+        font-size: 14px;
+    }
+    #aei-activities .pattern-details p { white-space: pre-line; }
+}
+@media (max-width: 720px) {
+    #aei-activities #aei-chart { scroll-margin-top: 130px; }
+    #aei-activities #aei-pattern-key strong { width: 100%; }
+    #aei-activities #aei-breakdown button { font-size: 14px; padding-inline: 8px; }
+    #aei-activities #aei-rows .grid:is(:hover,:focus):not(.dismissed) .tip { display: none; }
+    #aei-activities #aei-rows div.grid:focus:not(.dismissed) .tip {
+        display: block;
+        position: static;
+        grid-column: 1 / -1;
+        grid-row: 3;
+        width: 100%;
+        max-width: none;
+    }
+}
