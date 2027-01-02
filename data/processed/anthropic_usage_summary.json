@@ -1,0 +1,350 @@
+{
+  "source": "aei_claude_ai_2026-06-26.csv",
+  "month": "2026-05",
+  "geography": "Global",
+  "platform": "Claude Chat and Cowork",
+  "overall": {
+    "rates": {
+      "automation": 48.62,
+      "augmentation": 51.38
+    },
+    "rawPatterns": {
+      "directive": 31.38,
+      "feedback_loop": 15.97,
+      "task_iteration": 30.41,
+      "learning": 16.55,
+      "validation": 3.08
+    },
+    "patterns": {
+      "directive": 32.22165997888067,
+      "feedback_loop": 16.398340021119324,
+      "task_iteration": 31.224336530775382,
+      "learning": 16.99318545163869,
+      "validation": 3.1624780175859315
+    },
+    "unclassified": 2.61
+  },
+  "reportedUsageSum": 98.78,
+  "topThreeShares": {
+    "automation": 51.73073690394348,
+    "usage": 49.11925490990079,
+    "augmentation": 51.77311004572735
+  },
+  "families": [
+    {
+      "id": "4.A.4.b.6",
+      "name": "Providing Consultation and Advice to Others",
+      "shares": {
+        "automation": 21.875707946614025,
+        "usage": 24.18505770398866,
+        "augmentation": 26.037598803562283
+      }
+    },
+    {
+      "id": "4.A.1.a.1",
+      "name": "Getting Information",
+      "shares": {
+        "automation": 15.513311673290858,
+        "usage": 12.937841668353917,
+        "augmentation": 10.174416967089503
+      }
+    },
+    {
+      "id": "4.A.3.b.1",
+      "name": "Working with Computers",
+      "shares": {
+        "automation": 14.341717284038598,
+        "usage": 9.516096375784572,
+        "augmentation": 5.2648525341166215
+      }
+    },
+    {
+      "id": "4.A.3.b.6",
+      "name": "Documenting/Recording Information",
+      "shares": {
+        "automation": 12.071851538178624,
+        "usage": 11.743267867989472,
+        "augmentation": 11.846463351321454
+      }
+    },
+    {
+      "id": "4.A.2.b.2",
+      "name": "Thinking Creatively",
+      "shares": {
+        "automation": 10.378208077311863,
+        "usage": 11.99635553755821,
+        "augmentation": 13.889047890843612
+      }
+    },
+    {
+      "id": "4.A.2.a.4",
+      "name": "Analyzing Data or Information",
+      "shares": {
+        "automation": 6.243310334424569,
+        "usage": 6.00323952217048,
+        "augmentation": 5.954222418556827
+      }
+    },
+    {
+      "id": "4.A.2.b.1",
+      "name": "Making Decisions and Solving Problems",
+      "shares": {
+        "automation": 5.142603124219,
+        "usage": 6.701761490180198,
+        "augmentation": 8.424753400082658
+      }
+    },
+    {
+      "id": "4.A.4.a.1",
+      "name": "Interpreting the Meaning of Information for Others",
+      "shares": {
+        "automation": 2.6397656853880926,
+        "usage": 3.441992306134845,
+        "augmentation": 4.267874944225648
+      }
+    },
+    {
+      "id": "4.A.4.a.8",
+      "name": "Performing for or Working Directly with the Public",
+      "shares": {
+        "automation": 1.8843865815693466,
+        "usage": 2.055071876898157,
+        "augmentation": 1.610385930957858
+      }
+    },
+    {
+      "id": "4.A.4.b.3",
+      "name": "Training and Teaching Others",
+      "shares": {
+        "automation": 1.7724887570532306,
+        "usage": 3.2293986636971046,
+        "augmentation": 4.725645105254549
+      }
+    },
+    {
+      "id": "4.A.4.a.3",
+      "name": "Communicating with People Outside the Organization",
+      "shares": {
+        "automation": 1.4895564696666161,
+        "usage": 1.9842073294189106,
+        "augmentation": 2.1702282801664112
+      }
+    },
+    {
+      "id": "4.A.2.a.2",
+      "name": "Processing Information",
+      "shares": {
+        "automation": 1.4237265663471812,
+        "usage": 1.062968212188702,
+        "augmentation": 0.7562132966702084
+      }
+    },
+    {
+      "id": "4.A.4.c.1",
+      "name": "Performing Administrative Activities",
+      "shares": {
+        "automation": 1.1713981558625932,
+        "usage": 1.0730917189714517,
+        "augmentation": 1.0082561285461047
+      }
+    },
+    {
+      "id": "4.A.2.a.1",
+      "name": "Judging the Qualities of Objects, Services, or People",
+      "shares": {
+        "automation": 0.7570854811202257,
+        "usage": 0.9516096375784572,
+        "augmentation": 1.1586851016864441
+      }
+    },
+    {
+      "id": "4.A.1.b.3",
+      "name": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+      "shares": {
+        "automation": 0.7140122520876407,
+        "usage": 0.6580279408787204,
+        "augmentation": 0.6261446500243814
+      }
+    },
+    {
+      "id": "4.A.2.b.6",
+      "name": "Organizing, Planning, and Prioritizing Work",
+      "shares": {
+        "automation": 0.41559672366173045,
+        "usage": 0.39481676452723224,
+        "augmentation": 0.36970225929966094
+      }
+    },
+    {
+      "id": "4.A.1.a.2",
+      "name": "Monitoring Processes, Materials, or Surroundings",
+      "shares": {
+        "automation": 0.38556874909895283,
+        "usage": 0.19234662887224135,
+        "augmentation": 0.0066750534897718735
+      }
+    },
+    {
+      "id": "4.A.2.a.3",
+      "name": "Evaluating Information to Determine Compliance with Standards",
+      "shares": {
+        "automation": 0.3818787081845044,
+        "usage": 0.5264223527029763,
+        "augmentation": 0.6803466497016124
+      }
+    },
+    {
+      "id": "4.A.4.a.2",
+      "name": "Communicating with Supervisors, Peers, or Subordinates",
+      "shares": {
+        "automation": 0.33863057547851777,
+        "usage": 0.3644462441789836,
+        "augmentation": 0.2814425456885302
+      }
+    },
+    {
+      "id": "4.A.2.b.4",
+      "name": "Developing Objectives and Strategies",
+      "shares": {
+        "automation": 0.2140735643570544,
+        "usage": 0.22271714922048996,
+        "augmentation": 0.23582362295776624
+      }
+    },
+    {
+      "id": "4.A.2.b.5",
+      "name": "Scheduling Work and Activities",
+      "shares": {
+        "automation": 0.1749378009476324,
+        "usage": 0.11135857461024498,
+        "augmentation": 0.04815083957171193
+      }
+    },
+    {
+      "id": "4.A.4.b.5",
+      "name": "Coaching and Developing Others",
+      "shares": {
+        "automation": 0.1396541842962993,
+        "usage": 0.19234662887224135,
+        "augmentation": 0.18789891949944043
+      }
+    },
+    {
+      "id": "4.A.4.a.5",
+      "name": "Assisting and Caring for Others",
+      "shares": {
+        "automation": 0.12921115521124749,
+        "usage": 0.14172909495849365,
+        "augmentation": 0.05319852067408026
+      }
+    },
+    {
+      "id": "4.A.1.b.2",
+      "name": "Inspecting Equipment, Structures, or Materials",
+      "shares": {
+        "automation": 0.11995405835072366,
+        "usage": 0.07086454747924682,
+        "augmentation": 0.024761904415778063
+      }
+    },
+    {
+      "id": "4.A.4.a.6",
+      "name": "Selling or Influencing Others",
+      "shares": {
+        "automation": 0.08385138059468059,
+        "usage": 0.060741040696497266,
+        "augmentation": 0.04025626632760787
+      }
+    },
+    {
+      "id": "4.A.1.b.1",
+      "name": "Identifying Objects, Actions, and Events",
+      "shares": {
+        "automation": 0.03960928311058249,
+        "usage": 0.030370520348248633,
+        "augmentation": 0.022314788617349892
+      }
+    },
+    {
+      "id": "4.A.3.a.2",
+      "name": "Handling and Moving Objects",
+      "shares": {
+        "automation": 0.03263019994753316,
+        "usage": 0.02024701356549909,
+        "augmentation": 0.008782965118120885
+      }
+    },
+    {
+      "id": "4.A.4.b.4",
+      "name": "Guiding, Directing, and Motivating Subordinates",
+      "shares": {
+        "automation": 0.02470834332541667,
+        "usage": 0.02024701356549909,
+        "augmentation": 0.01653216514647674
+      }
+    },
+    {
+      "id": "4.A.4.c.2",
+      "name": "Staffing Organizational Units",
+      "shares": {
+        "automation": 0.022720413769193575,
+        "usage": 0.02024701356549909,
+        "augmentation": 0.01822010970710871
+      }
+    },
+    {
+      "id": "4.A.2.b.3",
+      "name": "Updating and Using Relevant Knowledge",
+      "shares": {
+        "automation": 0.020851930624074012,
+        "usage": 0.04049402713099818,
+        "augmentation": 0.058165438878810684
+      }
+    },
+    {
+      "id": "4.A.4.a.7",
+      "name": "Resolving Conflicts and Negotiating with Others",
+      "shares": {
+        "automation": 0.01898344747895445,
+        "usage": 0.02024701356549909,
+        "augmentation": 0.02166464729136485
+      }
+    },
+    {
+      "id": "4.A.3.b.4",
+      "name": "Repairing and Maintaining Mechanical Equipment",
+      "shares": {
+        "automation": 0.01807906750917055,
+        "usage": 0.010123506782749545,
+        "augmentation": 0.002927655039373629
+      }
+    },
+    {
+      "id": "4.A.4.c.3",
+      "name": "Monitoring and Controlling Resources",
+      "shares": {
+        "automation": 0.015267810904983815,
+        "usage": 0.010123506782749545,
+        "augmentation": 0.005100176985832956
+      }
+    },
+    {
+      "id": "4.A.4.a.4",
+      "name": "Establishing and Maintaining Interpersonal Relationships",
+      "shares": {
+        "automation": 0.004662675976291508,
+        "usage": 0.010123506782749545,
+        "augmentation": 0.003246668485043307
+      }
+    },
+    {
+      "id": "4.A.3.a.1",
+      "name": "Performing General Physical Activities",
+      "shares": {
+        "automation": 0.0,
+        "usage": 0.0,
+        "augmentation": 0.0
+      }
+    }
+  ]
+}

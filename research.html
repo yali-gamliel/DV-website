@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="research_style.css">
     <link rel="stylesheet" href="research_labor_market.css">
     <link rel="stylesheet" href="research_shell.css">
+    <link rel="stylesheet" href="research_anthropic.css">
     <link rel="stylesheet" href="research_perception.css">
     <link rel="stylesheet" href="research_future.css">
 
@@ -20,6 +21,7 @@
     <script defer src="js/research_perception_map.js"></script>
     <!-- PART 1 SCRIPTS: END -->
     <script defer src="js/research_shell.js"></script>
+    <script type="module" src="js/research_anthropic.js"></script>
 
     <!-- PART 2 SCRIPTS: START -->
     <script defer src="js/research_labor_market_occupations.js"></script>
@@ -242,6 +244,177 @@ The two questions were asked separately. A respondent could consider both outcom
             <div class="research-chapter-heading"><p class="research-chapter-number">Part 02</p><h2 id="part-2-title">The Current Reality – What Is Actually Happening?</h2></div>
 
             <!-- Add observed AI usage, automation vs. augmentation and productivity research here. -->
+            <!-- ANTHROPIC STORY: START -->
+            <div class="anthropic-story">
+                <p id="aei-error" role="alert" hidden></p>
+                <div id="aei-usage">
+                    <div class="aei-body">
+                        <header>
+                        <div>
+                        <h3>How are people using AI at work today?</h3>
+                        <p>People ask AI to write code, check a calculation or help them understand a result. Sometimes they hand over a task. Other times they work through it together.</p>
+                        <p>To see how that plays out, we look at global Claude Chat and Cowork use in May 2026, a snapshot from the Anthropic Economic Index.</p>
+                        <p>Imagine you’re a data analyst. On Monday morning, your manager asks you a question.</p>
+                        <blockquote>“Sales fell by 15% this quarter. Can you find out why?”</blockquote></div>
+                        <svg viewBox="0 0 300 260" role="img" aria-label="An analyst studying a falling sales chart"><circle cx="151" cy="130" r="115" fill="#efe9d8" stroke="none"/>
+                        <path d="M25 219Q142 216 280 219M56 214Q49 139 93 132L131 144Q161 165 171 215" fill="#83b8aa"/>
+                        <path d="M95 137L100 105Q70 63 119 51Q154 46 150 89L158 105L148 106Q145 127 125 123L124 144Q102 146 95 137" fill="#f3cfaa"/>
+                        <path fill="#263844" d="M97 122Q53 107 75 78Q59 50 99 44Q125 19 152 51Q169 69 132 72L113 95Q93 78 97 103L104 111Z"/>
+                        <path d="M132 91h1M134 113l8-1M78 168l17 39 61 5M98 164l14 27 39 6M123 88l-14 3"/><circle cx="134" cy="90" r="10"/>
+                        <path d="M156 201L172 118L275 120L256 203Z" fill="#fffdf7"/><path d="M178 145l19 9 23-5 24 31m-12-3 12 3 2-13" stroke="#a34522" stroke-width="5"/><path d="M126 204h131l-7 10H135Z" fill="#c4d2cc"/></svg></header>
+                        <ol><li><svg viewBox="0 0 48 48"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v26q16 12 32 0V10M8 23q16 12 32 0"/></svg>Extract</li>
+                        <li><svg viewBox="0 0 48 48"><path d="M6 38l4-16L30 5l12 12-20 21ZM11 22l14 13M7 39h35M32 29l8 7m0-7-8 7"/></svg>Clean</li>
+                        <li><svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="14"/><path d="M30 30l13 13M13 21l5-6 5 7 5-4"/></svg>Analyze</li>
+                        <li><svg viewBox="0 0 48 48"><path d="M5 6v35h38M13 34V22h5v12M24 34V10h5v24M35 34V16h5v18"/></svg>Visualize</li>
+                        <li><svg viewBox="0 0 48 48"><path d="M5 7h38v25H5ZM24 33v10m-9 0h18M13 24l8-8 5 5 9-8"/></svg>Present</li></ol>
+                        <section>Two rows share a transaction ID. Is one a duplicate, or did the customer buy two different items? How would you use AI to clean the data?</section>
+                        <div class="pair">
+                        <article>
+                        <h4>Automation</h4>
+                        <p>You delegate the cleanup to AI. You set the goal and AI performs the task.</p>
+                        </article>
+                        <article>
+                        <h4>Augmentation</h4>
+                        <p>You work with AI to decide which rows to keep. AI helps you develop, understand or check your approach.</p>
+                        </article></div>
+                        <section>
+                        <h4>One cleanup task, five ways to use AI</h4>
+                        <p>The examples show how our analyst might handle duplicate records. The chart shows how often each pattern appeared across all activities in the Claude data.</p>
+                        <figure><figcaption>Each row represents 100% of classified Claude interactions.</figcaption>
+                        <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+                        <div class="mainbar">
+                        <div>Automation<strong>48.62%</strong></div>
+                        <div>Augmentation<strong>51.38%</strong></div></div>
+                        <div class="link"></div>
+                        <div class="strip">
+                        <button style="--tone:#864624" data-id="0" aria-label="Directive, 32.22%" aria-pressed="false"><span class="direct">Directive<b>32.22%</b></span></button>
+                        <button style="--tone:#c58d55" data-id="1" aria-label="Feedback Loop, 16.40%" aria-pressed="false"><span class="direct">Feedback Loop<b>16.40%</b></span></button>
+                        <button style="--tone:#356b60" data-id="2" aria-label="Task Iteration, 31.22%" aria-pressed="false"><span class="direct">Task Iteration<b>31.22%</b></span></button>
+                        <button style="--tone:#66a5a8" data-id="3" aria-label="Learning, 16.99%" aria-pressed="false"><span class="direct">Learning<b>16.99%</b></span></button>
+                        <button style="--tone:#a1d6c6" data-id="4" aria-label="Validation, 3.16%" aria-pressed="false"><span class="direct">Validation<b>3.16%</b></span></button></div>
+                        <p class="hint">Select a segment or an example to highlight the pair.</p>
+                        <div class="examples">
+                        <button class="example" data-id="0" aria-pressed="false" style="--tone:#864624"><span class="num" aria-hidden="true"></span><b>Directive</b><span>AI carries out a specific instruction.<em>“Remove exact duplicates and keep one copy of each row.”</em></span></button>
+                        <button class="example" data-id="1" aria-pressed="false" style="--tone:#c58d55"><span class="num" aria-hidden="true"></span><b>Feedback Loop</b><span>AI uses test results to correct its own work.<em>“Run the cleanup script. If the checks fail, fix it and run them again.”</em></span></button>
+                        <button class="example" data-id="2" aria-pressed="false" style="--tone:#356b60"><span class="num" aria-hidden="true"></span><b>Task Iteration</b><span>You and AI refine a solution together.<em>“Your first rule removed valid purchases. Let’s revise it to account for item IDs.”</em></span></button>
+                        <button class="example" data-id="3" aria-pressed="false" style="--tone:#66a5a8"><span class="num" aria-hidden="true"></span><b>Learning</b><span>AI helps you understand a concept.<em>“Why might two items share a transaction ID?”</em></span></button>
+                        <button class="example" data-id="4" aria-pressed="false" style="--tone:#a1d6c6"><span class="num" aria-hidden="true"></span><b>Validation</b><span>AI checks a decision you made.<em>“Check my rule. Could it remove legitimate purchases?”</em></span></button></div>
+                        </figure>
+                        <aside>Anthropic Economic Index · June 2026 release · Claude Chat and Cowork · Global · May 2026<br>Excludes 2.61% unclassified. Pattern shares are scaled to the published group totals and rounded. The analyst examples are fictional.</aside>
+                        </section>
+                        <p class="insight"><strong>People collaborated with Claude about as often as they delegated tasks to it.</strong> Asking Claude to check your rule and asking it to clean the file both count as AI use. Only the second hands over the cleanup.</p>
+                        <footer>Does that balance change when people move from computer work to teaching?</footer>
+                    </div>
+                </div>
+                <div id="aei-activities">
+                    <div class="aei-body">
+
+                        <h3>How does AI&#8217;s role change across activities?</h3>
+                        <div class="intro">
+                        <p class="lead">Our analyst might ask Claude to run a script in the morning and challenge a sales forecast in the afternoon. Even in one job, the role of AI can change from task to task.</p>
+                        <p>To explore this question, we use the Anthropic Economic Index, which maps real interactions with Claude to activities associated with work. Some of these activities may also take place outside the workplace.</p>
+                        <p>Analysts, managers and marketing specialists all work with data. O*NET groups activities by what people do, so we can compare similar work across different jobs.</p></div>
+                        <details open><summary>How do we organize different kinds of work?</summary>
+                        <p>Imagine a manager preparing next year&#8217;s budget. Here is how the same work appears at three levels of detail.</p>
+                        <div class="levels">
+                        <div><small>Activity family</small><b>What kind of work?</b>Analyzing data.</div>
+                        <div><small>Activity</small><b>What kind of data?</b>Business or financial data.</div>
+                        <div><small>Specific task</small><b>For what purpose?</b>Reviewing financial records to plan the budget.</div></div>
+                        <p>Try it below. Select <strong>Data analysis</strong>, then <strong>Analyze business or financial data</strong>. Each step narrows the focus.</p>
+                        </details>
+                        <section id="aei-chart">
+                        <h4>Automation and augmentation by activity</h4>
+                        <p>Each bar shows how people used Claude within one activity. <b>Usage</b> shows how often that activity appears in the overall data. Select a row marked › to explore it.</p>
+                        <p>Two activities can have similar automation rates yet involve different ways of working with AI. Switch to detailed patterns to explore those differences.</p>
+                        <div id="aei-breakdown" role="group" aria-label="Interaction breakdown">
+                            <button aria-pressed="true">Overview</button>
+                            <button aria-pressed="false">Detailed patterns</button>
+                        </div>
+                        <div id="aei-pattern-key" hidden>
+                            <div><strong>Automation</strong><span class="directive">Directive</span><span class="feedback_loop">Feedback Loop</span></div>
+                            <div><strong>Augmentation</strong><span class="task_iteration">Task Iteration</span><span class="learning">Learning</span><span class="validation">Validation</span></div>
+                            <p class="note">Pattern shares use all classified interactions in each row as their base. Each group matches its published rate before rounding.</p>
+                        </div>
+                        <div class="legend"><span><i></i>Automation</span><span><i></i>Augmentation</span></div>
+                        <div class="tools"><label>Sort by &nbsp;<select id="aei-sort"><option value="prevalence">Usage</option><option value="automation">Automation</option><option value="augmentation">Augmentation</option></select></label>
+                        <button id="aei-all">Show all 35</button></div>
+                        <div class="path">
+                        <button id="aei-back">← Back</button><span id="aei-crumb"></span></div>
+                        <div id="aei-status" aria-live="polite" class="note"></div>
+                        <div class="grid axis"><span id="aei-level"></span>
+                        <div class="scale"><span>0%</span><span class="reference">Overall automation rate<br><b>48.62%</b></span><span>100%</span></div><span class="usage">Usage</span></div>
+                        <div id="aei-rows"></div>
+                        <div id="aei-detail" aria-live="polite"></div>
+                        <p class="note">Source · Anthropic Economic Index, June 2026 release · Claude Chat and Cowork · Global, May 2026. The dashed line marks the overall automation rate across all classified interactions. Differences are in percentage points (pp). Percentages describe recorded AI use, not the share of a job automated. A reported 0.00% may reflect rounding. Unavailable splits are marked separately.</p>
+                        </section>
+                        <p class="insight"><strong>People often delegate computer work to Claude. In teaching, they more often work with it.</strong> Data analysis sits between the two. People are about as likely to hand over the task as to use Claude to support their own reasoning.</p>
+                        <section id="aei-within">
+                        <h4>What does the overall rate hide?</h4>
+                        <p>Our analyst might review financial records or check how well a system performs. Both count as data analysis. Yet in the Claude data, people more often worked with AI on financial analysis and more often delegated system performance analysis.</p>
+                        <h5>Automation rates within the nine most common activity families</h5>
+                        <p>Each box summarizes the automation rates of activities in one family. A wider box means more variation among the middle half of those activities.</p>
+                        <details><summary>How to read the boxplot</summary>
+                        <p>The box spans the middle 50% of activity rates. The dark line marks the median. Whiskers extend to the outermost observations within 1.5 box lengths of either edge. Only outliers appear as dots.</p>
+                        <p>Each activity counts once here. The previous chart summarizes classified interactions, giving frequent activities more influence. Select a family for its quartiles or an outlier for the activity name and usage.</p>
+                        </details>
+                        <div class="bxkey"><span><i class="box"></i>Middle 50% (Q1&ndash;Q3)</span><span><i class="median"></i>Median</span><span><i class="line"></i>Whiskers</span><span><i class="out"></i>Outlier</span></div>
+                        <p class="note">The dashed line marks an equal split between automation and augmentation (50%).</p>
+                        <div class="bxaxis"><span>Activity family</span>
+                        <div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+                        <div id="aei-boxrows"></div>
+                        <p class="note">Anthropic Economic Index &middot; Global Claude Chat and Cowork, May 2026 &middot; Each observation is an intermediate work activity (IWA) with a reported automation rate. Outlier tooltips flag reported usage below 0.05%.</p>
+                        <p class="insight"><strong>Computer work stands out for its consistency.</strong> In all six activities shown, people delegated more often than they collaborated. In data analysis, half of the activities fell on each side of that divide.</p>
+                        </section>
+                        <footer>With such a high automation rate, does computer work account for the largest share of automation?</footer>
+                    </div>
+                </div>
+                <div id="aei-volume">
+                    <div class="aei-body">
+                        <header>
+                        <h3>Where is automation happening?</h3>
+                        <p>People delegate computer work more often when they use Claude for it. But they turn to Claude for advice much more frequently. Which activity accounts for more automation overall?</p></header>
+                        <div class="pair">
+                        <div><b>Computer work</b><span>72.06% automation rate</span><span>9.40% usage</span></div>
+                        <div><b>Consultation</b><span>44.30% automation rate</span><span>23.89% usage</span></div></div>
+                        <p>These estimates cover 35 activity families. Each tile shows how much one activity family contributes to the selected total. The larger the tile, the more of that use it accounts for.</p>
+                        <p class="prompt">Do the same activities lead in every view? Switch between automation, all usage and augmentation to see how the leading activities change.</p><nav aria-label="Compare activity shares">
+                        <button aria-pressed="true">Automation</button>
+                        <button aria-pressed="false">All usage</button>
+                        <button aria-pressed="false">Augmentation</button></nav>
+                        <div class="summary" aria-live="polite"><strong id="aei-total"></strong>
+                        <p id="aei-caption"></p></div>
+                        <div class="map-key"><span>Top 3 activity families</span><span>Other activity families</span><span>Selected family</span></div>
+                        <div id="aei-map" role="group" aria-label="Activity family treemap"></div>
+                        <div id="aei-readout" aria-live="polite"></div>
+                        <p class="note">Select a tile to compare its shares. Color highlights the three largest shares in the current view. An outline marks your selection. All 35 families appear in the table. Physical activities have a reported usage of 0.00% after rounding, so 34 tiles have a positive area.</p>
+                        <details><summary>Compare all 35 activity families</summary>
+                        <div class="overflow"><table><thead><tr><th>Activity family</th><th>Automation</th><th>All usage</th><th>Augmentation</th></tr></thead><tbody id="aei-list"></tbody></table></div>
+                        </details>
+                        <article>
+                        <h4>Why consultation outweighs computer work</h4>
+                        <p id="aei-takeaway"></p>
+                        <h4>The leading activities change across views</h4>
+                        <p>Consultation leads in every view. Computer work ranks among the top three for automation, while creative thinking and documentation feature among the top three for augmentation. In each view, the three leading families account for roughly half of the total.</p>
+                        <p><strong>A large tile can reflect how often people bring an activity to Claude.</strong> To understand what they actually hand over, we also need the split within that activity.</p>
+                        </article>
+                        <details><summary>How the shares are estimated</summary>
+                        <p>For each family we multiply its reported usage by the combined share of Directive and Feedback Loop interactions for automation, or Task Iteration, Learning and Validation for augmentation. These shares use the full family base, so unclassified interactions contribute to neither estimate.</p>
+                        <p>Each view divides its weights by their sum across the 35 published O*NET activity families. Reported usage sums to 98.78% before normalization. The estimates describe the distribution across those families, not counts of unique conversations or jobs. Rounding can affect small values.</p>
+                        <p>Each view ranks families by their share of the selected total. We add the three largest shares before rounding. The table follows that ranking.</p>
+                        </details>
+                        <footer>Source &middot; Anthropic Economic Index, June 2026 release &middot; Claude Chat and Cowork &middot; Global &middot; May 2026</footer>
+                        <article id="aei-today">
+                        <h4>One analyst, two ways of working with AI</h4>
+                        <p>Back to Monday morning. Our analyst asks Claude to remove duplicate records, then asks it to check whether a drop in one region could explain the fall in sales.</p>
+                        <p>In the first exchange, Claude carries out a rule. In the second, the analyst has an idea and uses Claude to test it. Both ways of working can fit into the same report.</p>
+                        <p>Across the Claude interactions we examined, people delegated tasks and worked alongside AI in nearly equal measure. The balance varied even within a single kind of work. Advice, information gathering and computer work accounted for just over half of estimated automation across these families, partly because people brought these activities to Claude so often.</p>
+                        <p class="prompt">In everyday use, the role people give AI can change from one step of a task to the next.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+            <!-- ANTHROPIC STORY: END -->
+
             <!-- Add historical employment trends and employment change visualizations here. -->
 
             <!-- LABOR MARKET STORY: START -->
