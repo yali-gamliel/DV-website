@@ -142,12 +142,18 @@
       'Employment in thousands of employed people. ') +
       'Colored markers and lighter segments denote Eurostat observation flags. Gaps indicate unavailable employment data. Flagged observations should be interpreted with caution.' +
       (relative ? ' A flagged 2016 baseline also affects subsequent index values.' : '');
+    // Direct labels replace the color legend; keep unavailable selections visible.
+    const unavailable = series.filter(s => !s.points.some(p => p.v !== null));
     el('legend').replaceChildren();
-    for (const s of series) {
-      const item = document.createElement('span'); item.className = 'legend-item';
-      const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = s.color;
-      const suffix = s.missingBaseline ? ' (no 2016 baseline)' : !s.points.some(p=>p.v!==null) ? ' (no reported data)' : '';
-      item.append(sw, document.createTextNode(s.country + suffix)); el('legend').append(item);
+    const legendSection = el('legend').parentElement;
+    legendSection.hidden = unavailable.length === 0;
+    legendSection.style.display = unavailable.length === 0 ? 'none' : '';
+    legendSection.querySelector('h4').textContent = 'Countries without plotted data';
+    for (const s of unavailable) {
+      const item = document.createElement('span');
+      item.className = 'legend-item';
+      item.textContent = s.country + (s.missingBaseline ? ' (no 2016 baseline)' : ' (no reported data)');
+      el('legend').append(item);
     }
     const chart = el('chart'); chart.replaceChildren();
     const valid = series.flatMap(s=>s.points).filter(p=>p.v!==null);
@@ -157,8 +163,42 @@
       chart.append(empty); return;
     }
     const width = Math.max(280, el('chart-wrap').clientWidth);
-    const height = Math.max(340, Math.min(530, width * .57));
-    const pad = {left:72, right:22, top:24, bottom:55}, w = width-pad.left-pad.right, h = height-pad.top-pad.bottom;
+    const labelSize = width < 500 ? 11 : 13;
+    const labelFont = 'bold ' + labelSize + 'px Georgia, serif';
+    const measure = document.createElement('canvas').getContext('2d');
+    if (measure) measure.font = labelFont;
+    const textWidth = value => measure ? measure.measureText(value).width : value.length * labelSize * .65;
+    const endpoints = series.flatMap(s => {
+      const p = [...s.points].reverse().find(p => p.v !== null);
+      return p ? [{s, p, text: s.country + (p.year < 2025 ? ' (' + p.year + ')' : '')}] : [];
+    });
+    const labelWidth = Math.min(width * .36, Math.max(66, ...endpoints.map(endpoint => textWidth(endpoint.text) + 2)));
+    const lineHeight = labelSize + 3;
+    function wrapLabel(text) {
+      const lines = [];
+      let line = '';
+      for (const word of text.split(' ')) {
+        if (line && textWidth(line + ' ' + word) > labelWidth) { lines.push(line); line = ''; }
+        if (textWidth(word) > labelWidth) {
+          if (line) { lines.push(line); line = ''; }
+          for (const char of word) {
+            if (line && textWidth(line + char) > labelWidth) { lines.push(line); line = ''; }
+            line += char;
+          }
+        } else line += (line ? ' ' : '') + word;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+    endpoints.forEach(endpoint => {
+      endpoint.lines = wrapLabel(endpoint.text);
+      endpoint.labelHeight = endpoint.lines.length * lineHeight;
+    });
+    const gap = 4;
+    const requiredHeight = endpoints.reduce((total, endpoint) => total + endpoint.labelHeight + gap, 0);
+    const height = Math.max(340, Math.min(530, width * .57), requiredHeight + 79);
+    const pad = {left:width < 500 ? 58 : 72, right:Math.ceil(labelWidth + 26), top:24, bottom:55};
+    const w = width-pad.left-pad.right, h = height-pad.top-pad.bottom;
     let low = relative ? Math.min(100,...valid.map(p=>p.v)) : 0;
     let high = relative ? Math.max(100,...valid.map(p=>p.v)) : Math.max(1,...valid.map(p=>p.v));
     if (high === low) { low = Math.max(0, low-5); high += 5; }
@@ -166,7 +206,7 @@
     const step = [1,2,2.5,5,10].map(v=>v*mag).find(v=>v>=rough);
     const bottom = Math.floor(low/step)*step, top = Math.ceil(high/step)*step;
     const x = yr=>pad.left+(yr-2016)/9*w, y = v=>pad.top+h-(v-bottom)/(top-bottom)*h;
-    const root = svg('svg', {viewBox:'0 0 '+width+' '+height, role:'img', 'aria-label':'Employment trends: '+names.get(code)});
+    const root = svg('svg', {viewBox:'0 0 '+width+' '+height, style:'--country-label-size:'+labelSize+'px', role:'img', 'aria-label':'Employment trends: '+names.get(code)});
     for (let i=0; i<=Math.round((top-bottom)/step); i++) {
       const v = bottom+i*step;
       root.append(svg('line',{x1:pad.left,x2:width-pad.right,y1:y(v),y2:y(v),stroke:'#e9edf0'}),
@@ -175,7 +215,7 @@
     if(relative && bottom<=100 && top>=100) root.append(svg('line',{x1:pad.left,x2:width-pad.right,y1:y(100),y2:y(100),stroke:'#7d8c99','stroke-dasharray':'5 4'}));
     root.append(svg('line',{x1:pad.left,x2:pad.left,y1:pad.top,y2:pad.top+h,stroke:'#bdc7ce'}),
       svg('line',{x1:pad.left,x2:width-pad.right,y1:pad.top+h,y2:pad.top+h,stroke:'#bdc7ce'}));
-    years.forEach((yr,i)=>{ if(width>520||i%2===0||i===9) root.append(svg('text',{x:x(yr),y:pad.top+h+21,'text-anchor':'middle',fill:'#596572','font-size':11},yr)); });
+    years.forEach((yr,i)=>{ if(w>480||(w>240?i%2===0:i%3===0)||i===9) root.append(svg('text',{x:x(yr),y:pad.top+h+21,'text-anchor':'middle',fill:'#596572','font-size':11},yr)); });
     root.append(svg('text',{x:pad.left+w/2,y:height-10,'text-anchor':'middle',fill:'#384a5a','font-size':12},'Year'),
       svg('text',{transform:'translate(17 '+(pad.top+h/2)+') rotate(-90)','text-anchor':'middle',fill:'#384a5a','font-size':12},relative?'Employment index (2016 = 100)':'Employment (thousand people)'));
     for (const s of series) {
@@ -202,6 +242,38 @@
         point.addEventListener('mouseleave',()=>el('tooltip').hidden=true); point.addEventListener('blur',()=>el('tooltip').hidden=true);
         root.append(point);
       }
+    }
+    // Arrange right-hand labels by terminal value without overlapping. A fine
+    // leader identifies the true endpoint if labels shift, including missing 2025 data.
+    const ordered = endpoints.map(endpoint => ({...endpoint, target:y(endpoint.p.v)}))
+      .sort((a,b) => a.target-b.target || a.s.country.localeCompare(b.s.country));
+    let cursor = pad.top;
+    for (const endpoint of ordered) {
+      endpoint.labelY = Math.max(endpoint.target, cursor + endpoint.labelHeight / 2);
+      cursor = endpoint.labelY + endpoint.labelHeight / 2 + gap;
+    }
+    cursor = pad.top + h;
+    for (let i=ordered.length-1;i>=0;i--) {
+      const endpoint=ordered[i];
+      endpoint.labelY = Math.min(endpoint.labelY, cursor-endpoint.labelHeight/2);
+      cursor = endpoint.labelY-endpoint.labelHeight/2-gap;
+    }
+    const labelX = width - pad.right + 15;
+    for (const endpoint of ordered) {
+      const {s,p,target,labelY,lines} = endpoint;
+      const startX=x(p.year), elbowX=width-pad.right+4;
+      root.append(svg('path',{
+        d:'M '+startX+' '+target+' H '+elbowX+' L '+(labelX-4)+' '+labelY,
+        class:'research-country-label-leader',fill:'none',stroke:s.color,'stroke-width':1.2,
+        opacity:.85,...(p.year<2025?{'stroke-dasharray':'2 4'}:{})
+      }));
+      const label=svg('text',{x:labelX,y:labelY-(lines.length-1)*lineHeight/2+labelSize*.33,
+        class:'research-country-end-label',fill:s.color,style:'font-size:'+labelSize+'px!important;font-weight:700','font-size':labelSize,'font-weight':'bold'});
+      lines.forEach((line,i)=>label.append(svg('tspan',{x:labelX,dy:i===0?0:lineHeight,style:'font-size:'+labelSize+'px!important'},line)));
+      root.append(label);
+    }
+    if(endpoints.some(endpoint=>endpoint.p.year<2025)) {
+      el('note').textContent += ' If 2025 is missing, the country label shows its last reported year; dotted leaders are labels, not employment estimates.';
     }
     chart.append(root);
   }

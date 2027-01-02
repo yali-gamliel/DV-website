@@ -1994,3 +1994,46 @@
 .labor-market{width:100%;margin:0 auto;border:0;box-shadow:none;}
 .labor-market .labor-market-flow{display:block;width:100%;}
 .labor-market :is(.story,.conclusion){box-shadow:none;}
+
+/* Match illustration backgrounds to the surrounding paper; continue the final
+   dark panel through chapter navigation and the site footer. */
+.research-shell #part-2-reality .labor-market{--paper:var(--research-paper,#fdfaf4);}
+.research-shell #part-2-reality .labor-market .art{background-color:transparent!important;mix-blend-mode:multiply;}
+.research-shell #part-2-reality .labor-market .illustrated-copy{background:transparent;}
+.research-shell #part-2-reality .labor-market .illustrated-copy img:not(.future-door-art){mix-blend-mode:multiply;background:transparent;}
+.research-shell #part-2-reality .labor-market .geo-watermark{background:var(--paper);}
+.research-shell #part-2-reality .labor-market .geo-watermark::before{mix-blend-mode:multiply;}
+.research-shell #part-2-reality .labor-market #future{padding-top:48px;padding-bottom:38px;background:#203d39!important;color:#f4e8d4;}
+.research-shell #part-2-reality .labor-market #future .illustrated-copy{max-width:1180px;margin:0 auto;align-items:center;}
+.research-shell #part-2-reality .labor-market #future .copy h2{color:#f4e8d4;font-size:clamp(34px,4.2vw,56px);}
+.research-shell #part-2-reality .future-door-art{display:block;width:min(100%,390px);height:auto;object-fit:contain;mix-blend-mode:normal;justify-self:center;align-self:center;}
+.research-shell #part-2-reality > .research-chapter-end{box-sizing:border-box;width:100%;margin:0;padding:24px max(var(--research-gutter,24px),calc((100vw - var(--research-content,1200px))/2)) 48px;background:#203d39;border-top:1px solid #f4e8d433;color:#f4e8d4;}
+.research-shell #part-2-reality .research-chapter-end :is(.research-chapter-next,.research-next-copy small,.research-next-copy strong,.research-next-arrow){color:#f4e8d4;}
+.research-shell #part-2-reality .research-chapter-end .research-next-arrow{border-color:#f4e8d4;}
+.research-shell #part-2-reality .research-chapter-next:hover .research-next-arrow{background:#f4e8d4;color:#203d39;}
+.research-shell:has(#part-2-reality:not([hidden])) > .research-footer{background:#203d39;color:#f4e8d4;border-top-color:#f4e8d433;}
+@media(max-width:850px){.research-shell #part-2-reality .future-door-art{width:min(75%,300px);}}
+
+/* Editorial refinements: seamless illustrations, dark-green titles and notes. */
+.research-shell #part-2-reality .labor-market :is(.story,.hero,.copy,.illustrated-copy,.geography-intro){background-color:var(--paper)!important;}
+.research-shell #part-2-reality .labor-market #future :is(.copy,.illustrated-copy){background-color:transparent!important;}
+.research-shell #part-2-reality .labor-market .occupation-table-art{background-color:transparent!important;mix-blend-mode:multiply;isolation:auto;}
+.research-shell #part-2-reality .labor-market .art{mix-blend-mode:multiply!important;}
+.research-shell #part-2-reality .labor-market .geography-intro.geo-side{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:clamp(20px,5vw,56px);max-width:1000px;margin:0 auto 32px;}
+.research-shell #part-2-reality .labor-market .geo-side .copy{margin:0 auto;width:100%;text-align:center;max-width:680px;}
+.research-shell #part-2-reality .geography-globe-art{width:100%;max-width:320px;display:block;margin:auto;mix-blend-mode:multiply;}
+.research-shell #part-2-reality #research-compare-occupations > p{text-align:center!important;max-width:900px;margin-inline:auto;}
+.research-shell #part-2-reality .labor-market :is(figure h3,.occupations-heading,.chart-toolbar .chart-title){color:#203d39!important;}
+.research-shell #part-2-reality .labor-market details.chart-notes{text-align:left!important;margin:10px 0!important;}
+.research-shell #part-2-reality .ai-hiring-density{fill:#203d39;fill-opacity:.97;stroke:#203d39;stroke-width:1.6;}
+.research-shell #part-2-reality .ai-hiring-active .ai-hiring-density{fill:#356b60;stroke:#203d39;stroke-width:2.1;}
+.research-shell #part-2-reality .ai-hiring-median line{stroke:#d9cda6;stroke-width:2;}
+.research-shell #part-2-reality .ai-hiring-median circle{fill:#d9cda6;stroke:#203d39;}
+.research-shell #part-2-reality .ai-hiring-key-median{border-left-color:#b4a16d;background:#203d39;}
+.research-shell #part-2-reality .ai-hiring-country-mark line{stroke:#fff;stroke-dasharray:none;stroke-width:2.6;}
+.research-shell #part-2-reality .ai-hiring-country-mark path{fill:#fff;stroke:#203d39;stroke-width:1.5;}
+.research-shell #part-2-reality .ai-hiring-key-country{background:#fff;border:1px solid #203d39;}
+.research-shell #part-2-reality .ai-hiring-zero{stroke:#b6b0a2;}
+.research-shell #part-2-reality .future-door-art{width:min(100%,480px);}
+.research-shell #part-2-reality .labor-market #future .illustrated-copy{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);}
+@media(max-width:850px){.research-shell #part-2-reality .labor-market .geography-intro.geo-side{display:flex;flex-direction:column;gap:12px}.research-shell #part-2-reality .geography-globe-art{max-width:220px}.research-shell #part-2-reality .future-door-art{width:min(85%,370px)}}

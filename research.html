@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="research_labor_market.css">
     <link rel="stylesheet" href="research_shell.css">
     <link rel="stylesheet" href="research_perception.css">
+    <link rel="stylesheet" href="research_future.css">
 
     <!-- Shared D3 library. Add visualization-specific scripts in the relevant block below. -->
     <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -29,6 +30,7 @@
     <!-- PART 2 SCRIPTS: END -->
 
     <!-- PART 3 SCRIPTS: START -->
+    <script type="module" src="js/research_future.js"></script>
     <!-- PART 3 SCRIPTS: END -->
 <style>
 /* Part II: use the labor market chapter's paper, spacing and type scale. */
@@ -199,7 +201,7 @@
 <div class="pp-point pp-replace" style="left:37.200%"><b><strong>37%</strong>Replace my job</b></div>
 <div class="pp-point pp-change" style="left:61.300%"><b><strong>61%</strong>Change how I work</b></div></div>
 <p>More people expect AI to change how they work than to replace their jobs.</p>
-<details><summary>How was the gap calculated?</summary>
+<details class="chart-notes"><summary>How was the gap calculated?</summary>
 Change · 22.3% + 39.0% = 61.3%<br>Replacement · 11.3% + 25.9% = 37.2%<br>Gap · 61.3 − 37.2 = 24.1 percentage points, rounded to 24.<br>
 The two questions were asked separately. A respondent could consider both outcomes likely.</details>
 <small><a href="https://www.ipsos.com/sites/default/files/ct/publication/documents/2025-06/Ipsos-AI-Monitor-2025.pdf#page=46">Ipsos AI Monitor 2025 · pp. 46–47</a> &nbsp; / &nbsp; <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_9_public_opinion.pdf#page=9">Stanford AI Index 2026 · Fig. 9.1.7</a></small>
@@ -328,14 +330,14 @@ The two questions were asked separately. A respondent could consider both outcom
     };
 })();
 </script>
-<section class="story" id="productivity"><div class="illustrated-copy productivity-reversed"><div role="img" aria-label="A worker at a laptop with a small AI sparkle." class="art art-worker"></div><div class="copy"><h2>Does Higher Productivity or Better Quality Mean Fewer Jobs?</h2><p class="opening-question">As we have seen, artificial intelligence <strong>can help people work faster and more efficiently</strong>. But if employees can accomplish more in less time, <strong>does that mean businesses will eventually need fewer workers?</strong></p><p>Higher productivity can reduce the need for some workers, but it can also help businesses <strong>expand, develop new services and create jobs.</strong></p><p>A 2026 study of European firms found that AI adoption raised labor productivity by about 4%, <strong>without a short-term decline in employment.</strong> Northwestern University research similarly finds that productivity gains can support job growth at the firm level, even when demand for some occupations falls.</p><p class="sources">Sources: <a href="https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms">BIS, 2026</a> · <a href="https://www.kellogg.northwestern.edu/academics-research/research/detail/2025/artificial-intelligence-and-the-labor-market/">Northwestern University</a></p></div></div></section>
-<section class="story chapter-block" id="adoption"><div class="chapter-stage"><p class="transition">Whether productivity gains translate into changes in employment also depends on how widely businesses actually use AI.</p></div><div class="copy"><h2>AI Adoption Across Businesses</h2><p>According to Eurostat, <strong>AI adoption among EU businesses is growing at an accelerating pace.</strong> The share of enterprises using AI has more than doubled since 2024.</p></div><figure class="visual compact"><div id="adoption-chart"></div><figcaption>Share of EU enterprises with 10 or more employees using AI technologies. Source: <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261215-2">Eurostat, 2026</a> and <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2">2025 release</a>.</figcaption><details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>No observation for 2022.</p></div></details></figure><div class="copy"><p>In the United States, surveys conducted between December 2025 and May 2026 found that approximately <strong>17–20% of businesses</strong> were using AI in at least one business function. The figures are not directly comparable with the European survey, but both show that <strong>many businesses have yet to adopt AI</strong>.</p><p>Adoption also varies widely across industries. The OECD identifies ICT and professional and scientific services as the leading sectors in 2025.</p><figure class="mini-visual oecd-visual" aria-label="Share of OECD firms using AI in 2025: ICT 57.3%, professional and scientific services 36.8%">
+<section class="story" id="productivity"><div class="illustrated-copy productivity-reversed"><div role="img" aria-label="A worker at a laptop with a small AI sparkle." class="art art-worker"></div><div class="copy"><h2>Does Higher Productivity or Better Quality Mean Fewer Jobs?</h2><p class="opening-question">As we have seen, artificial intelligence can help people <strong>work faster, more efficiently and produce higher-quality work.</strong> But if employees can achieve better results in less time, <strong>does that mean businesses will eventually need fewer workers?</strong></p><p>Higher productivity can reduce the need for some workers, but it can also help businesses <strong>expand, develop new services and create jobs.</strong></p><p>A 2026 study of European firms found that AI adoption raised labor productivity by about 4%, <strong>without a short-term decline in employment.</strong> Northwestern University research similarly finds that productivity gains can support job growth at the firm level, even when demand for some occupations falls.</p><p class="sources">Sources: <a href="https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms">BIS, 2026</a> · <a href="https://www.kellogg.northwestern.edu/academics-research/research/detail/2025/artificial-intelligence-and-the-labor-market/">Northwestern University</a></p></div></div></section>
+<section class="story chapter-block" id="adoption"><div class="chapter-stage"><p class="transition">Whether productivity gains translate into changes in employment also depends on how widely businesses actually use AI.</p></div><div class="copy"><h2>AI Adoption Across Businesses</h2><p>According to Eurostat, <strong>AI adoption among EU businesses is growing at an accelerating pace.</strong> The share of enterprises using AI has more than doubled since 2024.</p></div><figure class="visual compact"><div id="adoption-chart"></div><figcaption>Share of EU enterprises with 10 or more employees using AI technologies. Source: <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261215-2">Eurostat, 2026</a> and <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2">2025 release</a>.</figcaption></figure><div class="copy"><p>In the United States, surveys conducted between December 2025 and May 2026 found that approximately <strong>17–20% of businesses</strong> were using AI in at least one business function. The figures are not directly comparable with the European survey, but both show that <strong>many businesses have yet to adopt AI</strong>.</p><p>Adoption also varies widely across industries. The OECD identifies ICT and professional and scientific services as the leading sectors in 2025.</p><figure class="mini-visual oecd-visual" aria-label="Share of OECD firms using AI in 2025: ICT 57.3%, professional and scientific services 36.8%">
   <div class="mini-bars">
     <div class="mini-bar-row"><span>Information &amp; communication technology</span><div class="mini-track"><i style="--pct:57.3%;--bar-color:#4b8c81"></i></div><strong>57.3%</strong></div>
     <div class="mini-bar-row"><span>Professional &amp; scientific services</span><div class="mini-track"><i style="--pct:36.8%;--bar-color:#94b4c9"></i></div><strong>36.8%</strong></div>
   </div><figcaption>% of firms using AI in 2025 · <a href="https://www.oecd.org/en/topics/artificial-intelligence.html">OECD</a></figcaption>
 </figure><p class="sources">Sources: <a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html">U.S. Census Bureau, 2026</a> · <a href="https://www.oecd.org/en/topics/artificial-intelligence.html">OECD</a></p></div></section>
-<section class="story chapter-block" id="occupations"><div class="chapter-stage"><p class="transition">As we have just seen, AI adoption is uneven across industries. Its effects on employment may therefore emerge at different speeds across industries and occupations.</p></div><div class="copy"><div class="occupation-table-art" role="img" aria-label="A programmer at his laptop, doctor drinking coffee, chef looking forward, photographer checking his camera, a businessman and a woman on the phone, seated at a shared table."></div><h2>Are All Occupations Equally Exposed to AI?</h2><p>The International Labour Organization identifies <strong>clerical occupations as particularly exposed to generative AI</strong>, while exposure is also increasing across several highly digitized professional and technical roles.</p><p>However, <strong>exposure alone does not determine how vulnerable workers are.</strong> A 2026 study by GovAI and Brookings also considers how easily workers could adapt if displaced. Most highly exposed workers have above-median adaptive capacity, but a smaller group has limited resources to manage a job transition.</p><figure class="mini-visual adaptive-visual" aria-label="Among 37.1 million highly AI-exposed U.S. workers, 26.5 million have above-median adaptive capacity, 4.5 million fall between the low and median thresholds, 6.1 million have bottom-quartile adaptive capacity.">
+<section class="story chapter-block" id="occupations"><div class="chapter-stage"><p class="transition">As we have just seen, AI adoption is uneven across industries. Its effects on employment may therefore emerge at different speeds across industries and occupations.</p></div><div class="copy"><div class="occupation-table-art" role="img" aria-label="A programmer at his laptop, doctor drinking coffee, chef looking forward, photographer checking his camera, a businessman and a woman on the phone, seated at a shared table."></div><h2>Are All Occupations Equally Exposed to AI?</h2><p>The International Labour Organization identifies <strong>clerical occupations as particularly exposed to generative AI</strong>, while exposure is also increasing across several highly digitized professional and technical roles.</p><p>However, <strong>exposure alone does not determine how vulnerable workers are.</strong> A 2026 study by GovAI and Brookings also considers how easily workers could adapt if displaced. The chart below divides the 37.1 million U.S. workers in the highest quarter of AI exposure by their capacity to adapt if displaced. <strong>Over 70% have above-median adaptive capacity, while around one in six fall below the bottom-quartile adaptive-capacity threshold.</strong> The remainder fall between these two thresholds.</p><figure class="mini-visual adaptive-visual" aria-label="Among 37.1 million highly AI-exposed U.S. workers, 26.5 million have above-median adaptive capacity, 4.5 million fall between the low and median thresholds, 6.1 million have bottom-quartile adaptive capacity.">
   <div class="adaptive-total"><strong>37.1 million</strong><span>Highly AI-exposed U.S. workers</span></div>
   <div class="stacked-track" role="img" aria-label="71.4 percent above median; 12.1 percent intermediate; 16.4 percent bottom quartile">
    <div class="stack-segment strong-cap" style="--n:26.5" title="26.5 million · 71.4%"><span>71.4%</span></div>
@@ -348,7 +350,7 @@ The two questions were asked separately. A respondent could consider both outcom
     <div><i class="low-cap"></i><strong>6.1M</strong><span>Bottom quartile</span></div>
   </div>
   <figcaption>Adaptive capacity within the top quartile of AI exposure · <a href="https://www.brookings.edu/articles/measuring-us-workers-capacity-to-adapt-to-ai-driven-job-displacement/">Brookings, 2026</a>.</figcaption>
-<details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>Percentages are rounded; the middle category is the residual between the reported high- and low-capacity groups.</p></div></details></figure><p class="sources">Sources: <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO, 2025</a> · <a href="https://www.brookings.edu/articles/measuring-us-workers-capacity-to-adapt-to-ai-driven-job-displacement/">Brookings, 2026</a> · <a href="https://www.washingtonpost.com/technology/interactive/2026/jobs-most-affected-ai-automation/">The Washington Post, 2026</a></p><p class="emphasis"><strong>Being highly exposed to AI does not necessarily mean being easily replaced.</strong> But are these differences already reflected in employment trends?</p></div><div class="research-occupations panel" id="research-compare-occupations">
+</figure><p class="sources">Sources: <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO, 2025</a> · <a href="https://www.brookings.edu/articles/measuring-us-workers-capacity-to-adapt-to-ai-driven-job-displacement/">Brookings, 2026</a> · <a href="https://www.washingtonpost.com/technology/interactive/2026/jobs-most-affected-ai-automation/">The Washington Post, 2026</a></p><p class="emphasis"><strong>Being highly exposed to AI does not necessarily mean being easily replaced.</strong> But are these differences already reflected in employment trends?</p></div><div class="research-occupations panel" id="research-compare-occupations">
             <h3 class="occupations-heading">Employment Trends in Europe and the United States</h3>
             <p>Explore employment trends between 2016 and 2025 for occupations selected for their potential exposure to AI. Choose a country and one or more occupations.</p>
             <div class="chart-toolbar"><h3 id="research-occ-chart-title" class="chart-title"></h3>
@@ -360,11 +362,11 @@ The two questions were asked separately. A respondent could consider both outcom
             <div id="research-occ-chart-wrap" class="chart-wrap"><div id="research-occ-chart" aria-live="polite">Loading employment trends…</div><div class="tooltip" id="research-occ-tooltip" hidden></div></div>
             <div class="legend" id="research-occ-legend"></div>
             <details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><div class="note" id="research-occ-note"></div>
-            <p class="foot">Employment counts describe observed labor-market changes; the chart does not establish that AI caused them.</p>
+            
             </div></details><p class="source" id="research-occ-source"></p>
             </div></div>
             </div></section>
-<section class="story chapter-block" id="geography"><div class="chapter-stage"><p class="transition">AI’s impact may also vary according to where people work.</p></div><div class="geography-intro geo-refined"><div class="copy geo-heading"><h2>Does Geography Matter?</h2></div><div class="geo-watermark"><div class="copy geo-paragraphs"><p>Differences in economic structures, technological infrastructure, workforce skills and AI adoption may contribute to different employment patterns across countries.</p><p>Eurostat’s 2025 enterprise survey found that <strong>AI adoption increased in almost all EU countries between 2024 and 2025</strong>. However, the <strong>extent of adoption differed considerably across countries</strong>, highlighting how unevenly AI is becoming part of European workplaces.</p></div></div></div><figure class="visual country-adoption"><h3>Enterprises using AI technologies, 2024 and 2025</h3><div class="adoption-key" aria-label="Legend"><span><i class="y24"></i>2024</span><span><i class="y25"></i>2025</span></div><div class="country-adoption-scroll"><div id="country-adoption-chart"></div></div><figcaption class="source-minimal"><a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2">Eurostat, 2025</a> · Approximate chart readings</figcaption><details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>* Netherlands: break in the time series.</p></div></details></figure><div class="copy"><p>The International Labour Organization also estimates that <strong>34% of employment in high-income countries</strong> is potentially exposed to generative AI, compared with <strong>11% in low-income countries</strong>.</p><p class="sources">Source: <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO, 2025</a></p><p class="emphasis">Are occupations following similar employment trajectories across countries, or is the transformation of work geographically uneven?</p></div>
+<section class="story chapter-block" id="geography"><div class="chapter-stage"><p class="transition">AI’s impact may also vary according to where people work.</p></div><div class="geography-intro geo-side"><div class="copy"><h2>Does Geography Matter?</h2><p>Differences in economic structures, technological infrastructure, workforce skills and AI adoption may contribute to different employment patterns across countries.</p><p>Eurostat’s 2025 enterprise survey found that <strong>AI adoption increased in almost all EU countries between 2024 and 2025</strong>. However, the <strong>extent of adoption differed considerably across countries</strong>, highlighting how unevenly AI is becoming part of European workplaces.</p></div><img class="geography-globe-art" src="assets/labor_market/globe.webp" alt="Hand-drawn globe showing the geographic dimension of employment." loading="lazy"></div><figure class="visual country-adoption"><h3>Enterprises using AI technologies, 2024 and 2025</h3><div class="adoption-key" aria-label="Legend"><span><i class="y24"></i>2024</span><span><i class="y25"></i>2025</span></div><div class="country-adoption-scroll"><div id="country-adoption-chart"></div></div><figcaption class="source-minimal"><a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2">Eurostat, 2025</a> · Approximate chart readings</figcaption><details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p>* Netherlands: break in the time series.</p></div></details></figure><div class="copy"><p>The International Labour Organization also estimates that <strong>34% of employment in high-income countries</strong> is potentially exposed to generative AI, compared with <strong>11% in low-income countries</strong>.</p><p class="sources">Source: <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO, 2025</a></p><p class="emphasis">Are occupations following similar employment trajectories across countries, or is the transformation of work geographically uneven?</p></div>
 <div class="research-occupations panel" id="eurostat-map-section">
                 <h3 class="occupations-heading">Employment Change Across Europe</h3>
                 <p>Explore percentage changes in employment for selected occupations between 2022 and 2025.</p>
@@ -379,7 +381,7 @@ The two questions were asked separately. A respondent could consider both outcom
                         </div>
                         <p id="eurostat-map-detail" class="eurostat-map-detail" aria-live="polite">Hover over a country or focus it to see employment and observation flags.</p>
                         <details class="chart-notes"><summary>Chart notes</summary><div class="chart-note-body"><p class="eurostat-map-note">Gray means at least one selected occupation has missing data for 2022 or 2025, or the combined 2022 baseline is zero. When selecting multiple categories, employment is summed before calculating percentage change. Parent categories include all their constituent occupations.</p>
-                        <p>Employment changes do not establish that AI caused them.</p></div></details><p class="eurostat-map-source">Source: Eurostat EU Labour Force Survey, employment by occupation (thousands of employed people).</p>
+                        </div></details><p class="eurostat-map-source">Source: Eurostat EU Labour Force Survey, employment by occupation (thousands of employed people).</p>
                     </div>
                 </div>
             </div>
@@ -434,41 +436,8 @@ The two questions were asked separately. A respondent could consider both outcom
                     </figure>
                 <p id="ai-hiring-year-detail" class="ai-hiring-year-detail" aria-live="polite"></p>
                 <p id="ai-hiring-status" class="ai-hiring-status" role="status"></p>
-                <div id="ai-hiring-country-detail" class="ai-hiring-country-detail" hidden>
-                    <table>
-                        <caption id="ai-hiring-country-caption"></caption>
-                        <thead><tr><th scope="col">Year</th><th scope="col">Annual mean index</th><th scope="col">Months</th></tr></thead>
-                        <tbody id="ai-hiring-country-values"></tbody>
-                    </table>
-                </div>
-                <details class="ai-hiring-method chart-notes">
-                    <summary>Chart notes</summary>
-                    <p class="reading-note">X: annual mean of monthly index values. Ridge height: estimated
-                        density across countries, on one shared scale.
-                        “Positive” is the share of observed country means above zero.
-                        Hover, tap or focus a year for statistics; use arrow keys to move between ridges.</p><p>
-                        This indicator concerns human AI talent hiring relative to overall hiring.
-                        It does not count AI systems or total hires. Positive values indicate a
-                        positive relative hiring signal; negative values do not mean layoffs.
-                        These patterns do not establish that AI caused employment changes.
-                    </p>
-                    <p>
-                        Monthly observations are averaged within each country and year.
-                        Countries need at least 11 valid months in every year; all 45 retained
-                        countries have 12. Each country receives equal weight.
-                        Gaussian density estimates use one bandwidth (0.03874) and one height
-                        scale for all eight years. Selecting a country only adds position markers.
-                    </p>
-                    <p>
-                        The exact transformation and smoothing window of this CSV remain
-                        unconfirmed: related LinkedIn/OECD documentation uses differing
-                        formulations. We therefore retain the neutral index label.
-                        Annual averages summarize the supplied monthly indicator; they are
-                        not independently calculated annual hiring growth rates.
-                        LinkedIn coverage is selective, so this is not a worldwide estimate.
-                        <a href="metadata/ai_hiring_ridgeline.md">Full methodology and validation</a>.
-                    </p>
-                </details>
+                
+                <details class="ai-hiring-method chart-notes"><summary>Chart notes</summary><p>Each ridge shows the distribution of annual mean relative AI hiring indices for the same 45 countries. Positive index values indicate a positive relative hiring signal, not the number of hires; negative values do not mean layoffs. All ridges use the same density scale. <a href="metadata/ai_hiring_ridgeline.md">Full methodology</a>.</p></details>
                 <p class="ai-hiring-source">
                     Source:
                     <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf#page=43">Stanford AI Index 2026 / LinkedIn, Figure 4.4.16</a>.
@@ -476,7 +445,7 @@ The two questions were asked separately. A respondent could consider both outcom
                     45 equally weighted countries · 2018–2025.
                 </p>
             </article></section>
-<section class="conclusion" id="future"><div class="illustrated-copy"><div class="copy"><h2>What Does This Mean for the Future of Work?</h2><p>The evidence so far suggests that AI is reshaping the labor market, but <strong>not through a single, uniform process</strong>.</p><p><strong>Different occupations, countries and groups of workers may experience different outcomes.</strong> Productivity gains may support business expansion, while certain tasks, roles and career opportunities may face increasing pressure.</p><p>And although current employment data reveal emerging patterns, they capture <strong>only the early stages of an ongoing technological transformation</strong>.</p><p class="closing">If this is where we stand today, what might the labor market look like in the years ahead?</p></div><div role="img" aria-label="Two people looking through an open doorway toward the future." class="art art-future"></div></div></section>
+<section class="conclusion" id="future"><div class="illustrated-copy"><div class="copy"><h2>What Does This Mean for the Future of Work?</h2></div><img class="future-door-art" src="assets/labor_market/door-question.webp" alt="Two people looking through an open doorway at a question mark." loading="lazy"></div></section>
 
                 </div>
             </div>
@@ -500,8 +469,257 @@ The two questions were asked separately. A respondent could consider both outcom
         <section id="part-3-future" aria-labelledby="part-3-title">
             <div class="research-chapter-heading"><p class="research-chapter-number">Part 03</p><h2 id="part-3-title">The Future – What Lies Ahead?</h2></div>
 
-            <!-- Add research on future impacts and employment projections to 2035 here. -->
-            <!-- Add final synthesis, limitations and conclusions at the end of this part. -->
+<div id="research-future-content">
+
+<section class="future-opening-story" aria-labelledby="part-3-title">
+  <div class="future-opening-sticky">
+    <div class="future-opening-intro">
+      <p class="transition">The changes we see today are only the beginning of a longer story. Let’s look ahead to 2035.</p>
+      <div class="copy">
+        <p>As we have seen, AI is already reshaping work, but its effects are uneven. The U.S. Bureau of Labor Statistics (BLS) projects <strong>approximately 5.9 million additional jobs between 2025 and 2035.</strong></p>
+        <p>These projections combine historical employment patterns with assumptions about labor supply, economic growth, demand, production and technology. They describe <strong>a possible future, not a guaranteed outcome.</strong></p>
+        <p>Even as overall employment grows, some occupations may expand while others contract as technology and demand evolve.</p>
+      </div>
+      <p class="source">Sources: <a href="https://www.bls.gov/news.release/ecopro.nr0.htm">BLS Employment Projections, 2025–2035</a> · <a href="https://www.bls.gov/emp/documentation/projections-methods.htm">Projection methodology</a></p>
+    </div>
+    <div class="future-sample">
+      <p class="transition">To explore what this future might look like, we focus on <strong>206 U.S. occupations across 14 occupational families</strong>, all classified by the BLS as having <strong>very high relative exposure to artificial intelligence.</strong></p>
+      <p class="source"><a href="https://www.bls.gov/emp/publications/ai-exposure-categories.htm">BLS AI exposure categories</a></p>
+    </div>
+  </div>
+</section>
+<section class="waffle" aria-labelledby="waffle-heading">
+<h2 id="waffle-heading">Are Most AI-Exposed Occupations Expected to Grow or Decline?</h2>
+<p class="subtitle">Share of occupations · 2025–2035</p>
+<div class="chart-body">
+<div class="grid" role="img" aria-label="100-cell waffle chart. 139 occupations projected to grow, 58 to decline and 9 with no reported numerical change."><span class="waffle-cell" style="--delay:0ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:11ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:22ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:33ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:44ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:55ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:66ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:77ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:88ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:99ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:110ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:121ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:132ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:143ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:154ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:165ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:176ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:187ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:198ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:209ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:220ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:231ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:242ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:253ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:264ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:275ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:286ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:297ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:308ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:319ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:330ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:341ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:352ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:363ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:374ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:385ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:396ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:407ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:418ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:429ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:440ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:451ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:462ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:473ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:484ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:495ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:506ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:517ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:528ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:539ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:550ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:561ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:572ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:583ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:594ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:605ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:616ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:627ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:638ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:649ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:660ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:671ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:682ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:693ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:704ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:715ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:726ms;background:#A7DCC0"></span><span class="waffle-cell" style="--delay:737ms;background:linear-gradient(to right,#A7DCC0 0.00000000% 47.57281553%,#F1ADA9 47.57281553% 100.00000000%)"></span><span class="waffle-cell" style="--delay:748ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:759ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:770ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:781ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:792ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:803ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:814ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:825ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:836ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:847ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:858ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:869ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:880ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:891ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:902ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:913ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:924ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:935ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:946ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:957ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:968ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:979ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:990ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:1001ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:1012ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:1023ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:1034ms;background:#F1ADA9"></span><span class="waffle-cell" style="--delay:1045ms;background:linear-gradient(to right,#F1ADA9 0.00000000% 63.10679612%,#D4DCE1 63.10679612% 100.00000000%)"></span><span class="waffle-cell" style="--delay:1056ms;background:#D4DCE1"></span><span class="waffle-cell" style="--delay:1067ms;background:#D4DCE1"></span><span class="waffle-cell" style="--delay:1078ms;background:#D4DCE1"></span><span class="waffle-cell" style="--delay:1089ms;background:#D4DCE1"></span></div>
+<ul class="legend"><li><span class="swatch" style="background:#A7DCC0"></span><div><strong class="share" data-target="67.4757281553">67.5%</strong><span class="legend-label">Projected growth</span><small>139 occupations</small></div></li><li><span class="swatch" style="background:#F1ADA9"></span><div><strong class="share" data-target="28.1553398058">28.2%</strong><span class="legend-label">Projected decline</span><small>58 occupations</small></div></li><li><span class="swatch" style="background:#D4DCE1"></span><div><strong class="share" data-target="4.3689320388">4.4%</strong><span class="legend-label">No reported change</span><small>9 occupations</small></div></li></ul>
+</div>
+<details class="chart-notes"><summary>Chart notes</summary><p>Each full square represents 1% of the 206 occupations, weighted equally rather than by employment. Growth, decline and no reported change use the sign of BLS’s published numeric change; values are rounded.</p></details>
+<p class="source">Source: <a href="https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx" target="_blank" rel="noopener">BLS, AI exposure categories and 2025–35 employment projections (XLSX)</a> · 206 detailed occupations</p>
+</section>
+<section class="next-transition" aria-label="Transition to the next section"><p class="transition">Most of the occupations we examined are expected to grow, even with very high exposure to AI. But behind that reassuring picture, some professions face a very different future.</p></section>
+<section class="story-section" id="occupational-landscape" aria-labelledby="landscape-heading">
+  <img class="future-section-art" src="assets/future_work/work-vignettes.webp" alt="" loading="lazy">
+  <h2 class="story-heading" id="landscape-heading">Which Occupations Will Grow, and Which Will Decline?</h2>
+  <div class="copy">
+    
+    <p>Looking beyond the number of occupations expected to expand or contract, we can explore where employment is projected to be concentrated in 2035.</p>
+  </div>
+  <figure class="bubble-figure" aria-labelledby="landscape-chart-title">
+    <h3 id="landscape-chart-title">The Changing Structure of the Labor Market</h3>
+    <p class="subtitle">Projected employment in 2035</p>
+    <div class="bubble-toolbar">
+        <label class="bubble-select-label"><span>Occupations</span><select id="bubble-scope"><option value="families">All families</option><option value="all">All occupations</option></select></label>
+      <label class="bubble-select-label"><span>Employment axis</span><select id="bubble-scale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></label>
+    </div>
+    <div class="bubble-layout"><div class="bubble-chart-wrap" id="bubble-wrap">
+      <svg id="bubble-chart" role="group" aria-label="Interactive projected employment bubble chart" preserveAspectRatio="xMidYMid meet"><g id="bubble-axes" aria-hidden="true"></g><g id="bubble-points"></g></svg>
+      <div class="bubble-tooltip" id="bubble-tooltip" role="tooltip" hidden></div>
+    </div>
+    <div class="bubble-legend" id="bubble-legend" role="group" aria-label="Occupational families ranked by projected employment share"></div></div>
+    <p class="bubble-hint" id="bubble-hint">Select a family bubble or its name to explore its occupations. Hover or focus a bubble for details.</p>
+    <div class="bubble-detail" id="bubble-detail" aria-live="polite" hidden></div>
+    <details class="chart-notes"><summary>Chart notes</summary><p>Bubble size indicates share of total projected U.S. employment (176.20 million); minimum sizes keep small occupations visible. Family totals include only the selected very-high-exposure occupations. The vertical employment axis can be logarithmic or linear.</p></details>
+    <p class="source">Sources: <a href="https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx" target="_blank" rel="noopener">BLS AI exposure categories and 2025–35 employment projections</a> · <a href="https://www.bls.gov/emp/tables/occupational-separations-and-openings.htm" target="_blank" rel="noopener">BLS total U.S. employment</a></p>
+  </figure>
+  <div class="next-transition"><p class="transition">At first glance, the growth we just saw looks promising. But imagine that the pace of recent years had continued into the next decade.</p></div>
+</section>
+
+<section class="story-section" id="historical-projection" aria-labelledby="historical-projection-heading">
+  <h2 class="story-heading" id="historical-projection-heading">Does Growth Necessarily Mean Progress?</h2>
+  <div class="copy">
+    
+    <p>By comparing historical employment trends with future projections, we can explore <strong>whether occupations are expected to experience accelerated growth, slower growth, or a reversal of their previous trends.</strong> Different historical periods can lead to different expectations for the future.</p>
+  </div>
+  <figure class="scenario-figure" aria-labelledby="scenario-heading">
+    <h3 id="scenario-heading">Historical Trends vs. BLS Projections</h3>
+    <p class="subtitle">Estimated employment in 2035</p>
+    <div class="scenario-toolbar">
+      <div class="scenario-range" role="group" aria-label="Historical trend year range">
+        <div class="scenario-range-title">Historical trend period <output id="scenario-period" for="scenario-start scenario-end">2021–2025</output></div>
+        <div class="scenario-slider" id="scenario-slider">
+          <div class="scenario-rail" aria-hidden="true"><span id="scenario-range-fill"></span></div>
+          <input type="range" id="scenario-start" min="2016" max="2025" step="1" value="2021" aria-label="Historical trend start year">
+          <input type="range" id="scenario-end" min="2016" max="2025" step="1" value="2025" aria-label="Historical trend end year">
+        </div>
+        <div class="scenario-year-ticks" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="scenario-key" aria-label="Legend"><span><i class="scenario-swatch scenario-swatch-positive"></i> Growth vs. 2025</span><span><i class="scenario-swatch scenario-swatch-negative"></i> Decline vs. 2025</span><span><i class="scenario-swatch scenario-swatch-neutral"></i> No change</span><span>← Below trend · Above trend →</span></div>
+    <p id="scenario-short-warning" class="scenario-warning" hidden>Short historical window: extrapolating a rate estimated from only two or three annual observations can produce extreme results.</p>
+    <div class="scenario-nav">
+      <button id="scenario-back" type="button" hidden>← All occupational families</button>
+      <h4 id="scenario-view-title" tabindex="-1">All occupational families</h4>
+      <span id="scenario-coverage" class="scenario-coverage" aria-live="polite"></span>
+    </div>
+    <p class="scenario-hint" id="scenario-hint">Select a family to explore its individual occupations.</p>
+    
+    <div class="scenario-scroll"><div class="scenario-chart" id="scenario-chart" aria-label="Compare projected number of jobs by occupational family"></div></div>
+    
+    <details class="chart-notes"><summary>Chart notes</summary><p>Historical scenarios fit a log-linear trend to complete, comparable OEWS observations for the selected years and apply it to the 2025 BLS baseline. Family comparisons include the same eligible occupations on both sides; gray indicates unavailable historical coverage. The percentage is the difference relative to the historical scenario, while color signals projected change relative to 2025. The scenario is an extrapolation, not a forecast of employment without AI.</p></details>
+    <p class="source">Sources: <a href="https://www.bls.gov/oes/tables.htm" target="_blank" rel="noopener">BLS OEWS, May 2016–2025</a> · <a href="https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx" target="_blank" rel="noopener">BLS AI exposure categories and 2025–35 employment projections</a> · <a href="https://www.bls.gov/emp/frequently-asked-questions.htm" target="_blank" rel="noopener">Employment Projections methodology and population coverage</a></p>
+  </figure>
+  <p class="copy scenario-insight">Across most historical windows we tested, <strong>the majority of occupations projected to grow by 2035 are expected to grow more slowly than if their historical trend had continued.</strong> Growth, in other words, does not necessarily mean keeping pace.</p>
+  <div class="next-transition"><p class="transition">We have traced the rise and fall of entire professions. Yet the future of a single occupation may be more complicated than one national figure suggests.</p></div>
+</section>
+
+<section id="industry-projections" class="story-section" aria-labelledby="industry-heading">
+  <h2 class="story-heading" id="industry-heading">Does the Industry Matter?</h2>
+  <div class="copy">
+    <p><strong>Workers with similar skills may face very different employment prospects depending on the industry in which they work.</strong></p>
+    <p>Different industries face different conditions, from changing demand to technological adoption. By examining employment projections across industries, we can explore where opportunities for the same profession are expected to expand or contract.</p>
+  </div>
+  <figure class="industry-figure" aria-labelledby="industry-chart-heading">
+    <h3 id="industry-chart-heading">Employment Across Industries</h3>
+    <p class="subtitle">U.S. employment estimates for 2025 and projections for 2035</p>
+    <div class="industry-toolbar">
+      <details class="industry-picker" id="industry-picker">
+        <summary id="industry-picker-summary">Select occupations (4)</summary>
+        <div class="industry-picker-panel">
+          <label class="industry-search-label">Find an occupation <input id="industry-search" type="search" placeholder="Search occupations…" autocomplete="off"></label>
+          <div class="industry-picker-actions"><span id="industry-selection-count" aria-live="polite"></span><button type="button" id="industry-clear">Clear selection</button></div>
+          <div class="industry-picker-list" id="industry-picker-list"></div>
+        </div>
+      </details>
+      <label class="industry-sort">Industry level <select id="industry-level"><option value="sector">Major industries</option><option value="subsector">Sub-industries</option></select></label>
+    </div>
+    <p id="industry-caption" class="industry-caption"></p>
+    <div id="industry-chart" class="industry-chart" aria-label="Employment projections by industry" aria-live="polite"></div>
+    <div id="industry-legend" class="industry-legend"></div>
+    <details class="chart-notes"><summary>Chart notes</summary><p>The seven largest industries by 2025 employment are shown for one occupation; when comparing occupations, the selection also prioritizes major and shared industries. Color encodes 2025–2035 percentage change on a shared scale. Missing or suppressed estimates remain unavailable, not zero. Industry levels exclude self-employment and overlapping aggregates.</p></details>
+    <p class="source">Source: <a href="https://www.bls.gov/emp/ind-occ-matrix/matrix.xlsx" target="_blank" rel="noopener">BLS National Employment Matrix, 2025–2035</a> · <a href="https://www.bls.gov/emp/tables/industry-occupation-matrix-occupation.htm" target="_blank" rel="noopener">Table 1.8</a></p>
+  </figure>
+  <div class="next-transition"><p class="transition">The same profession can face strikingly different prospects depending on where people work. Let’s look behind those numbers at the forces moving them.</p></div>
+</section>
+
+<section id="projection-drivers" class="story-section" aria-labelledby="drivers-heading">
+  <h2 class="story-heading" id="drivers-heading">What Is Driving Employment Changes?</h2>
+  <div class="copy">
+    <p>AI is only one part of a much broader transformation of work. <strong>Projected employment changes reflect changing demand, new ways of organizing work and technological advances.</strong></p>
+    <p>The BLS provides five qualitative explanations for changes in how occupations are used across industries:</p>
+    <div class="drivers-board-scene"><img src="assets/future_work/board-writer.webp" class="drivers-board-writer" alt="" loading="lazy"><div class="drivers-board"><ul class="drivers-factor-copy">
+      <li><strong>Demand change:</strong> changes in demand for specific products or services alter how many workers are needed to supply them.</li>
+      <li><strong>Productivity change:</strong> improvements in methods and workflows mean fewer workers may be needed to produce the same output.</li>
+      <li><strong>Capital/labor substitution:</strong> equipment, software or AI takes over tasks previously performed by workers, or changes the balance between labor and capital.</li>
+      <li><strong>Occupational substitution:</strong> responsibilities move from one occupation to another as employers reorganize how work is performed.</li>
+      <li><strong>Sourcing change:</strong> employers change where work is performed, such as by bringing tasks in-house or outsourcing them to another organization.</li>
+    </ul></div></div>
+    <p>These factors can overlap; none is exclusive to AI.</p>
+  </div>
+  <figure class="drivers-figure" aria-labelledby="drivers-chart-title">
+    <h3 id="drivers-chart-title">Factors Shaping the Future of Occupations</h3>
+    <p class="subtitle">Projected employment changes, 2025–2035</p>
+    <div class="drivers-mode" role="group" aria-label="Visualization display">
+      <button id="drivers-filter-mode" type="button" aria-pressed="true">Change magnitude</button>
+      <button id="drivers-family-mode" type="button" aria-pressed="false">Compare occupations</button>
+    </div>
+    <div id="drivers-treemap-panel"><div class="drivers-controls">
+      <div id="drivers-filters" class="drivers-filters" role="group" aria-label="Select factors"></div>
+      <button id="drivers-reset" type="button" class="drivers-reset">Reset factors</button>
+      <label id="drivers-match-wrap" class="drivers-match" hidden>Match <select id="drivers-match"><option value="any">Any selected factor</option><option value="all">All selected factors</option></select></label>
+    </div>
+    <div class="drivers-key"><label class="drivers-family-picker">Family <select id="drivers-family-select"><option value="">All families</option></select></label><span id="drivers-coverage" aria-live="polite"></span><button id="drivers-back" type="button" hidden>← All families</button></div>
+    <div class="drivers-scroll"><div class="drivers-tooltip" id="drivers-tooltip" role="tooltip" hidden></div><svg id="drivers-map" width="1000" height="660" viewBox="0 0 1000 660" role="group" aria-label="Treemap of projected occupational employment changes"></svg></div>
+    <p id="drivers-hint" class="drivers-hint"></p>
+    <div id="drivers-detail" class="drivers-detail" aria-live="polite" hidden></div></div>
+<div id="future-network" hidden>
+<div class="toolbar"><details class="picker" id="network-picker"><summary><span id="network-selection-label"></span></summary><div class="panel"><input type="search" id="network-search" placeholder="Search occupations…" aria-label="Search occupations"><div class="panel-top"><span id="network-count"></span><button id="network-clear" type="button">Clear</button></div><div class="groups" id="network-groups"></div></div></details><button id="network-reset" type="button">Reset selection</button></div>
+<div class="chips" id="network-chips"></div>
+<div class="chart-wrap"><svg id="network-chart" class="chart" viewBox="0 0 980 470" role="group" aria-label="Connections between selected occupations and employment drivers"></svg></div>
+<div class="legend"><span><i style="background:#DDEFE2"></i>Projected growth</span><span><i style="background:#F8DDDA"></i>Projected decline</span><span><i style="background:#e2e0da"></i>No change</span></div>
+<div id="network-detail" class="details muted" aria-live="polite">Select a connection or factor to read its BLS explanation.</div>
+
+</div>
+    <details class="chart-notes"><summary>Chart notes</summary><p>Treemap area represents absolute projected job-count change, with a small minimum area; green is growth, red decline, white no change, and gray hatching no published explanation. Filters fade nonmatching tiles; choose a family to zoom. Network connections represent factors mentioned by BLS, not their individual magnitude or direction. A missing explanation is not proof of no effect. <a href="https://www.bls.gov/emp/tables/factors-affecting-occupational-utilization.htm">BLS Table 1.12</a> describes changes in occupational utilization, including industry-specific explanations.</p></details>
+    <p class="source">Sources: <a href="https://www.bls.gov/emp/tables/factors-affecting-occupational-utilization.htm" target="_blank" rel="noopener">BLS Table 1.12</a> · <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Table 1.2</a></p>
+  </figure>
+  <div class="next-transition"><p class="transition">We have looked at the forces transforming jobs. Now let’s see whether the characteristics of those jobs offer clues about their future.</p></div>
+</section>
+
+<section id="worker-qualifications" class="story-section" aria-labelledby="qualifications-heading">
+  <h2 class="story-heading" id="qualifications-heading">Do Workers’ Qualifications and Experience Matter?</h2>
+  <div class="copy">
+    <p>The IMF finds that <strong>college-educated workers are more exposed to AI, but may also be better positioned to benefit from it.</strong> Higher pay does not necessarily mean lower exposure: AI can both assist and automate highly paid cognitive work.</p>
+    <p>Stanford researchers find weaker employment among younger workers in highly exposed occupations, without a comparable gap for older workers. <strong>Education, pay and experience may therefore tell different stories about future employment.</strong></p>
+  </div>
+  <p class="source">Sources: <a href="https://www.imf.org/en/publications/staff-discussion-notes/issues/2024/01/14/gen-ai-artificial-intelligence-and-the-future-of-work-542379" target="_blank" rel="noopener">IMF, 2024</a> · <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford Digital Economy Lab, 2026</a></p>
+  <figure class="qual-figure" aria-labelledby="qual-chart-title">
+    <h3 id="qual-chart-title">Qualifications, Pay and Projected Employment</h3>
+    <p class="subtitle">Projected employment change, 2025–2035</p>
+    <div class="qual-toolbar" role="group" aria-label="Select variables">
+      <button type="button" data-qual="wage" aria-pressed="true">Pay</button>
+      <button type="button" data-qual="education" aria-pressed="false">Education</button>
+      <button type="button" data-qual="experience" aria-pressed="false">Experience</button>
+    </div>
+    <div id="qual-experience-controls" class="qual-exp-controls" hidden role="group" aria-label="Highlight typical experience">
+      <span>Highlight experience:</span>
+      <button type="button" data-exp="all" aria-pressed="true">All</button>
+      <button type="button" data-exp="None" aria-pressed="false">None required</button>
+      <button type="button" data-exp="Less than 5 years" aria-pressed="false">Less than 5 years</button>
+      <button type="button" data-exp="5 years or more" aria-pressed="false">5 years or more</button>
+    </div>
+    <p id="qual-status" class="qual-status" aria-live="polite"></p>
+    <div class="qual-layout"><aside class="qual-family-side"><div class="qual-family-heading"><span>Occupational families</span><button id="qual-family-reset" type="button">Reset families</button></div><div id="qual-family-legend" class="qual-family-legend" role="group" aria-label="Highlight occupational family"></div></aside><div class="qual-scroll"><div class="qual-wrap" id="qual-wrap">
+      <svg id="qual-chart" viewBox="0 0 1000 550" role="group" aria-label="Occupation employment change by qualifications"><g id="qual-axes" aria-hidden="true"></g><g id="qual-points"></g><g id="qual-distribution" aria-hidden="true"></g><g id="qual-trend" aria-hidden="true"></g></svg>
+      <div id="qual-tooltip" class="qual-tooltip" role="tooltip" hidden></div>
+    </div></div>
+    <div id="qual-size-legend" class="qual-size-legend" hidden></div></div>
+    <div id="qual-detail" class="qual-detail" aria-live="polite" hidden></div>
+    <details class="chart-notes"><summary>Chart notes</summary><p>Pay is 2025 median annual wage; education and experience are typical entry requirements. “None required” and “No formal credential” are valid categories. Bubble sizes represent ordered education categories, not numeric distances; horizontal jitter separates points. Violin outlines show normalized density (not counts), and the dashed line is an unweighted linear fit. Both use the highlighted occupations.</p></details>
+    <p class="source">Data: <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Table 1.2</a> · <a href="https://www.bls.gov/emp/documentation/definitions.htm" target="_blank" rel="noopener">BLS definitions</a></p>
+  </figure>
+  <div class="next-transition"><p class="transition">Education, pay and experience offer another way to look at the future. Yet even if a profession shrinks, its doors may not be closed to the next generation of workers.</p></div>
+</section>
+
+<section id="future-opportunities" class="story-section" aria-labelledby="openings-heading">
+  <h2 class="story-heading" id="openings-heading">Where Will Future Job Opportunities Come From?</h2>
+  <div class="copy">
+    <p>A shrinking occupation does not necessarily mean a closed door for new workers. <strong>Job opportunities arise not only from employment growth, but also from workers leaving occupations.</strong> Some move into different professions, while others leave the labor force altogether, including through retirement.</p>
+    <p>In fact, all <strong>58 of the very highly AI-exposed occupations projected to decline</strong> in our sample are still expected to have occupational openings. Exploring these movements gives us a more complete picture of future opportunities than employment growth alone.</p>
+  </div>
+  <p class="source">Source: <a href="https://www.bls.gov/emp/factsheets/occupational-openings-and-separations.htm" target="_blank" rel="noopener">BLS occupational openings and separations</a></p>
+  <figure class="openings-figure" aria-labelledby="openings-chart-heading">
+    <h3 id="openings-chart-heading">Job Openings Beyond Employment Growth</h3>
+    <p class="subtitle">Projected annual averages, 2025–2035</p>
+    <div class="openings-toolbar">
+      <span id="openings-view-title">All occupational families</span>
+      <button id="openings-back" type="button" hidden>← All families</button>
+    </div>
+    <div id="openings-scroll" class="openings-scroll">
+      <div id="openings-wrap" class="openings-wrap">
+        <svg id="openings-chart" role="group" aria-label="Annual occupational separations and openings"><g id="openings-axes" aria-hidden="true"></g><g id="openings-points"></g></svg>
+        <div id="openings-tooltip" class="openings-tooltip" role="tooltip" hidden></div>
+      </div>
+    </div>
+    
+    <div class="openings-legend">
+      <span><i style="background:#F8E7A8;border-color:#DBCA83"></i>Labor force exits</span>
+      <span><i style="background:#D5AA42"></i>Occupational transfers</span>
+      <span><b class="opening-marker growth"></b>Openings · Growth</span>
+      <span><b class="opening-marker decline"></b>Openings · Decline</span>
+      <span><b class="opening-marker neutral"></b>No change</span>
+    </div>
+    <details class="chart-notes"><summary>Chart notes</summary><p>Stacked bars show annual exits and transfers; markers show annual openings, with green or red indicating growth or decline. The dashed segment represents net change, calculated from the decade change divided by ten. The percentage is annualized net change relative to 2025 employment, not CAGR. Values may differ slightly because BLS rounds estimates independently.</p></details>
+    <p class="source">Sources: <a href="https://www.bls.gov/emp/tables/occupational-separations-and-openings.htm" target="_blank" rel="noopener">BLS Table 1.10</a> · <a href="https://www.bls.gov/emp/factsheets/concepts.htm" target="_blank" rel="noopener">Employment Projections concepts</a></p>
+  </figure>
+</section>
+<section id="future-conclusion" class="future-conclusion" aria-label="Conclusion">
+  <div class="future-conclusion-bridge"><div class="future-conclusion-sticky"><p class="transition">So, after looking at our fears, today’s reality and tomorrow’s projections, what story does the evidence tell us?</p></div></div>
+  <div class="future-conclusion-body">
+    <div class="copy openings-conclusion">
+      <p>The future of work is not a simple choice between replacement and growth. <strong>Exposure to AI, changing demand, new skills and the movement of workers all shape what comes next.</strong> The projections suggest that even within the most exposed occupations, employment can expand, contract, or create opportunities through replacement of departing workers.</p>
+      <p>Rather than asking only which jobs will disappear, we should also ask how existing jobs will change, what new jobs AI might create — and what opportunities workers will have to adapt.</p>
+      <img class="future-conclusion-art" src="assets/future_work/change.webp" alt="A person turning gears as new tools and possibilities emerge." loading="lazy">
+      <p class="future-history">The Industrial Revolution sparked fears of machines replacing workers, yet new jobs emerged and existing ones changed. Today, as AI reshapes work, <strong>we are standing at the threshold of another technological revolution.</strong> As economic historian Joel Mokyr reminds us:</p>
+    </div>
+    <blockquote>“we are continuously creating new jobs and new tasks that nobody could have dreamed about before.”</blockquote>
+    <p class="source">Joel Mokyr, economic historian · <a href="https://www.aventine.org/joel-mokyr-nobel-prize-economics-ai-steam-engine/">Aventine, 2025</a> · <a href="https://pubs.aeaweb.org/doi/10.1257/jep.29.3.31">Mokyr, Vickers &amp; Ziebarth, 2015</a></p>
+  </div>
+</section>
+
+<p id="future-load-error" hidden role="status">Some future-work visualizations could not be loaded. Please reload the research page.</p>
+</div>
             <div class="research-chapter-end">
                 <a class="research-chapter-next" href="#research-top">
                     <span class="research-next-copy"><small>End of the research</small><strong>Back to the introduction</strong></span>

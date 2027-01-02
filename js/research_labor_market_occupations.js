@@ -56,7 +56,7 @@ const years = Array.from({length:10}, (_,i)=>2016+i);
 const palette=['#66a5a8','#687caf','#aa82a6','#c58d55','#6d9670','#c5757d','#6d909e','#9b8954','#7d75a6','#578b75','#a16b61','#4c7a9c'];
 const el = id => document.getElementById('research-occ-' + id);
 const byCountry = new Map(Object.entries(data.series));
-// Provisional preview defaults; to be decided later.
+// Match four subject areas across countries using their native occupational classification.
 let country = 'United States';
 let selected = new Set(), selections = new Map(), expanded = new Set(), names = new Map();
 const fmt = n => new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(n);
@@ -79,7 +79,7 @@ function buildCountries(){
 }
 function activate(){
   const tree=us()?displayTrees.usa:displayTrees.europe;
-  selected=new Set(selections.get(country)||(us()?['15-0000','17-0000']:[tree[0].code]));expanded=new Set();names=new Map();
+  selected=new Set(selections.get(country)||(us()?['15-0000','13-0000','25-0000','41-0000']:['25','24','23','52']));expanded=new Set();names=new Map();
   function index(nodes){nodes.forEach(n=>{names.set(n.code,n);index(n.children||[]);});}index(tree);
   selected=new Set([...selected].filter(code=>names.has(code)));
   el('region-note').textContent=us()?'U.S. national data · SOC · 224 categories':'Eurostat · ISCO · 21 categories';

@@ -151,3 +151,8 @@ h3.pp-line{text-decoration:none}
 #story .research-hero{margin:0}
 #part-1-perception .research-chapter-end{text-align:left}
 .research-shell>main>#part-1-perception{scroll-margin-top:var(--nav,85px)}
+
+/* Match chart headings and notes to the shared research design. */
+.research-shell #part-1-perception figure figcaption{color:#203d39!important;}
+.research-shell #part-1-perception figure details.chart-notes{text-align:left;margin:12px 0;font-size:12px;color:var(--research-muted);}
+.research-shell #part-1-perception figure details.chart-notes summary{color:var(--research-accent);cursor:pointer;}

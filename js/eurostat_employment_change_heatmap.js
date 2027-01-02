@@ -61,7 +61,8 @@ async function initializeEurostatMap() {
             d3.json(EUROSTAT_MAP_PATH),
             d3.json(EUROSTAT_MAP_EMPLOYMENT_PATH)
         ]);
-        eurostatMapGeoData = geoData;
+        const excludedCountries = new Set(["Russia", "Russian Federation", "Ukraine", "Belarus"]);
+        eurostatMapGeoData = {...geoData, features: geoData.features.filter(f => !excludedCountries.has(f.properties.country))};
         eurostatMapOccupationTree = filterEurostatMapOccupationTree(researchData.euTree);
 
         // Reuse the exact Eurostat observations already serving the research trends.
@@ -72,7 +73,7 @@ async function initializeEurostatMap() {
         }
         indexNames(eurostatMapOccupationTree);
         eurostatMapEmploymentData = [];
-        for (const feature of geoData.features) {
+        for (const feature of eurostatMapGeoData.features) {
             const country = feature.properties.country;
             for (const code of EUROSTAT_MAP_ALLOWED_OCCUPATIONS) {
                 const series = researchData.series[country]?.[code] || [];

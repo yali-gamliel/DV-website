@@ -10,8 +10,6 @@
   const reset = root.querySelector("#ai-hiring-reset");
   const status = root.querySelector("#ai-hiring-status");
   const details = root.querySelector("#ai-hiring-year-detail");
-  const countryDetail = root.querySelector("#ai-hiring-country-detail");
-  const countryBody = root.querySelector("#ai-hiring-country-values");
   if (typeof d3 === "undefined") {
     chart.textContent = "The chart library could not be loaded. Please reload the page.";
     return;
@@ -137,12 +135,6 @@
       g.select("path").attr("transform", "translate(" + xScale(v.value) + "," + y + ")");
       g.select("title").text(v.country + ", " + v.year + ": " + number(v.value));
     });
-    countryDetail.hidden = !selectedCountry;
-    root.querySelector("#ai-hiring-country-caption").textContent =
-      selectedCountry + " — annual mean of monthly index values (six decimals)";
-    const rows = d3.select(countryBody).selectAll("tr").data(values).join("tr");
-    rows.selectAll("td").data(v => [v.year, d3.format("+.6f")(v.value), v.months_available])
-      .join("td").text(d => d);
     status.textContent = selectedCountry ?
       selectedCountry + " highlighted in all eight years. Cross-country distributions are unchanged." :
       "Showing the same 45 countries in every year.";
